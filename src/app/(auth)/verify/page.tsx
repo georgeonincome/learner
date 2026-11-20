@@ -41,7 +41,7 @@ function VerifyPageInner() {
           await fetch('/api/auth/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }) })
         }
         setStatus('success')
-        setMessage('Your email is verified. Welcome to Lena!')
+        setMessage('Your email is verified. Welcome to SavvyPro!')
       } catch (err) {
         setStatus('error')
         setMessage(err instanceof Error ? err.message : 'Verification failed. The link may have expired.')

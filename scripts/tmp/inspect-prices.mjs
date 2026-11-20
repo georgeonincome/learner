@@ -1,0 +1,11 @@
+import { createClient } from '@libsql/client'
+const c = createClient({ url: 'file:local.db' })
+const idx = await c.execute("SELECT name, sql FROM sqlite_master WHERE type = 'index' AND tbl_name = 'prices'")
+console.log('indexes:', JSON.stringify(idx.rows, null, 1))
+const cols = await c.execute('PRAGMA table_info(prices)')
+console.log('cols:', cols.rows.map((r) => `${r.name}:${r.type}${r.notnull ? ':NN' : ''}${r.pk ? ':PK' : ''}`).join(', '))
+const n = await c.execute('SELECT COUNT(*) n FROM prices')
+console.log('rows:', JSON.stringify(n.rows))
+const s = await c.execute('SELECT * FROM prices LIMIT 3')
+console.log(JSON.stringify(s.rows, null, 1))
+await c.close()

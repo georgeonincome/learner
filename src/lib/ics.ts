@@ -20,11 +20,11 @@ export function createIcsEvent({
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Lena Learning//Learning Platform//EN',
+    'PRODID:-//SavvyPro//Learning Platform//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:${uid}@lena.local`,
+    `UID:${uid}@savvypro.org`,
     `DTSTAMP:${fmt(new Date())}`,
     `DTSTART:${fmt(startsAt)}`,
     `DTEND:${fmt(endsAt)}`,

@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:3000",
-  "at": "2026-11-19T11:17:57.496Z",
+  "at": "2026-11-20T11:50:00.151Z",
   "total": 181,
   "ok": 181,
   "non200": [],
@@ -8,107 +8,25 @@
   "missingDescription": [],
   "withErrors": [
     {
-      "route": "/inner-circle/",
+      "route": "/",
       "console": [
-        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
-      ],
-      "page": []
-    },
-    {
-      "route": "/marketing-software/",
-      "console": [
-        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
-      ],
-      "page": []
-    },
-    {
-      "route": "/3keys-to-getting-more-customers/",
-      "console": [
-        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
-      ],
-      "page": []
-    },
-    {
-      "route": "/freelancer-webinar/",
-      "console": [
-        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
-      ],
-      "page": []
-    },
-    {
-      "route": "/pdf-file-101-digital-skills/",
-      "console": [
-        "Framing 'https://www.canva.com/' violates the following Content Security Policy directive: \"frame-src 'self' https://kingsumo.com https://iframe.mediadelivery.net https://web.facebook.com\". The reques"
-      ],
-      "page": []
-    },
-    {
-      "route": "/visibility-tips-signup/",
-      "console": [],
-      "page": [
-        "GOTO: TimeoutError: page.goto: Timeout 90000ms exceeded."
-      ]
-    },
-    {
-      "route": "/whatsapp-automation-toolkit/",
-      "console": [
-        "Invalid DOM property `%s`. Did you mean `%s`? colspan colSpan",
-        "Invalid DOM property `%s`. Did you mean `%s`? rowspan rowSpan"
-      ],
-      "page": []
-    },
-    {
-      "route": "/blog/99-online-gigs-you-can-start-right-now-african-edition/",
-      "console": [
-        "A component is `contentEditable` and contains `children` managed by React. It is now your responsibility to guarantee that none of those nodes are unexpectedly modified or duplicated. This is probably"
-      ],
-      "page": []
-    },
-    {
-      "route": "/blog/susan-lumba-mwenda/",
-      "console": [
-        "A component is `contentEditable` and contains `children` managed by React. It is now your responsibility to guarantee that none of those nodes are unexpectedly modified or duplicated. This is probably"
-      ],
-      "page": []
-    },
-    {
-      "route": "/blog/category/ceo-digital-strategies/766/",
-      "console": [
-        "Failed to load resource: net::ERR_CONNECTION_CLOSED",
-        "Failed to load resource: net::ERR_CONNECTION_CLOSED",
-        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
-      ],
-      "page": []
-    },
-    {
-      "route": "/community/650/",
-      "console": [
-        "A component is `contentEditable` and contains `children` managed by React. It is now your responsibility to guarantee that none of those nodes are unexpectedly modified or duplicated. This is probably"
-      ],
-      "page": [
-        "GOTO: TimeoutError: page.goto: Timeout 90000ms exceeded."
-      ]
-    },
-    {
-      "route": "/community/834/",
-      "console": [
-        "Loading the image 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/d3/18/dad31873-6900-01cb-7c7a-4da0a6390190/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/1200x630wa.png' violates the foll",
-        "Loading the image 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/d3/18/dad31873-6900-01cb-7c7a-4da0a6390190/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/1200x630wa.png' violates the foll"
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
       ],
       "page": []
     }
   ],
   "byHandler": {
-    "spec": 171,
-    "functional": 10
+    "functional": 181
   },
   "rows": [
     {
       "route": "/all-products/",
       "status": 200,
-      "title": "All products",
-      "description": "Browse courses, programs, books and digital products.",
-      "handler": "spec",
+      "title": "All products — Lena",
+      "description": "All products — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -116,9 +34,9 @@
     {
       "route": "/blog/",
       "status": 200,
-      "title": "Tips & Strategies for Online Course Creators",
-      "description": "Learn how to grow and scale your online course business using our online course platform. EzyCourse blog is designed to teach you how to create and sell online courses.",
-      "handler": "spec",
+      "title": "Blog — tips & strategies for digital business — Lena",
+      "description": "Practical articles on freelancing, content creation, digital marketing and growing an online business from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -126,9 +44,9 @@
     {
       "route": "/login/",
       "status": 200,
-      "title": "Login",
-      "description": "Sign in or create your account.",
-      "handler": "spec",
+      "title": "Login — Lena",
+      "description": "Login — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -136,9 +54,9 @@
     {
       "route": "/signup/",
       "status": 200,
-      "title": "Signup",
-      "description": "Sign in or create your account.",
-      "handler": "spec",
+      "title": "Signup — Lena",
+      "description": "Signup — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -146,9 +64,9 @@
     {
       "route": "/video-details/",
       "status": 200,
-      "title": "404 - Not found",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "video-details — Lena",
+      "description": "The video details page is listed in the site map but is not published yet.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -156,9 +74,9 @@
     {
       "route": "/community-detail/",
       "status": 200,
-      "title": "Community detail",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Community detail — Lena",
+      "description": "Community detail — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -166,9 +84,9 @@
     {
       "route": "/signup-for-free-email-tips/",
       "status": 200,
-      "title": "Beginner Free Tips Signup",
-      "description": "Free resources, guides and templates.",
-      "handler": "spec",
+      "title": "Signup for free email tips — Lena",
+      "description": "Signup for free email tips — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -176,9 +94,9 @@
     {
       "route": "/susan-mwenda-mulongoti-consultant/",
       "status": 200,
-      "title": "Susan MM",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Susan mwenda mulongoti consultant — Lena",
+      "description": "Susan mwenda mulongoti consultant — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -186,9 +104,9 @@
     {
       "route": "/enroll-in-digital-ntreprenuership-academy/",
       "status": 200,
-      "title": "Enroll in Digital Entrepreneurship ACADEMY",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Enroll in digital ntreprenuership academy — Lena",
+      "description": "Enroll in digital ntreprenuership academy — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -196,9 +114,9 @@
     {
       "route": "/about-us/",
       "status": 200,
-      "title": "About Us",
-      "description": "Information about our programmes, policies and how to reach us.",
-      "handler": "spec",
+      "title": "About us — Lena",
+      "description": "About us — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -206,9 +124,9 @@
     {
       "route": "/testimonials/",
       "status": 200,
-      "title": "Testimonials",
-      "description": "Information about our programmes, policies and how to reach us.",
-      "handler": "spec",
+      "title": "Testimonials — Lena",
+      "description": "Testimonials — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -216,9 +134,9 @@
     {
       "route": "/contact-us/",
       "status": 200,
-      "title": "Contact Us",
-      "description": "Information about our programmes, policies and how to reach us.",
-      "handler": "spec",
+      "title": "Contact us — Lena",
+      "description": "Contact us — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -226,9 +144,9 @@
     {
       "route": "/digital-entreprenuership-program/",
       "status": 200,
-      "title": "Digital Entreprenuership PROGRAM",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Digital entreprenuership program — Lena",
+      "description": "Digital entreprenuership program — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -236,9 +154,9 @@
     {
       "route": "/audio-details/",
       "status": 200,
-      "title": "Default audio watch page",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Audio details — Lena",
+      "description": "Audio details — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -246,9 +164,9 @@
     {
       "route": "/video-library/",
       "status": 200,
-      "title": "Unpublished",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Video library — Lena",
+      "description": "Video library — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -256,9 +174,9 @@
     {
       "route": "/audio-library/",
       "status": 200,
-      "title": "Default audio page",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Audio library — Lena",
+      "description": "Audio library — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -266,9 +184,9 @@
     {
       "route": "/savvypro-terms-and-conditions/",
       "status": 200,
-      "title": "Savvypro Terms and Conditions",
-      "description": "Information about our programmes, policies and how to reach us.",
-      "handler": "spec",
+      "title": "Savvypro terms and conditions — Lena",
+      "description": "Savvypro terms and conditions — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -276,9 +194,9 @@
     {
       "route": "/savvypro-privacy-policy/",
       "status": 200,
-      "title": "Savvypro Privacy Policy",
-      "description": "Information about our programmes, policies and how to reach us.",
-      "handler": "spec",
+      "title": "Savvypro privacy policy — Lena",
+      "description": "Savvypro privacy policy — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -286,9 +204,9 @@
     {
       "route": "/for-businesses/",
       "status": 200,
-      "title": "For Businesses",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "For businesses — Lena",
+      "description": "For businesses — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -296,21 +214,19 @@
     {
       "route": "/inner-circle/",
       "status": 200,
-      "title": "Inner Circle",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
-      ],
+      "title": "Inner circle — Lena",
+      "description": "Inner circle — courses, books and learning resources from Lena.",
+      "handler": "functional",
+      "consoleErrors": [],
       "pageErrors": [],
-      "errorCount": 1
+      "errorCount": 0
     },
     {
       "route": "/private-1-on-1-consultation/",
       "status": 200,
-      "title": "Private 1-on-1 Consultation",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Private 1 on 1 consultation — Lena",
+      "description": "Private 1 on 1 consultation — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -318,8 +234,8 @@
     {
       "route": "/offers/",
       "status": 200,
-      "title": "Offers — SavvyPro",
-      "description": "Offers on SavvyPro — practical digital skills, training and support.",
+      "title": "Offers — Lena",
+      "description": "Offers — courses, books and learning resources from Lena.",
       "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
@@ -328,9 +244,9 @@
     {
       "route": "/7-daily-sales-and-marketing-actions-for-your-sales-team/",
       "status": 200,
-      "title": "7 Daily Sales and Marketing Actions for Your Sales Team",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "7 daily sales and marketing actions for your sales team — Lena",
+      "description": "7 daily sales and marketing actions for your sales team — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -338,9 +254,9 @@
     {
       "route": "/mini-courses/",
       "status": 200,
-      "title": "Mini Courses",
-      "description": "Browse courses, programs, books and digital products.",
-      "handler": "spec",
+      "title": "Mini courses — Lena",
+      "description": "Mini courses — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -348,8 +264,8 @@
     {
       "route": "/payments/",
       "status": 200,
-      "title": "Payments — SavvyPro",
-      "description": "Payments on SavvyPro — practical digital skills, training and support.",
+      "title": "Sign in — payments — Lena",
+      "description": "Sign in to continue with payments on Lena — courses, books and digital skills training.",
       "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
@@ -358,9 +274,9 @@
     {
       "route": "/books/",
       "status": 200,
-      "title": "Books",
-      "description": "Books and ebooks on digital business, marketing and content creation.",
-      "handler": "spec",
+      "title": "Books — Lena",
+      "description": "Books — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -368,9 +284,9 @@
     {
       "route": "/content-creation-school/",
       "status": 200,
-      "title": "Home",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Content creation school — Lena",
+      "description": "Content creation school — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -378,9 +294,9 @@
     {
       "route": "/ccs-vsl1/",
       "status": 200,
-      "title": "Content Creation School",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Content Creation School — Introduction — Lena",
+      "description": "See how the Content Creation School works and what you will build.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -388,9 +304,9 @@
     {
       "route": "/freebies/",
       "status": 200,
-      "title": "Freebies",
-      "description": "Free resources, guides and templates.",
-      "handler": "spec",
+      "title": "Freebies — Lena",
+      "description": "Freebies — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -398,9 +314,9 @@
     {
       "route": "/savvypro-mobile-apps/",
       "status": 200,
-      "title": "savvypro mobile apps",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Savvypro mobile apps — Lena",
+      "description": "Savvypro mobile apps — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -408,9 +324,9 @@
     {
       "route": "/freelancers/",
       "status": 200,
-      "title": "Freelancers",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Freelancers — Lena",
+      "description": "Freelancers — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -418,8 +334,8 @@
     {
       "route": "/testkcpayment/",
       "status": 200,
-      "title": "Testkcpayment — SavvyPro",
-      "description": "Testkcpayment on SavvyPro — practical digital skills, training and support.",
+      "title": "Sign in — testkcpayment — Lena",
+      "description": "Sign in to continue with testkcpayment on Lena — courses, books and digital skills training.",
       "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
@@ -428,9 +344,9 @@
     {
       "route": "/pabbly-form-test/",
       "status": 200,
-      "title": "Pabbly Form Test",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Pabbly form test — Lena",
+      "description": "Pabbly form test — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -438,9 +354,9 @@
     {
       "route": "/vacostcalculator/",
       "status": 200,
-      "title": "VACostCalculator",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Vacostcalculator — Lena",
+      "description": "Vacostcalculator — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -448,8 +364,8 @@
     {
       "route": "/kcpay--redirect/",
       "status": 200,
-      "title": "Kcpay Redirect — SavvyPro",
-      "description": "Kcpay Redirect on SavvyPro — practical digital skills, training and support.",
+      "title": "Sign in — kcpay redirect — Lena",
+      "description": "Sign in to continue with kcpay  redirect on Lena — courses, books and digital skills training.",
       "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
@@ -458,9 +374,9 @@
     {
       "route": "/kinsumo-test/",
       "status": 200,
-      "title": "Kinsumo Test",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Kinsumo test — Lena",
+      "description": "Kinsumo test — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -468,9 +384,9 @@
     {
       "route": "/5-types-of-expert-businesses-you-can-launch/",
       "status": 200,
-      "title": "5 Types of Expert Businesses You Can Launch",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "5 types of expert businesses you can launch — Lena",
+      "description": "5 types of expert businesses you can launch — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -478,9 +394,9 @@
     {
       "route": "/join-our-mailing-list/",
       "status": 200,
-      "title": "Join Our Mailing List",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Join our mailing list — Lena",
+      "description": "Join our mailing list — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -488,9 +404,9 @@
     {
       "route": "/launch-your-expert-business-bootcamp/",
       "status": 200,
-      "title": "Launch Your Expert Business Bootcamp",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Launch your expert business bootcamp — Lena",
+      "description": "Launch your expert business bootcamp — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -498,9 +414,9 @@
     {
       "route": "/testing-social-media-sharing-buttons-for-pages/",
       "status": 200,
-      "title": "Testing social media sharing buttons for pages",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Testing social media sharing buttons for pages — Lena",
+      "description": "Testing social media sharing buttons for pages — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -508,8 +424,8 @@
     {
       "route": "/you-have-paid/",
       "status": 200,
-      "title": "You Have Paid — SavvyPro",
-      "description": "You Have Paid on SavvyPro — practical digital skills, training and support.",
+      "title": "Sign in — you have paid — Lena",
+      "description": "Sign in to continue with you have paid on Lena — courses, books and digital skills training.",
       "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
@@ -518,9 +434,9 @@
     {
       "route": "/botpenguin-images/",
       "status": 200,
-      "title": "Botpenguin Images",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Botpenguin images — Lena",
+      "description": "Botpenguin images — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -528,8 +444,8 @@
     {
       "route": "/books-stripe-payment/",
       "status": 200,
-      "title": "Books Stripe Payment — SavvyPro",
-      "description": "Books Stripe Payment on SavvyPro — practical digital skills, training and support.",
+      "title": "Books — secure payment — Lena",
+      "description": "Complete your book purchase securely on Lena and unlock your library instantly.",
       "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
@@ -538,9 +454,9 @@
     {
       "route": "/zero-to-hero-social-media-manager-book/",
       "status": 200,
-      "title": "Zero to Hero Social Media Manager BOOK",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Zero to hero social media manager book — Lena",
+      "description": "Zero to hero social media manager book — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -548,9 +464,9 @@
     {
       "route": "/social-media-content-creation-book/",
       "status": 200,
-      "title": "Social Media Content Creation BOOK",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Social media content creation book — Lena",
+      "description": "Social media content creation book — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -558,8 +474,8 @@
     {
       "route": "/kcpay-registration-success/",
       "status": 200,
-      "title": "Kcpay Registration Success — SavvyPro",
-      "description": "Kcpay Registration Success on SavvyPro — practical digital skills, training and support.",
+      "title": "Sign in — kcpay registration success — Lena",
+      "description": "Sign in to continue with kcpay registration success on Lena — courses, books and digital skills training.",
       "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
@@ -568,21 +484,19 @@
     {
       "route": "/marketing-software/",
       "status": 200,
-      "title": "Marketing Software",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
-      ],
+      "title": "Marketing software — Lena",
+      "description": "Marketing software — courses, books and learning resources from Lena.",
+      "handler": "functional",
+      "consoleErrors": [],
       "pageErrors": [],
-      "errorCount": 1
+      "errorCount": 0
     },
     {
       "route": "/free/",
       "status": 200,
-      "title": "Free",
-      "description": "Free resources, guides and templates.",
-      "handler": "spec",
+      "title": "Free — Lena",
+      "description": "Free — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -590,8 +504,8 @@
     {
       "route": "/user/",
       "status": 200,
-      "title": "Signin",
-      "description": "Sign in or create your account.",
+      "title": "Sign in — user — Lena",
+      "description": "Sign in to continue with user on Lena — courses, books and digital skills training.",
       "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
@@ -600,8 +514,8 @@
     {
       "route": "/payforcontentcreationschool/",
       "status": 200,
-      "title": "Payforcontentcreationschool — SavvyPro",
-      "description": "Payforcontentcreationschool on SavvyPro — practical digital skills, training and support.",
+      "title": "Sign in — payforcontentcreationschool — Lena",
+      "description": "Sign in to continue with payforcontentcreationschool on Lena — courses, books and digital skills training.",
       "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
@@ -610,9 +524,9 @@
     {
       "route": "/freelancer-bundle/",
       "status": 200,
-      "title": "Freelancer Bundle",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Freelancer bundle — Lena",
+      "description": "Freelancer bundle — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -620,9 +534,9 @@
     {
       "route": "/groups/",
       "status": 200,
-      "title": "Groups",
-      "description": "Community groups, discussions and member libraries.",
-      "handler": "spec",
+      "title": "Groups — Lena",
+      "description": "Groups — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -630,9 +544,9 @@
     {
       "route": "/savvybot-ai-agent/",
       "status": 200,
-      "title": "Savvybot AI AGENT",
-      "description": "AI assistant and chatbot.",
-      "handler": "spec",
+      "title": "Lena AI assistant",
+      "description": "Lena AI assistant — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -640,9 +554,9 @@
     {
       "route": "/win-a-book/",
       "status": 200,
-      "title": "Application error: a client-side exception has occurred",
-      "description": "Free resources, guides and templates.",
-      "handler": "spec",
+      "title": "Win a book — Lena",
+      "description": "Win a book — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -650,9 +564,9 @@
     {
       "route": "/chatbot-test-page/",
       "status": 200,
-      "title": "Chatbot Test Page",
-      "description": "AI assistant and chatbot.",
-      "handler": "spec",
+      "title": "Chatbot test page — Lena",
+      "description": "Chatbot test page — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -660,9 +574,9 @@
     {
       "route": "/ccs-testimonials/",
       "status": 200,
-      "title": "CCS Testimonials",
-      "description": "Information about our programmes, policies and how to reach us.",
-      "handler": "spec",
+      "title": "Ccs testimonials — Lena",
+      "description": "Ccs testimonials — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -670,9 +584,9 @@
     {
       "route": "/ccs-program-outline-download/",
       "status": 200,
-      "title": "CCS Program Signup to Download",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Ccs program outline download — Lena",
+      "description": "Ccs program outline download — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -680,9 +594,9 @@
     {
       "route": "/ccp-pdf-program/",
       "status": 200,
-      "title": "CCP PDF PROGRAM",
-      "description": "Free resources, guides and templates.",
-      "handler": "spec",
+      "title": "Ccp pdf program — Lena",
+      "description": "Ccp pdf program — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -690,9 +604,9 @@
     {
       "route": "/savvypro-lp1/",
       "status": 200,
-      "title": "CCS VSL1",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Savvypro lp1 — Lena",
+      "description": "Savvypro lp1 — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -700,9 +614,9 @@
     {
       "route": "/infopreneur-roadmap-book/",
       "status": 200,
-      "title": "Infopreneur Roadmap Book",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Infopreneur roadmap book — Lena",
+      "description": "Infopreneur roadmap book — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -710,9 +624,9 @@
     {
       "route": "/digital-skills-class/",
       "status": 200,
-      "title": "Savvypro LP1",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Digital skills class — Lena",
+      "description": "Digital skills class — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -720,21 +634,19 @@
     {
       "route": "/3keys-to-getting-more-customers/",
       "status": 200,
-      "title": "3 Keys to Getting More Customers Signup",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
-      ],
+      "title": "3keys to getting more customers — Lena",
+      "description": "3keys to getting more customers — courses, books and learning resources from Lena.",
+      "handler": "functional",
+      "consoleErrors": [],
       "pageErrors": [],
-      "errorCount": 1
+      "errorCount": 0
     },
     {
       "route": "/digital-skills-and-tools-to-build-your-business-signup/",
       "status": 200,
-      "title": "Digital Skills and Tools to Build Your Business Signup",
-      "description": "Free resources, guides and templates.",
-      "handler": "spec",
+      "title": "Digital skills and tools to build your business signup — Lena",
+      "description": "Digital skills and tools to build your business signup — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -742,9 +654,9 @@
     {
       "route": "/choose-your-path/",
       "status": 200,
-      "title": "Choose Your Path",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Choose your path — Lena",
+      "description": "Choose your path — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -752,9 +664,9 @@
     {
       "route": "/savvypro-digital-skills-class/",
       "status": 200,
-      "title": "Digital Skills Class",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Savvypro digital skills class — Lena",
+      "description": "Savvypro digital skills class — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -762,9 +674,9 @@
     {
       "route": "/freelancer-fasttrack-bundle",
       "status": 200,
-      "title": "Freelancer FastTrack Bundle",
-      "description": "Freelancer FastTrack Bundle",
-      "handler": "spec",
+      "title": "Freelancer FastTrack Bundle — Lena",
+      "description": "Freelancer FastTrack Bundle — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -772,9 +684,9 @@
     {
       "route": "/freelancer-connect",
       "status": 200,
-      "title": "Freelancer Connect",
-      "description": "Freelancer Connect",
-      "handler": "spec",
+      "title": "Freelancer Connect — Lena",
+      "description": "Freelancer Connect — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -782,9 +694,9 @@
     {
       "route": "/microgigs/",
       "status": 200,
-      "title": "Microgigs",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Microgigs — Lena",
+      "description": "Microgigs — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -792,21 +704,19 @@
     {
       "route": "/freelancer-webinar/",
       "status": 200,
-      "title": "Freelancer Webinar",
-      "description": "Coaching, appointments and webinar registration.",
-      "handler": "spec",
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
-      ],
+      "title": "Freelancer webinar — Lena",
+      "description": "Freelancer webinar — courses, books and learning resources from Lena.",
+      "handler": "functional",
+      "consoleErrors": [],
       "pageErrors": [],
-      "errorCount": 1
+      "errorCount": 0
     },
     {
       "route": "/webinar-registration-freelancing/",
       "status": 200,
-      "title": "Webinar Registration - Freelancing",
-      "description": "Coaching, appointments and webinar registration.",
-      "handler": "spec",
+      "title": "Webinar registration freelancing — Lena",
+      "description": "Webinar registration freelancing — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -814,9 +724,9 @@
     {
       "route": "/101-digital-skills-pdf-download/",
       "status": 200,
-      "title": "101 Digital Skills PDF Download",
-      "description": "Free resources, guides and templates.",
-      "handler": "spec",
+      "title": "101 digital skills pdf download — Lena",
+      "description": "101 digital skills pdf download — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -824,9 +734,9 @@
     {
       "route": "/susan-mwenda-mulongoti/",
       "status": 200,
-      "title": "Susan Mwenda Mulongoti",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Susan mwenda mulongoti — Lena",
+      "description": "Susan mwenda mulongoti — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -834,9 +744,9 @@
     {
       "route": "/savvypro-digital-skills-club/",
       "status": 200,
-      "title": "Savvypro Digital Skills Club",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Savvypro digital skills club — Lena",
+      "description": "Savvypro digital skills club — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -844,21 +754,19 @@
     {
       "route": "/pdf-file-101-digital-skills/",
       "status": 200,
-      "title": "PDF File - 101 Digital Skills",
-      "description": "Free resources, guides and templates.",
-      "handler": "spec",
-      "consoleErrors": [
-        "Framing 'https://www.canva.com/' violates the following Content Security Policy directive: \"frame-src 'self' https://kingsumo.com https://iframe.mediadelivery.net https://web.facebook.com\". The reques"
-      ],
+      "title": "Pdf file 101 digital skills — Lena",
+      "description": "Pdf file 101 digital skills — courses, books and learning resources from Lena.",
+      "handler": "functional",
+      "consoleErrors": [],
       "pageErrors": [],
-      "errorCount": 1
+      "errorCount": 0
     },
     {
       "route": "/content-creation-school-main/",
       "status": 200,
-      "title": "Savvypro Digital Skills Class",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Content creation school main — Lena",
+      "description": "Content creation school main — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -866,9 +774,9 @@
     {
       "route": "/digital-savvypro/",
       "status": 200,
-      "title": "Content Creation School Zambia | Learn Digital Skills, Freelancing & Online Marketing in 30 Days",
-      "description": "Join Zambia’s leading digital skills school. Learn content creation, freelancing, personal branding, and online marketing in 30 days. Build skills, visibility, and income with guided online classes.",
-      "handler": "spec",
+      "title": "Digital savvypro — Lena",
+      "description": "Digital savvypro — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -876,9 +784,9 @@
     {
       "route": "/ebooks/",
       "status": 200,
-      "title": "Ebooks",
-      "description": "Books and ebooks on digital business, marketing and content creation.",
-      "handler": "spec",
+      "title": "Ebooks — Lena",
+      "description": "Ebooks — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -886,9 +794,9 @@
     {
       "route": "/freelancing-free-tips",
       "status": 200,
-      "title": "Freelancing FREE TIPS",
-      "description": "Freelancing FREE TIPS",
-      "handler": "spec",
+      "title": "Freelancing FREE TIPS — Lena",
+      "description": "Freelancing FREE TIPS — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -896,9 +804,9 @@
     {
       "route": "/freelancing-tips-signup/",
       "status": 200,
-      "title": "Freelancing Tips Signup",
-      "description": "Free resources, guides and templates.",
-      "handler": "spec",
+      "title": "Freelancing tips signup — Lena",
+      "description": "Freelancing tips signup — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -906,9 +814,9 @@
     {
       "route": "/words-that-sell-copywriting-secrets-that-make-customers-buy/",
       "status": 200,
-      "title": "Words That Sell: Copywriting Secrets That Make Customers Buy",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Words that sell copywriting secrets that make customers buy — Lena",
+      "description": "Words that sell copywriting secrets that make customers buy — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -916,9 +824,9 @@
     {
       "route": "/savvypro-main/",
       "status": 200,
-      "title": "Content Creation School Zambia",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Lena main site",
+      "description": "The main Lena digital skills site — courses, books and coaching.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -926,21 +834,19 @@
     {
       "route": "/visibility-tips-signup/",
       "status": 200,
-      "title": "Visibility Tips Signup",
-      "description": "Free resources, guides and templates.",
-      "handler": "spec",
+      "title": "Visibility tips signup — Lena",
+      "description": "Visibility tips signup — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
-      "pageErrors": [
-        "GOTO: TimeoutError: page.goto: Timeout 90000ms exceeded."
-      ],
-      "errorCount": 1
+      "pageErrors": [],
+      "errorCount": 0
     },
     {
       "route": "/signin/",
       "status": 200,
-      "title": "Signin",
-      "description": "Sign in or create your account.",
-      "handler": "spec",
+      "title": "Sign in to your Lena account",
+      "description": "Sign in to continue to your Lena courses, books and dashboard.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -948,9 +854,9 @@
     {
       "route": "/7-sytem-whatsapp-automation-setup/",
       "status": 200,
-      "title": "7-Step WhatsApp Automation System Setup",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "7 sytem whatsapp automation setup — Lena",
+      "description": "7 sytem whatsapp automation setup — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -958,9 +864,9 @@
     {
       "route": "/courses/",
       "status": 200,
-      "title": "Courses",
-      "description": "Browse courses, programs, books and digital products.",
-      "handler": "spec",
+      "title": "Courses — Lena",
+      "description": "Courses — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -968,9 +874,9 @@
     {
       "route": "/learning-hub/",
       "status": 200,
-      "title": "404 - Not found",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "learning-hub — Lena",
+      "description": "The learning hub page is listed in the site map but is not published yet.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -978,9 +884,9 @@
     {
       "route": "/magnetic-personal-branding/",
       "status": 200,
-      "title": "Magnetic Personal Branding",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Magnetic personal branding — Lena",
+      "description": "Magnetic personal branding — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -988,9 +894,9 @@
     {
       "route": "/contest/",
       "status": 200,
-      "title": "Contest",
-      "description": "Community groups, discussions and member libraries.",
-      "handler": "spec",
+      "title": "Contest — Lena",
+      "description": "Contest — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -998,9 +904,9 @@
     {
       "route": "/ceo-digital-strategy/",
       "status": 200,
-      "title": "CEO Digital Strategy",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Ceo digital strategy — Lena",
+      "description": "Ceo digital strategy — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1008,9 +914,9 @@
     {
       "route": "/7-step-whatspp-automation-system-setup/",
       "status": 200,
-      "title": "7-Step Whatspp Automation System Setup",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "7 step whatspp automation system setup — Lena",
+      "description": "7 step whatspp automation system setup — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1018,9 +924,9 @@
     {
       "route": "/pdf-download-file-7-step-whatsapp-automation/",
       "status": 200,
-      "title": "PDF Download FILE - 7 STEP WHATSAPP AUTOMATION",
-      "description": "Free resources, guides and templates.",
-      "handler": "spec",
+      "title": "Pdf download file 7 step whatsapp automation — Lena",
+      "description": "Pdf download file 7 step whatsapp automation — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1028,22 +934,19 @@
     {
       "route": "/whatsapp-automation-toolkit/",
       "status": 200,
-      "title": "WhatsApp Automation Toolkit",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
-      "consoleErrors": [
-        "Invalid DOM property `%s`. Did you mean `%s`? colspan colSpan",
-        "Invalid DOM property `%s`. Did you mean `%s`? rowspan rowSpan"
-      ],
+      "title": "Whatsapp automation toolkit — Lena",
+      "description": "Whatsapp automation toolkit — courses, books and learning resources from Lena.",
+      "handler": "functional",
+      "consoleErrors": [],
       "pageErrors": [],
-      "errorCount": 2
+      "errorCount": 0
     },
     {
       "route": "/7-steps-to-better-sales-book/",
       "status": 200,
-      "title": "7 Steps to Better Sales Book",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "7 steps to better sales book — Lena",
+      "description": "7 steps to better sales book — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1051,9 +954,9 @@
     {
       "route": "/whatsapp-marketing-for-smes/",
       "status": 200,
-      "title": "WhatsApp Marketing for SMEs",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Whatsapp marketing for smes — Lena",
+      "description": "Whatsapp marketing for smes — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1061,9 +964,9 @@
     {
       "route": "/social-media-strategy-book/",
       "status": 200,
-      "title": "Social Media Strategy Book",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Social media strategy book — Lena",
+      "description": "Social media strategy book — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1071,9 +974,9 @@
     {
       "route": "/start-where-you-are-book/",
       "status": 200,
-      "title": "Start Where You Are Book",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Start where you are book — Lena",
+      "description": "Start where you are book — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1081,9 +984,9 @@
     {
       "route": "/savvypro/",
       "status": 200,
-      "title": "Digital Savvypro Home",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Savvypro — Lena",
+      "description": "Savvypro — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1091,9 +994,9 @@
     {
       "route": "/digital-skills-classes/",
       "status": 200,
-      "title": "Content Creation School Zambia",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Digital skills classes — Lena",
+      "description": "Join a live digital skills class and learn by doing.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1101,9 +1004,9 @@
     {
       "route": "/savvypro-digital-skills-certification/",
       "status": 200,
-      "title": "Content Creation School Zambia",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Digital skills certification — Lena",
+      "description": "Earn your Lena digital skills certification.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1111,9 +1014,9 @@
     {
       "route": "/pay-for-savvypro-digital-skills-certification/",
       "status": 200,
-      "title": "Pay for Savvypro Digital Skills Certification",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Pay for savvypro digital skills certification — Lena",
+      "description": "Pay for savvypro digital skills certification — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1121,9 +1024,9 @@
     {
       "route": "/savvypro-refund-policy",
       "status": 200,
-      "title": "Savvypro Refund Policy",
-      "description": "Savvypro Refund Policy",
-      "handler": "spec",
+      "title": "Savvypro Refund Policy — Lena",
+      "description": "Savvypro Refund Policy — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1131,9 +1034,9 @@
     {
       "route": "/refund-policy/",
       "status": 200,
-      "title": "Refund Policy",
-      "description": "Information about our programmes, policies and how to reach us.",
-      "handler": "spec",
+      "title": "Refund policy — Lena",
+      "description": "Refund policy — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1141,9 +1044,9 @@
     {
       "route": "/privacy-policy",
       "status": 200,
-      "title": "Privacy Policy",
-      "description": "Privacy Policy",
-      "handler": "spec",
+      "title": "Privacy Policy — Lena",
+      "description": "Privacy Policy — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1151,9 +1054,9 @@
     {
       "route": "/appointment",
       "status": 200,
-      "title": "Book an Appointment – Schedule Your Session Online",
-      "description": "Easily schedule your appointment online. Choose a date and time that works for you to get personalized support, coaching, or consultation.",
-      "handler": "spec",
+      "title": "Book a session — Lena",
+      "description": "Book a session — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1161,8 +1064,8 @@
     {
       "route": "/membership",
       "status": 200,
-      "title": "Membership — SavvyPro",
-      "description": "Membership on SavvyPro — practical digital skills, training and support.",
+      "title": "Membership — Lena",
+      "description": "Membership — courses, books and learning resources from Lena.",
       "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
@@ -1171,9 +1074,9 @@
     {
       "route": "/coaching-program-detail/",
       "status": 200,
-      "title": "Default coaching program detail page",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Coaching program detail — Lena",
+      "description": "Coaching program detail — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1181,9 +1084,9 @@
     {
       "route": "/savvypro-home/",
       "status": 200,
-      "title": "Savvypro Home",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Savvypro home — Lena",
+      "description": "Savvypro home — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1191,19 +1094,23 @@
     {
       "route": "/",
       "status": 200,
-      "title": "Savvypro",
-      "description": "Practical systems, skills, training and hands-on help to grow revenue and build your brand.",
-      "handler": "spec",
-      "consoleErrors": [],
+      "title": "Home — Lena",
+      "description": "Home — courses, books and learning resources from Lena.",
+      "handler": "functional",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
       "pageErrors": [],
-      "errorCount": 0
+      "errorCount": 3
     },
     {
       "route": "/getting-started-page/",
       "status": 200,
-      "title": "Getting Started Page",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Getting started page — Lena",
+      "description": "Getting started page — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1211,9 +1118,9 @@
     {
       "route": "/learn-digital-skills/",
       "status": 200,
-      "title": "Learn Digital Skills",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Learn digital skills — Lena",
+      "description": "Learn digital skills — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1221,9 +1128,9 @@
     {
       "route": "/grow-my-business/",
       "status": 200,
-      "title": "Grow My Business",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Grow my business — Lena",
+      "description": "Grow my business — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1231,9 +1138,9 @@
     {
       "route": "/build-your-expert-business/",
       "status": 200,
-      "title": "Build Your Expert Business",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Build your expert business — Lena",
+      "description": "Build your expert business — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1241,9 +1148,9 @@
     {
       "route": "/business-solutions/",
       "status": 200,
-      "title": "Business Solutions",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Business solutions — Lena",
+      "description": "Business solutions — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1251,9 +1158,9 @@
     {
       "route": "/terms-and-conditions",
       "status": 200,
-      "title": "Terms & Conditions",
-      "description": "Terms & Conditions",
-      "handler": "spec",
+      "title": "Terms & Conditions — Lena",
+      "description": "Terms & Conditions — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1261,9 +1168,9 @@
     {
       "route": "/learn-with-expert-guidance/",
       "status": 200,
-      "title": "404 - Not found",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "learn-with-expert-guidance — Lena",
+      "description": "The learn with expert guidance page is listed in the site map but is not published yet.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1271,9 +1178,9 @@
     {
       "route": "/learning-with-a-coach/",
       "status": 200,
-      "title": "Learning With a Coach",
-      "description": "Courses, coaching and digital skills programmes.",
-      "handler": "spec",
+      "title": "Learning with a coach — Lena",
+      "description": "Learning with a coach — courses, books and learning resources from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1281,9 +1188,9 @@
     {
       "route": "/blog/making-your-own-salary-stay-home-mums/",
       "status": 200,
-      "title": "Making Your Own Salary - Stay Home Mums",
-      "description": "Learn how to make your own salary from home as a stay-home mum.",
-      "handler": "spec",
+      "title": "Making Your Own Salary - Stay Home Mums — Lena",
+      "description": "Making Your Own Salary - Stay Home Mums — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1291,9 +1198,9 @@
     {
       "route": "/blog/how-to-make-your-own-salary-part-2/",
       "status": 200,
-      "title": "How to Make Your Own Salary PART 2",
-      "description": "How to Make Your Own Salary Part 2",
-      "handler": "spec",
+      "title": "How to Make Your Own Salary PART 2 — Lena",
+      "description": "How to Make Your Own Salary PART 2 — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1301,9 +1208,9 @@
     {
       "route": "/blog/how-to-make-your-own-salary-part-3/",
       "status": 200,
-      "title": "How to Make Your Own Salary Part 3",
-      "description": "Part 3 of the sries",
-      "handler": "spec",
+      "title": "How to Make Your Own Salary Part 3 — Lena",
+      "description": "How to Make Your Own Salary Part 3 — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1311,9 +1218,9 @@
     {
       "route": "/blog/7-ways-to-find-mentorship/",
       "status": 200,
-      "title": "7 Ways to Find Mentorship",
-      "description": "7 ways an entreprenuer can find mentorship.",
-      "handler": "spec",
+      "title": "7 Ways to Find Mentorship — Lena",
+      "description": "7 Ways to Find Mentorship — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1321,9 +1228,9 @@
     {
       "route": "/blog/learn-content-creation-skills/",
       "status": 200,
-      "title": "Learn Content Creation Skills",
-      "description": "Learn about different ways you can acquire Content Creation Skills and social media management skills from Susan Mwenda-Mulongoti.",
-      "handler": "spec",
+      "title": "Learn Content Creation Skills — Lena",
+      "description": "Learn Content Creation Skills — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1331,9 +1238,9 @@
     {
       "route": "/blog/learn-digital-marketing/",
       "status": 200,
-      "title": "Learn Digital Marketing",
-      "description": "Learn Digital Marketing",
-      "handler": "spec",
+      "title": "Learn Digital Marketing — Lena",
+      "description": "Learn Digital Marketing — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1341,9 +1248,9 @@
     {
       "route": "/blog/5-types-of-expert-businesses-you-can-start/",
       "status": 200,
-      "title": "5 Types of Expert Businesses You Can Start",
-      "description": "5 Types of Expert Businesses You Can Start",
-      "handler": "spec",
+      "title": "5 Types of Expert Businesses You Can Start — Lena",
+      "description": "5 Types of Expert Businesses You Can Start — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1351,9 +1258,9 @@
     {
       "route": "/blog/1-page-sales-and-marketing-strategy/",
       "status": 200,
-      "title": "1 Page Sales and Marketing Strategy",
-      "description": "1 Page Sales and Marketing Strategy",
-      "handler": "spec",
+      "title": "1 Page Sales and Marketing Strategy — Lena",
+      "description": "1 Page Sales and Marketing Strategy — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1361,9 +1268,9 @@
     {
       "route": "/blog/ceo-mistakes-in-digital-growth-and-how-to-avoid-them/",
       "status": 200,
-      "title": "CEO Mistakes in Digital Growth (and How to Avoid Them)",
-      "description": "CEO Mistakes in Digital Growth (and How to Avoid Them)",
-      "handler": "spec",
+      "title": "CEO Mistakes in Digital Growth (and How to Avoid Them) — Lena",
+      "description": "CEO Mistakes in Digital Growth (and How to Avoid Them) — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1371,9 +1278,9 @@
     {
       "route": "/blog/17-proven-ways-to-make-your-brand-unmissable-online-even-on-a-tiny-budget/",
       "status": 200,
-      "title": "17 Proven Ways to Make Your Brand Unmissable Online (Even on a Tiny Budget)",
-      "description": "Every day, thousands of small business owners post online… and fade into the background.\n\nYou’re doing the work — creating content, showing up — but no one seems to notice. The truth?\n It’s strategy.",
-      "handler": "spec",
+      "title": "17 Proven Ways to Make Your Brand Unmissable Online (Even on a Tiny Budget) — Lena",
+      "description": "17 Proven Ways to Make Your Brand Unmissable Online (Even on a Tiny Budget) — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1381,9 +1288,9 @@
     {
       "route": "/blog/11-reasons-customers-dont-buy-and-how-to-fix-them-fast/",
       "status": 200,
-      "title": "11 Reasons Customers Don’t Buy & How to Fix Them Fast",
-      "description": "Discover 11 hidden blockers killing your sales and 24-hour fixes to rebuild trust, value & revenue.",
-      "handler": "spec",
+      "title": "11 Reasons Customers Don’t Buy & How to Fix Them Fast — Lena",
+      "description": "11 Reasons Customers Don’t Buy & How to Fix Them Fast — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1391,21 +1298,19 @@
     {
       "route": "/blog/99-online-gigs-you-can-start-right-now-african-edition/",
       "status": 200,
-      "title": "💼 99+ Online Gigs You Can Start Right Now (African Edition)",
-      "description": "The gig economy is not coming — it’s already here.\nAcross Africa, over 21 million people earn part or all of their income online",
-      "handler": "spec",
-      "consoleErrors": [
-        "A component is `contentEditable` and contains `children` managed by React. It is now your responsibility to guarantee that none of those nodes are unexpectedly modified or duplicated. This is probably"
-      ],
+      "title": "💼 99+ Online Gigs You Can Start Right Now (African Edition) — Lena",
+      "description": "💼 99+ Online Gigs You Can Start Right Now (African Edition) — practical steps from Lena.",
+      "handler": "functional",
+      "consoleErrors": [],
       "pageErrors": [],
-      "errorCount": 1
+      "errorCount": 0
     },
     {
       "route": "/blog/14-types-of-clients-you-can-work-with-as-a-content-creator/",
       "status": 200,
-      "title": "🎯 14 Types of Clients You Can Work With as a Content Creator",
-      "description": "Discover 14 real client types you can serve using content creation skills — from executives and authors to coaches and nonprofits.",
-      "handler": "spec",
+      "title": "🎯 14 Types of Clients You Can Work With as a Content Creator — Lena",
+      "description": "🎯 14 Types of Clients You Can Work With as a Content Creator — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1413,9 +1318,9 @@
     {
       "route": "/blog/12-savvy-ways-to-use-whatsapp-for-marketing/",
       "status": 200,
-      "title": "💬 12 Savvy Ways to Use WhatsApp for Marketing",
-      "description": "💬 12 Savvy Ways to Use WhatsApp for Marketing",
-      "handler": "spec",
+      "title": "💬 12 Savvy Ways to Use WhatsApp for Marketing — Lena",
+      "description": "💬 12 Savvy Ways to Use WhatsApp for Marketing — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1423,9 +1328,9 @@
     {
       "route": "/blog/why-you-avoid-creating-content/",
       "status": 200,
-      "title": "👀 WHY YOU AVOID CREATING CONTENT",
-      "description": "WHY YOU AVOID CREATING CONTENT",
-      "handler": "spec",
+      "title": "👀 WHY YOU AVOID CREATING CONTENT — Lena",
+      "description": "👀 WHY YOU AVOID CREATING CONTENT — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1433,9 +1338,9 @@
     {
       "route": "/blog/marketing-budget-recommendations-zambia-edition/",
       "status": 200,
-      "title": "Marketing Budget Recommendations (Zambia Edition)",
-      "description": "Marketing Budget Recommendations (Zambia Edition)",
-      "handler": "spec",
+      "title": "Marketing Budget Recommendations (Zambia Edition) — Lena",
+      "description": "Marketing Budget Recommendations (Zambia Edition) — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1443,9 +1348,9 @@
     {
       "route": "/blog/marketing-budget-recommendations-global-edition/",
       "status": 200,
-      "title": "Marketing Budget Recommendations (Global Edition)",
-      "description": "Marketing Budget Recommendations (Global Edition)",
-      "handler": "spec",
+      "title": "Marketing Budget Recommendations (Global Edition) — Lena",
+      "description": "Marketing Budget Recommendations (Global Edition) — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1453,21 +1358,19 @@
     {
       "route": "/blog/susan-lumba-mwenda/",
       "status": 200,
-      "title": "Susan Lumba Mwenda",
-      "description": "Susan Lumba Mwenda. Also known as Susan Mwenda-Mulongoti or Susan at Savvypro",
-      "handler": "spec",
-      "consoleErrors": [
-        "A component is `contentEditable` and contains `children` managed by React. It is now your responsibility to guarantee that none of those nodes are unexpectedly modified or duplicated. This is probably"
-      ],
+      "title": "Susan Lumba Mwenda — Lena",
+      "description": "Susan Lumba Mwenda — practical steps from Lena.",
+      "handler": "functional",
+      "consoleErrors": [],
       "pageErrors": [],
-      "errorCount": 1
+      "errorCount": 0
     },
     {
       "route": "/blog/the-11-elements-behind-a-high-value-expert-brand/",
       "status": 200,
-      "title": "The 11 Elements Behind a High-Value Expert Brand",
-      "description": "The 11 Elements Behind a High-Value Expert Brand by Susan Mwenda-Mulongoti, also known as Susan Lumba Mwenda",
-      "handler": "spec",
+      "title": "The 11 Elements Behind a High-Value Expert Brand — Lena",
+      "description": "The 11 Elements Behind a High-Value Expert Brand — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1475,9 +1378,9 @@
     {
       "route": "/blog/are-linkedin-ads-really-the-cure-for-your-broke-ass-lead-problem/",
       "status": 200,
-      "title": "ARE LINKEDIN ADS REALLY THE CURE FOR YOUR BROKE-ASS LEAD PROBLEM?",
-      "description": "🚨 ARE LINKEDIN ADS REALLY THE CURE FOR YOUR BROKE-ASS LEAD PROBLEM?\n",
-      "handler": "spec",
+      "title": "ARE LINKEDIN ADS REALLY THE CURE FOR YOUR BROKE-ASS LEAD PROBLEM? — Lena",
+      "description": "ARE LINKEDIN ADS REALLY THE CURE FOR YOUR BROKE-ASS LEAD PROBLEM? — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1485,9 +1388,9 @@
     {
       "route": "/blog/17-ways-african-businesses-use-whatsapp-to-get-customers-with-real-examples/",
       "status": 200,
-      "title": "📱 17 Ways African Businesses Use WhatsApp to Get Customers (With Real Examples)",
-      "description": "📱 17 Ways African Businesses Use WhatsApp to Get Customers (With Real Examples)",
-      "handler": "spec",
+      "title": "📱 17 Ways African Businesses Use WhatsApp to Get Customers (With Real Examples) — Lena",
+      "description": "📱 17 Ways African Businesses Use WhatsApp to Get Customers (With Real Examples) — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1495,9 +1398,9 @@
     {
       "route": "/blog/stop-losing-sales-to-unanswered-whatsapp-messages/",
       "status": 200,
-      "title": "Stop Losing Sales to Unanswered WhatsApp Messages",
-      "description": "Stop Losing Sales to Unanswered WhatsApp Messages",
-      "handler": "spec",
+      "title": "Stop Losing Sales to Unanswered WhatsApp Messages — Lena",
+      "description": "Stop Losing Sales to Unanswered WhatsApp Messages — practical steps from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1505,23 +1408,19 @@
     {
       "route": "/blog/category/ceo-digital-strategies/766/",
       "status": 200,
-      "title": "CEO Digital Strategies",
-      "description": "Sales and Marketing",
-      "handler": "spec",
-      "consoleErrors": [
-        "Failed to load resource: net::ERR_CONNECTION_CLOSED",
-        "Failed to load resource: net::ERR_CONNECTION_CLOSED",
-        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
-      ],
+      "title": "CEO Digital Strategies articles — Lena",
+      "description": "Articles on ceo digital strategies from Lena.",
+      "handler": "functional",
+      "consoleErrors": [],
       "pageErrors": [],
-      "errorCount": 3
+      "errorCount": 0
     },
     {
       "route": "/blog/category/digital-biz-ideas/1147/",
       "status": 200,
-      "title": "Digital Biz Ideas",
-      "description": "Making Money Online : Side-Hustle Ideas",
-      "handler": "spec",
+      "title": "Digital Biz Ideas articles — Lena",
+      "description": "Articles on digital biz ideas from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1529,9 +1428,9 @@
     {
       "route": "/blog/category/growth-marketing/1149/",
       "status": 200,
-      "title": "Growth Marketing",
-      "description": "Growth Marketing in the digital era",
-      "handler": "spec",
+      "title": "Growth Marketing articles — Lena",
+      "description": "Articles on growth marketing from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1539,9 +1438,9 @@
     {
       "route": "/blog/category/freelancer-listings/2817/",
       "status": 200,
-      "title": "Freelancer Listings",
-      "description": "Freelancer Listings",
-      "handler": "spec",
+      "title": "Freelancer Listings articles — Lena",
+      "description": "Articles on freelancer listings from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1549,9 +1448,9 @@
     {
       "route": "/blog/category/personal-branding/3821/",
       "status": 200,
-      "title": "Personal Branding",
-      "description": "Personal Branding",
-      "handler": "spec",
+      "title": "Personal Branding articles — Lena",
+      "description": "Articles on personal branding from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1559,9 +1458,9 @@
     {
       "route": "/blog/category/susan-lumba-mwenda/3870/",
       "status": 200,
-      "title": "Susan Lumba Mwenda",
-      "description": "Susan Mwenda-Mulongoti",
-      "handler": "spec",
+      "title": "Susan Lumba Mwenda articles — Lena",
+      "description": "Articles on susan lumba mwenda from Lena.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1569,9 +1468,9 @@
     {
       "route": "/course-detail/infoprenuer-roadmap-ebook/3982/",
       "status": 200,
-      "title": "Ebook - Infoprenuer Roadmap",
-      "description": "null",
-      "handler": "spec",
+      "title": "Ebook - Infoprenuer Roadmap — Lena",
+      "description": "Ebook - Infoprenuer Roadmap is a general program from Lena. Work through 1 chapters and 19 lessons at your own pace, with practical exercises you can apply to a",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1579,9 +1478,9 @@
     {
       "route": "/course-detail/infopreneur-audiobook/3986/",
       "status": 200,
-      "title": "Infopreneur - Audiobook",
-      "description": "null",
-      "handler": "spec",
+      "title": "Infopreneur - Audiobook — Lena",
+      "description": "Infopreneur - Audiobook is a general program from Lena. Work through 1 chapters and 16 lessons at your own pace, with practical exercises you can apply to a rea",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1589,9 +1488,9 @@
     {
       "route": "/course-detail/social-media-content-creation-ebook/3995/",
       "status": 200,
-      "title": "Ebook - Social Media Content Creation",
-      "description": "Buy with Zambian mobile money\n\nEbook: https://productcheckout.kundananjicreations.com/checkout?pId=545\nAudiobook: https://productcheckout.kundananjicreations.com/checkout?pId=1218\n\n",
-      "handler": "spec",
+      "title": "Ebook - Social Media Content Creation — Lena",
+      "description": "Ebook - Social Media Content Creation  is a general program from Lena. Work through 1 chapters and 14 lessons at your own pace, with practical exercises you can",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1599,9 +1498,9 @@
     {
       "route": "/course-detail/infoprenuer-how-to-make-money-from-your-passion-knowledge-and-experience/4885/",
       "status": 200,
-      "title": "Create and Sell Courses Infoprenuer:- How to Make Money from Your Passion, Knowledge and Experience",
-      "description": "null",
-      "handler": "spec",
+      "title": "Create and Sell Courses Infoprenuer:- How to Make Money from Your Passion, Knowledge and Experience — Lena",
+      "description": "Create and Sell Courses Infoprenuer:- How to Make Money from Your Passion, Knowledge and Experience is a general program from Lena. Work through 8 chapters and ",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1609,9 +1508,9 @@
     {
       "route": "/course-detail/content-creation-school/7107/",
       "status": 200,
-      "title": "Content Creation Strategy",
-      "description": "Learn digital skills for modern businesses in our 3-IN-1 program where you learn Content Creation, Basics of Digital Marketing, and Digital tools.",
-      "handler": "spec",
+      "title": "Content Creation Strategy — Lena",
+      "description": "Content Creation Strategy is a general program from Lena. Work through 20 chapters and 49 lessons at your own pace, with practical exercises you can apply to a ",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1619,9 +1518,9 @@
     {
       "route": "/course-detail/audiobook-zero-to-hero-social-media-manager/10199/",
       "status": 200,
-      "title": "Audiobook - Zero to Hero Social Media Manager",
-      "description": "A step-by-step guide to becoming a well-paid social media manager.",
-      "handler": "spec",
+      "title": "Audiobook - Zero to Hero Social Media Manager — Lena",
+      "description": "Audiobook - Zero to Hero Social Media Manager is a general program from Lena. Work through 18 chapters and 21 lessons at your own pace, with practical exercises",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1629,9 +1528,9 @@
     {
       "route": "/course-detail/ebook-zero-to-hero-social-media-manager/10317/",
       "status": 200,
-      "title": "Ebook - Zero to Hero Social Media Manager",
-      "description": "A Step-by-Step Guide for a Complete Beginner to Becoming a Well-Paid Social Media Manager\n",
-      "handler": "spec",
+      "title": "Ebook - Zero to Hero Social Media Manager — Lena",
+      "description": "Ebook - Zero to Hero Social Media Manager is a general program from Lena. Work through 7 chapters and 23 lessons at your own pace, with practical exercises you ",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1639,9 +1538,9 @@
     {
       "route": "/course-detail/audiobook-social-media-content-creation/12514/",
       "status": 200,
-      "title": "Audiobook - Social Media Content Creation",
-      "description": "Audiobook - Social Media Content Creation",
-      "handler": "spec",
+      "title": "Audiobook - Social Media Content Creation — Lena",
+      "description": "Audiobook - Social Media Content Creation is a general program from Lena. Work through 11 chapters and 12 lessons at your own pace, with practical exercises you",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1649,9 +1548,9 @@
     {
       "route": "/course-detail/digital-tools/17996/",
       "status": 200,
-      "title": "Digital Tools",
-      "description": "null",
-      "handler": "spec",
+      "title": "Digital Tools — Lena",
+      "description": "Digital Tools is a general program from Lena. Work through 24 chapters and 70 lessons at your own pace, with practical exercises you can apply to a real busines",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1659,9 +1558,9 @@
     {
       "route": "/course-detail/digital-marketing-conversion-mastery/18127/",
       "status": 200,
-      "title": "Digital Marketing - Conversion Mastery",
-      "description": "null",
-      "handler": "spec",
+      "title": "Digital Marketing - Conversion Mastery — Lena",
+      "description": "Digital Marketing - Conversion Mastery is a general program from Lena. Work through 13 chapters and 22 lessons at your own pace, with practical exercises you ca",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1669,9 +1568,9 @@
     {
       "route": "/course-detail/copywriting-crash-course/23197/",
       "status": 200,
-      "title": "Words That Sell",
-      "description": "Copywriting Crash Course",
-      "handler": "spec",
+      "title": "Words That Sell — Lena",
+      "description": "Words That Sell is a general program from Lena. Work through 11 chapters and 18 lessons at your own pace, with practical exercises you can apply to a real busin",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1679,9 +1578,9 @@
     {
       "route": "/course-detail/digital-skills-fasttrack/24115/",
       "status": 200,
-      "title": "Digital Skills FastTrack",
-      "description": "null",
-      "handler": "spec",
+      "title": "Digital Skills FastTrack — Lena",
+      "description": "Digital Skills FastTrack  is a general program from Lena. Work through 11 chapters and 43 lessons at your own pace, with practical exercises you can apply to a ",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1689,9 +1588,9 @@
     {
       "route": "/course-detail/content-creation-school-2026/36467/",
       "status": 200,
-      "title": "Content Creation School 2026",
-      "description": "Content Creation School 2026",
-      "handler": "spec",
+      "title": "Content Creation School 2026 — Lena",
+      "description": "Content Creation School 2026 is a general program from Lena. Work through 28 chapters and 144 lessons at your own pace, with practical exercises you can apply t",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1699,9 +1598,9 @@
     {
       "route": "/course-detail/visbility-course-why-you-are-invible-and-how-to-change-it/40331/",
       "status": 200,
-      "title": "Visbility Course: Why You Are Invisible and How to Change It",
-      "description": "null",
-      "handler": "spec",
+      "title": "Visbility Course: Why You Are Invisible and How to Change It — Lena",
+      "description": "Visbility Course: Why You Are Invisible and How to Change It is a general program from Lena. Work through 20 chapters and 39 lessons at your own pace, with prac",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1709,9 +1608,9 @@
     {
       "route": "/course-detail/1-year-content-plan-in-3-days/41281/",
       "status": 200,
-      "title": "1 Year Content Plan in 3 Days",
-      "description": "1 Year Content Plan in 3 Days",
-      "handler": "spec",
+      "title": "1 Year Content Plan in 3 Days — Lena",
+      "description": "1 Year Content Plan in 3 Days is a general program from Lena. Work through 3 chapters and 7 lessons at your own pace, with practical exercises you can apply to ",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1719,9 +1618,9 @@
     {
       "route": "/course-detail/content-creation-school-2026-copy-1776429703034/41634/",
       "status": 200,
-      "title": "Savvypro Digital Skills Certification 2026",
-      "description": "Savvypro Digital Skills Certification 2026",
-      "handler": "spec",
+      "title": "Lena Digital Skills Certification 2026",
+      "description": "Lena Digital Skills Certification 2026 is a general program from Lena. Work through 28 chapters and 143 lessons at your own pace, with practical exercises you c",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1729,9 +1628,9 @@
     {
       "route": "/course-detail/manage-and-grow-your-business/42538/",
       "status": 200,
-      "title": "Manage and Grow Your Business",
-      "description": "Manage and Grow Your Business",
-      "handler": "spec",
+      "title": "Manage and Grow Your Business — Lena",
+      "description": "Manage and Grow Your Business is a general program from Lena. Work through 0 chapters and 0 lessons at your own pace, with practical exercises you can apply to ",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1739,9 +1638,9 @@
     {
       "route": "/course-detail/content-creation-school-2026-copy-1790672869460/49068/",
       "status": 200,
-      "title": "CCS Free Program",
-      "description": "Content Creation School - Free Program",
-      "handler": "spec",
+      "title": "CCS Free Program — Lena",
+      "description": "CCS Free Program is a general program from Lena. Work through 28 chapters and 144 lessons at your own pace, with practical exercises you can apply to a real bus",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1749,9 +1648,9 @@
     {
       "route": "/course-detail/content-creation-school-2026-tutor-1790673216325/49070/",
       "status": 200,
-      "title": "Content Creation School",
-      "description": "Content Creation School ",
-      "handler": "spec",
+      "title": "Content Creation School — Lena",
+      "description": "Content Creation School is a general program from Lena. Work through 28 chapters and 144 lessons at your own pace, with practical exercises you can apply to a r",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1759,9 +1658,9 @@
     {
       "route": "/course-detail/start-smallthink-big/49186/",
       "status": 200,
-      "title": "Start Small.Think Big",
-      "description": "Start Small.Think Big",
-      "handler": "spec",
+      "title": "Start Small.Think Big — Lena",
+      "description": "Start Small.Think Big is a general program from Lena. Work through 0 chapters and 0 lessons at your own pace, with practical exercises you can apply to a real b",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1769,9 +1668,9 @@
     {
       "route": "/course-detail/start-where-you-are-audiobook/49791/",
       "status": 200,
-      "title": "Start Where You Are - Audiobook",
-      "description": "STWYA",
-      "handler": "spec",
+      "title": "Start Where You Are - Audiobook — Lena",
+      "description": "Start Where You Are - Audiobook is a general program from Lena. Work through 1 chapters and 8 lessons at your own pace, with practical exercises you can apply t",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1779,9 +1678,9 @@
     {
       "route": "/course-detail/ebook-zero-to-hero-social-media-manager-copy-1792212437299/49792/",
       "status": 200,
-      "title": "Free Ebook - Zero to Hero Social Media Manager",
-      "description": "A Step-by-Step Guide for a Complete Beginner to Becoming a Well-Paid Social Media Manager\n",
-      "handler": "spec",
+      "title": "Free Ebook - Zero to Hero Social Media Manager — Lena",
+      "description": "Free Ebook - Zero to Hero Social Media Manager is a general program from Lena. Work through 7 chapters and 23 lessons at your own pace, with practical exercises",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1789,9 +1688,9 @@
     {
       "route": "/course-detail/audiobook-zero-to-hero-social-media-manager-copy-1792212460894/49793/",
       "status": 200,
-      "title": "Free Audiobook - Zero to Hero Social Media Manager",
-      "description": "A step-by-step guide to becoming a well-paid social media manager.",
-      "handler": "spec",
+      "title": "Free Audiobook - Zero to Hero Social Media Manager — Lena",
+      "description": "Free Audiobook - Zero to Hero Social Media Manager is a general program from Lena. Work through 18 chapters and 21 lessons at your own pace, with practical exer",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1799,9 +1698,9 @@
     {
       "route": "/course-detail/infopreneur-audiobook-copy-1792213073560/49794/",
       "status": 200,
-      "title": "Infopreneur - Free Audiobook",
-      "description": "null",
-      "handler": "spec",
+      "title": "Infopreneur - Free Audiobook — Lena",
+      "description": "Infopreneur - Free Audiobook is a general program from Lena. Work through 1 chapters and 16 lessons at your own pace, with practical exercises you can apply to ",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1809,9 +1708,9 @@
     {
       "route": "/course-detail/infoprenuer-roadmap-ebook-copy-1792213119365/49795/",
       "status": 200,
-      "title": "Free Ebook - Infoprenuer Roadmap",
-      "description": "null",
-      "handler": "spec",
+      "title": "Free Ebook - Infoprenuer Roadmap — Lena",
+      "description": "Free Ebook - Infoprenuer Roadmap is a general program from Lena. Work through 1 chapters and 19 lessons at your own pace, with practical exercises you can apply",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1819,9 +1718,9 @@
     {
       "route": "/course-detail/social-media-content-creation-ebook-copy-1792214265244/49796/",
       "status": 200,
-      "title": "Free Ebook - Social Media Content Creation",
-      "description": "Buy with Zambian mobile money\n\nFree Ebook: https://productcheckout.kundananjicreations.com/checkout?pId=545\nAudiobook: https://productcheckout.kundananjicreations.com/checkout?pId=1218\n\n",
-      "handler": "spec",
+      "title": "Free Ebook - Social Media Content Creation — Lena",
+      "description": "Free Ebook - Social Media Content Creation  is a general program from Lena. Work through 1 chapters and 14 lessons at your own pace, with practical exercises yo",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1829,9 +1728,9 @@
     {
       "route": "/course-detail/audiobook-social-media-content-creation-copy-1792214327806/49797/",
       "status": 200,
-      "title": "Free Audiobook - Social Media Content Creation",
-      "description": "Free Audiobook - Social Media Content Creation",
-      "handler": "spec",
+      "title": "Free Audiobook - Social Media Content Creation — Lena",
+      "description": "Free Audiobook - Social Media Content Creation is a general program from Lena. Work through 11 chapters and 12 lessons at your own pace, with practical exercise",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1839,9 +1738,9 @@
     {
       "route": "/course-detail/free-audiobook-social-media-paid-ads/49801/",
       "status": 200,
-      "title": "Free Audiobook - Social Media Paid Ads",
-      "description": "Free Audiobook - Social Media Paid Ads",
-      "handler": "spec",
+      "title": "Free Audiobook - Social Media Paid Ads — Lena",
+      "description": "Free Audiobook - Social Media Paid Ads is a general program from Lena. Work through 1 chapters and 10 lessons at your own pace, with practical exercises you can",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1849,9 +1748,9 @@
     {
       "route": "/course-detail/how-to-create-and-sell-your-first-online-course/49870/",
       "status": 200,
-      "title": "Free Ebook - How to Create and Sell Your First Online Course",
-      "description": "A Step-By-Step Guide To Package Your Passion, Knowledge, And Experience Into A  Course Your Students Will Love.",
-      "handler": "spec",
+      "title": "Free Ebook - How to Create and Sell Your First Online Course — Lena",
+      "description": "Free Ebook - How to Create and Sell Your First Online Course is a general program from Lena. Work through 1 chapters and 22 lessons at your own pace, with pract",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1859,9 +1758,9 @@
     {
       "route": "/course-detail/free-audiobook-how-to-create-and-sell-your-first-online-course/49906/",
       "status": 200,
-      "title": "Free Audiobook - How to Create and Sell Your First Online Course",
-      "description": "Free Audiobook - How to Create and Sell Your First Online Course",
-      "handler": "spec",
+      "title": "Free Audiobook - How to Create and Sell Your First Online Course — Lena",
+      "description": "Free Audiobook - How to Create and Sell Your First Online Course is a general program from Lena. Work through 1 chapters and 17 lessons at your own pace, with p",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1869,9 +1768,9 @@
     {
       "route": "/course-detail/free-audiobook-autopilot-sales-system/49908/",
       "status": 200,
-      "title": "Free Audiobook - Autopilot Sales System",
-      "description": "Free Audiobook - Autopilot Sales System",
-      "handler": "spec",
+      "title": "Free Audiobook - Autopilot Sales System — Lena",
+      "description": "Free Audiobook - Autopilot Sales System is a general program from Lena. Work through 0 chapters and 0 lessons at your own pace, with practical exercises you can",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1879,9 +1778,9 @@
     {
       "route": "/course-detail/start-where-you-are-audiobook-copy-1792925319820/50151/",
       "status": 200,
-      "title": "Start Where You Are - Free Audiobook",
-      "description": "STWYA",
-      "handler": "spec",
+      "title": "Start Where You Are - Free Audiobook — Lena",
+      "description": "Start Where You Are - Free Audiobook is a general program from Lena. Work through 1 chapters and 8 lessons at your own pace, with practical exercises you can ap",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1889,36 +1788,29 @@
     {
       "route": "/community/650/",
       "status": 200,
-      "title": "VIP",
-      "description": "\nBy invitation only.",
-      "handler": "spec",
-      "consoleErrors": [
-        "A component is `contentEditable` and contains `children` managed by React. It is now your responsibility to guarantee that none of those nodes are unexpectedly modified or duplicated. This is probably"
-      ],
-      "pageErrors": [
-        "GOTO: TimeoutError: page.goto: Timeout 90000ms exceeded."
-      ],
-      "errorCount": 2
+      "title": "Community — Lena · Group 650",
+      "description": "Community — courses, books and learning resources from Lena. Group 650.",
+      "handler": "functional",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "errorCount": 0
     },
     {
       "route": "/community/834/",
       "status": 200,
-      "title": "Savvypro Starter Chatgroup",
-      "description": "Group discussion, posts and member contributions.",
-      "handler": "spec",
-      "consoleErrors": [
-        "Loading the image 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/d3/18/dad31873-6900-01cb-7c7a-4da0a6390190/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/1200x630wa.png' violates the foll",
-        "Loading the image 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/d3/18/dad31873-6900-01cb-7c7a-4da0a6390190/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/1200x630wa.png' violates the foll"
-      ],
+      "title": "Community — Lena · Group 834",
+      "description": "Community — courses, books and learning resources from Lena. Group 834.",
+      "handler": "functional",
+      "consoleErrors": [],
       "pageErrors": [],
-      "errorCount": 2
+      "errorCount": 0
     },
     {
       "route": "/community/853/",
       "status": 200,
-      "title": "Content Creation School Chatgroup",
-      "description": "Let's discuss Freelancing",
-      "handler": "spec",
+      "title": "Community — Lena · Group 853",
+      "description": "Community — courses, books and learning resources from Lena. Group 853.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1926,9 +1818,9 @@
     {
       "route": "/community/4943/",
       "status": 200,
-      "title": "Digital Skills Bundle Forum",
-      "description": "Group discussion, posts and member contributions.",
-      "handler": "spec",
+      "title": "Community — Lena · Group 4943",
+      "description": "Community — courses, books and learning resources from Lena. Group 4943.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0
@@ -1936,9 +1828,9 @@
     {
       "route": "/community/4944/",
       "status": 200,
-      "title": "Digital Skills Bundle Forum",
-      "description": "Group discussion, posts and member contributions.",
-      "handler": "spec",
+      "title": "Community — Lena · Group 4944",
+      "description": "Community — courses, books and learning resources from Lena. Group 4944.",
+      "handler": "functional",
       "consoleErrors": [],
       "pageErrors": [],
       "errorCount": 0

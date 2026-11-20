@@ -62,7 +62,7 @@ export async function POST(req: Request) {
     const id = `appt_${Date.now()}`
     const ics = createIcsEvent({
       uid: id,
-      title: 'Lena Learning Coaching Appointment',
+      title: 'SavvyPro Coaching Appointment',
       description: reason ?? '1-on-1 coaching session',
       startsAt: start,
       endsAt: end,

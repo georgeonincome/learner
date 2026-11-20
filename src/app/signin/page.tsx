@@ -15,15 +15,15 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
     : '')
   if (!fromRef) {
     return buildMetadata({
-      title: 'Sign in to your Lena account',
-      description: 'Sign in to continue to your Lena courses, books and dashboard.',
+      title: 'Sign in to your SavvyPro account',
+      description: 'Sign in to continue to your SavvyPro courses, books and dashboard.',
       path: '/signin',
     })
   }
   const label = fromRef.replace(/[-_]/g, ' ')
   return buildMetadata({
     title: `Sign in — ${label}`,
-    description: `Sign in to continue with ${label} on Lena — courses, books and digital skills training.`,
+    description: `Sign in to continue with ${label} on SavvyPro — courses, books and digital skills training.`,
     path: `/signin?ref=${encodeURIComponent(fromRef)}`,
     noIndex: true,
   })

@@ -7,7 +7,7 @@ import { hasBookAccess } from '@/lib/access'
 import { AppSurface } from '@/components/layout/AppSurface'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'My Library — Lena Learning', description: 'Books and digital products you own.' }
+export const metadata = { title: 'My Library — SavvyPro', description: 'Books and digital products you own.' }
 
 /** Library: owned books (purchased, claimed or membership-accessible). */
 export default async function LibraryPage() {

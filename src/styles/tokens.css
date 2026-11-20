@@ -1,72 +1,72 @@
 /**
- * tokens.css — Lena theme (ORIGINAL palette; audit J4/J5, decision D3).
- * Variable NAMES are kept stable so components keep working; VALUES are the
- * Lena brand, not the reference's. The reference palette (#6662ff/#00a3ff/
- * #ff007a/navy) must never appear here — brand-scan enforces this.
+ * tokens.css — SavvyPro theme.
+ * Adopted from the reference savvypro.org siteVariables + compiled CSS:
+ *   primary #6662ff / hover #3a34df · action #00a3ff · CTA #ff007a
+ *   ink #090e21 · navy #101b2f · slate #16243e · light gray #d9d9d9
+ * Variable NAMES are stable so components keep working; VALUES are the reference brand.
  * Brand facts live in src/content/brand.json; this file is the Tailwind theme.
  */
 
 :root {
   /* 1. Brand tokens ------------------------------------------------------- */
-  --brand-name: 'Lena';
-  --brand-logo: '/logo.svg';
-  --brand-primary: #0e7c66;
-  --brand-primary-hover: #0a5c4c;
-  --brand-action: #0e7c66;
-  --brand-action-hover: #0a5c4c;
-  --brand-cta: #e8a33d;
-  --brand-cta-hover: #c8862b;
-  --brand-ink: #0b1f1a;
-  --brand-surface: #12241e;
-  --brand-surface-elevated: #1a3129;
+  --brand-name: 'SavvyPro';
+  --brand-logo: '/assets/logo.png';
+  --brand-primary: #6662ff;
+  --brand-primary-hover: #3a34df;
+  --brand-action: #00a3ff;
+  --brand-action-hover: #3b3b3b;
+  --brand-cta: #ff007a;
+  --brand-cta-hover: #3b3b3b;
+  --brand-ink: #090e21;
+  --brand-surface: #101b2f;
+  --brand-surface-elevated: #16243e;
 
-  /* 2. Runtime theme variables (legacy spec pages until M9 retirement).
-        Mapped to Lena tokens so no reference color leaks through. --------- */
-  --ezy_variable_WDV7i_LNXDl: var(--brand-primary);
-  --ezy_variable_WDV7i_LNXDs: var(--brand-primary-hover);
-  --ezy_variable_WDV7i_LNXDt: #ffffff;
-  --ezy_variable_WDV7i_LNXDu: #f2f7f4;
-  --ezy_variable_WDV7i_LNXDv: var(--brand-primary-hover);
-  --ezy_variable_WDV7i_LNXDw: #f2f7f4;
-  --ezy_variable_WDV7i_LNXDx: #ffffff;
-  --ezy_variable_WDV7i_LNXDy: #f2f7f4;
-  --ezy_variable_WDV7i_LNXDz: #ffffff;
-  --ezy_variable_WDV7i_LNXEo: #ffffff;
-  --ezy_variable_WDV7i_LNXEp: #ffffff;
-  --ezy_variable_WDV7i_LNXEq: #ffffff;
-  --ezy_variable_WDV7i_LNXEr: #0b1f1a;
-  --ezy_variable_WDV7i_LNXEs: var(--brand-primary-hover);
+  /* 2. Runtime theme variables (reference siteVariables, WDV7i collection). */
+  --ezy_variable_WDV7i_LNXDl: #6662ff;   /* Primary color */
+  --ezy_variable_WDV7i_LNXDs: #3a34df;   /* Primary color hover */
+  --ezy_variable_WDV7i_LNXDw: #000000;   /* Heading text */
+  --ezy_variable_WDV7i_LNXDy: #000000;   /* Body text */
+  --ezy_variable_WDV7i_LNXDx: #ffffff;   /* Banner text */
+  --ezy_variable_WDV7i_LNXDz: #ffffff;   /* Primary button text */
+  --ezy_variable_WDV7i_LNXEo: #ffffff;   /* Primary button text hover */
+  --ezy_variable_WDV7i_LNXEp: #ffffff;   /* Secondary button bg */
+  --ezy_variable_WDV7i_LNXEq: #ffffff;   /* Secondary button bg hover */
+  --ezy_variable_WDV7i_LNXEr: #000000;   /* Secondary button text */
+  --ezy_variable_WDV7i_LNXEs: #3a34df;   /* Secondary button text hover */
+  --ezy_variable_WDV7i_LNXDt: #ffffff;   /* Navbar item bg */
+  --ezy_variable_WDV7i_LNXDu: #000000;   /* Navbar item text */
+  --ezy_variable_WDV7i_LNXDv: #3a34df;   /* Navbar item text hover */
 
   --ezy-header-height: 0px;
 
-  /* Ezy palette scale remapped to Lena teal/green-gray (original values). */
-  --ezyPrimary: #0e7c66;
-  --ezyPrimaryHover: #0a5c4c;
-  --ezyPrimary500: #0e7c66;
-  --ezyPrimary400: #17937a;
-  --ezyPrimary300: #3aab92;
-  --ezyPrimary200: #7cc7b4;
-  --ezyPrimary100: #bfe3d8;
-  --ezyPrimary50: #e6f4ef;
-  --ezyPrimary25: #f2faf7;
-  --ezyGray950: #0b1f1a;
-  --ezyGray900: #12241e;
-  --ezyGray800: #1a3129;
-  --ezyGray750: #224034;
-  --ezyGray700: #2e4a3f;
-  --ezyGray600: #466156;
-  --ezyGray500: #5f7d70;
-  --ezyGray400: #84a094;
-  --ezyGray300: #aec4ba;
-  --ezyGray250: #c9dad2;
-  --ezyGray200: #dce5e0;
-  --ezyGray100: #ecf2ef;
-  --ezyGray50: #f4f7f5;
-  --ezyGray25: #fafcfb;
+  /* Ezy palette scale (reference values). */
+  --ezyPrimary: #6662ff;
+  --ezyPrimaryHover: #3a34df;
+  --ezyPrimary500: #6662ff;
+  --ezyPrimary400: #8581ff;
+  --ezyPrimary300: #a3a0ff;
+  --ezyPrimary200: #c1c0ff;
+  --ezyPrimary100: #e0dfff;
+  --ezyPrimary50: #efefff;
+  --ezyPrimary25: #f7f7ff;
+  --ezyGray950: #0b1220;
+  --ezyGray900: #101b2f;
+  --ezyGray800: #16243e;
+  --ezyGray750: #1d3150;
+  --ezyGray700: #274063;
+  --ezyGray600: #3a5478;
+  --ezyGray500: #5b6475;
+  --ezyGray400: #94a3b8;
+  --ezyGray300: #cbd5e1;
+  --ezyGray250: #e2e8f0;
+  --ezyGray200: #eef2f7;
+  --ezyGray100: #f4f6f9;
+  --ezyGray50: #f8fafc;
+  --ezyGray25: #fcfdfe;
 }
 
 @theme inline {
-  /* Ezy palette -> Tailwind color utilities (Lena values) */
+  /* Ezy palette -> Tailwind color utilities (reference values) */
   --color-ezy-primary: var(--ezyPrimary);
   --color-ezy-primary-hover: var(--ezyPrimaryHover);
   --color-ezy-primary-500: var(--ezyPrimary500);
@@ -91,34 +91,34 @@
   --color-ezy-gray-50: var(--ezyGray50);
   --color-ezy-gray-25: var(--ezyGray25);
 
-  /* Component tokens (Lena values) */
+  /* Component tokens (reference values) */
   --color-primary: var(--brand-primary);
   --color-primary-hover: var(--brand-primary-hover);
-  --color-primary-text: #3aab92;
+  --color-primary-text: #ffffff;
   --color-blue: var(--brand-action);
   --color-blue-hover: var(--brand-action-hover);
   --color-magenta: var(--brand-cta);
   --color-magenta-hover: var(--brand-cta-hover);
   --color-cta: var(--brand-cta);
   --color-cta-hover: var(--brand-cta-hover);
-  --color-cta-text: #0b1f1a;
+  --color-cta-text: #ffffff;
   --color-dark-navy: var(--brand-surface);
   --color-dark-slate: var(--brand-surface-elevated);
-  --color-near-black: #0b1f1a;
-  --color-light-gray: #dce5e0;
-  --color-off-white: #f2f7f4;
-  --color-gray-text: #84a094;
-  --color-text-muted: #9db3a8;
-  --color-border: #2e4a3f;
-  --color-badge: #1e3a31;
+  --color-near-black: #110011;
+  --color-light-gray: #d9d9d9;
+  --color-off-white: #f8f7f7;
+  --color-gray-text: #94a3b8;
+  --color-text-muted: #94a3b8;
+  --color-border: #64748b;
+  --color-badge: #e6f1fb;
   --color-hero-bg: var(--brand-ink);
-  --color-nprogress: #e8a33d;
+  --color-nprogress: #29d;
 
   --color-bg-hero: var(--brand-ink);
   --color-bg-surface: var(--brand-surface);
   --color-bg-surface-elevated: var(--brand-surface-elevated);
   --color-text-primary: var(--color-off-white);
-  --color-text-secondary: #dce8e2;
+  --color-text-secondary: #d1d5db;
   --color-border-card: var(--color-border);
   --color-text-dark-on-light: var(--brand-surface-elevated);
   --color-text-white: #ffffff;
@@ -126,14 +126,14 @@
   --color-surface: var(--brand-surface);
   --color-surface-elevated: var(--brand-surface-elevated);
 
-  --color-success: #1e7d46;
-  --color-danger: #c0392b;
-  --color-warning: #b7791f;
-  --color-info: #2c6e9b;
+  --color-success: #3cb733;
+  --color-danger: #e93136;
+  --color-warning: #ffc107;
+  --color-info: #003366;
 
-  --font-family-heading: Verdana, 'Lucida Sans Unicode', Arial, sans-serif;
+  --font-family-heading: Poppins, Verdana, 'Lucida Sans Unicode', Arial, sans-serif;
   --font-family-body: Figtree, 'Lucida Sans Unicode', 'Twemoji Country Flags', sans-serif;
-  --font-family-hero: 'Lucida Sans Unicode', sans-serif;
+  --font-family-hero: Verdana, 'Lucida Sans Unicode', Arial, sans-serif;
 
   --radius-button: 5px;
   --radius-card: 10px;

@@ -10,7 +10,7 @@ export const revalidate = 3600
 
 export const metadata: Metadata = buildMetadata({
   title: 'Blog — tips & strategies for digital business',
-  description: 'Practical articles on freelancing, content creation, digital marketing and growing an online business from Lena.',
+  description: 'Practical articles on freelancing, content creation, digital marketing and growing an online business from SavvyPro.',
   path: '/blog',
 })
 
@@ -66,7 +66,7 @@ export default async function BlogListPage({ searchParams }: { searchParams: Pro
       </main>
       <Footer />
       <JsonLd data={[
-        collectionPageLd({ name: 'Lena Blog', description: 'Tips and strategies for digital business.', path: '/blog', items: posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })) }),
+        collectionPageLd({ name: 'SavvyPro Blog', description: 'Tips and strategies for digital business.', path: '/blog', items: posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })) }),
         breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }]),
       ]} />
     </>

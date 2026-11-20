@@ -3,7 +3,7 @@ import { CartPanel } from '@/components/commerce/CartPanel'
 import { AppSurface } from '@/components/layout/AppSurface'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Your cart — Lena Learning', description: 'Review the items in your cart.' }
+export const metadata = { title: 'Your cart — SavvyPro', description: 'Review the items in your cart.' }
 
 export default function CartPage() {
   return (

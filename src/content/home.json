@@ -1,148 +1,104 @@
 {
   "brand": {
-    "name": "Lena",
-    "tagline": "Explore · Learn · Get Support · Get Real-World Help",
-    "description": "Training, coaching and expert guidance for people creating what comes next.",
-    "logo": "/logo.svg",
+    "name": "SavvyPro",
+    "tagline": "Learn. Get Guidance. Get Hands-On Help.",
+    "description": "Courses, coaching and expert support for people building what's next.",
+    "logo": "/assets/logo.png",
     "colors": {
-      "primary": "#00a3ff",
+      "primary": "#6662ff",
       "blue": "#00a3ff",
-      "magenta": "#df1488",
+      "magenta": "#ff007a",
       "dark": "#101b2f",
       "darkSlate": "#16243e",
       "nearBlack": "#110011",
       "lightGray": "#d9d9d9",
       "heroBg": "#090e21",
       "badge": "#e6f1fb",
-      "border": "#d9d9d9",
+      "border": "#64748b",
       "grayText": "#5b6475",
-      "offWhite": "rgb(248,247,247)",
-      "textGray": "#5B6475",
+      "offWhite": "#f8f7f7",
       "nProgress": "#29D"
     }
   },
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Courses", "href": "/courses" },
+    { "label": "Learn Digital Skills", "href": "/learn-digital-skills" },
+    { "label": "Private Lessons", "href": "/learning-with-a-coach" },
+    { "label": "Books", "href": "/books" },
+    { "label": "CMO Services", "href": "/business-solutions" },
+    { "label": "Contact Us", "href": "/contact-us" },
+    { "label": "STUDENT LOGIN", "href": "/signin" },
+    { "label": "Sign up", "href": "/signup" }
+  ],
   "hero": {
-    "headline": "Build Real Skills and Digital Systems That Help Your Business Grow.",
-    "sub": "Practical tools, skills, training and hands-on support to grow revenue and strengthen your brand.",
+    "eyebrow": "SavvyPro",
+    "headline": "Build the Skills and Digital Systems to Grow Your Business",
+    "sub": "Practical systems, skills, training and hands-on help to grow revenue and build your brand.",
     "stats": [
-      {
-        "value": "3,000+",
-        "label": "students"
-      },
-      {
-        "value": "12+",
-        "label": "Countries"
-      },
-      {
-        "value": "30+",
-        "label": "corporate clients"
-      },
-      {
-        "value": "14+",
-        "label": "years of real results."
-      }
+      { "value": "3,000+", "label": "students" },
+      { "value": "12+", "label": "Countries" },
+      { "value": "30+", "label": "corporate clients" },
+      { "value": "14+", "label": "years of real results." }
     ],
     "ctas": [
-      {
-        "label": "Start a Free Class",
-        "href": "/learning-hub",
-        "variant": "blue"
-      },
-      {
-        "label": "Explore CEO Digital Strategies",
-        "href": "/ceo-digital-strategy",
-        "variant": "magenta"
-      }
+      { "label": "Start a Free Class", "href": "/learning-hub", "variant": "blue" },
+      { "label": "Explore CEO Digital Strategies", "href": "/ceo-digital-strategy", "variant": "magenta" }
     ]
   },
-  "paths": [
-    {
-      "id": 1,
-      "title": "I am Starting A Business",
-      "button": "Get Started",
-      "sub": "Not sure where to begin? Discover the skills, resources and a clear path to make your idea real."
-    },
-    {
-      "id": 2,
-      "title": "I want to learn Digital Skills",
-      "button": "Start Free",
-      "sub": "Build useful, hands-on digital skills for work, creating, growing and marketing what you offer."
-    },
-    {
-      "id": 3,
-      "title": "I have a Small Business",
-      "button": "Grow My Business",
-      "sub": "Create the marketing, sales and business systems that strengthen your operations and lift revenue."
-    },
-    {
-      "id": 4,
-      "title": "I have Expertise to Build On",
-      "button": "Build My Brand",
-      "sub": "Convert your knowledge into a stronger brand, an offer, or a service. Grow your digital capability to take your expertise further."
-    },
-    {
-      "id": 5,
-      "title": "My Business is Established",
-      "button": "Business Solutions",
-      "sub": "Sharpen the tools, digital know-how your business needs, plus the team capacity to operate and reach the next level."
-    }
-  ],
-  "testimonials": [
-    {
-      "name": "Ken Gunsalu",
-      "role": "Nutritionist & Agribusiness owner, NutriCare Malawi",
-      "segment": "Small Business",
-      "quote": "I once paid a designer for each poster. Now I create them myself in under an hour, including my porridge packaging.",
-      "result": "Cuts design costs and produces his own packaging."
-    },
-    {
-      "name": "Wyonna Jean Britten",
-      "role": "CEO, The Organic Biochemist, Zimbabwe",
-      "segment": "Established business",
-      "quote": "The lessons covered exactly what my business needed. I never felt I was spending time on irrelevant material.",
-      "result": "Stronger web presence; now guides other small firms."
-    },
-    {
-      "name": "Timothy Choongo",
-      "role": "Teacher & web programmer, Zambia",
-      "segment": "Expertise",
-      "quote": "Through CCS I applied AI to my web work, automated WhatsApp, and promoted and sold my digital products.",
-      "result": "Facebook audience grew from 4,000 to nearly 6,000."
-    },
-    {
-      "name": "Marian K. Shevtsov",
-      "role": "Economist & parenting coach, Netherlands",
-      "segment": "Startup",
-      "quote": "The lessons felt relevant and helped me finally try content creation. It has been a rewarding experience.",
-      "result": "Building a base to launch her own digital business."
-    },
-    {
-      "name": "Chisanga Simwenwa",
-      "role": "Founder, digital marketing agency, Zambia",
-      "segment": "Established business",
-      "quote": "I came to CCS already running digital marketing. Now I manage several clients efficiently, deliver more professional work, and can train my team.",
-      "result": "Now winning higher-end clients."
-    },
-    {
-      "name": "Suwilanji Phiri",
-      "role": "Clinician & social media manager, Zambia",
-      "segment": "Freelancer - Digital Skills",
-      "quote": "Very practical and simple to follow.",
-      "result": "Now securing local and international gigs."
-    }
-  ],
-  "pillars": [
-    {
-      "title": "Learn to do it yourself.",
-      "sub": "Courses, programmes and practical resources that build the skills and knowledge you need."
-    },
-    {
-      "title": "Get expert guidance.",
-      "sub": "Get advice. Coaching, feedback and strategic direction so you can make better decisions and keep moving."
-    },
-    {
-      "title": "Bring in help.",
-      "sub": "Bring in expert support to strengthen the systems, digital skills and team capacity your business needs for its next stage."
-    }
-  ]
+  "pathPicker": {
+    "heading": "Pick an option: Where are you right now?",
+    "paths": [
+      { "id": 1, "title": "I am Starting A Business", "button": "Get Started", "href": "/getting-started-page", "sub": "Getting started? Find the practical skills, resources and next steps to turn your idea into something real." },
+      { "id": 2, "title": "I want to learn Digital Skills", "button": "Start Free", "href": "/learn-digital-skills", "sub": "Get practical, hands-on training to build the digital skills you need to work, create, grow, and market." },
+      { "id": 3, "title": "I have a Small Business", "button": "Grow My Business", "href": "/grow-my-business", "sub": "Build the marketing, sales and business systems you need to strengthen your operations and grow revenue." },
+      { "id": 4, "title": "I have Expertise to Build On", "button": "Build My Brand", "href": "/build-your-expert-business", "sub": "Turn what you know into a stronger brand, business, product or service. Build the digital capability to take your expertise further." },
+      { "id": 5, "title": "My Business is Established", "button": "Business Solutions", "href": "/business-solutions", "sub": "Strengthen the systems, digital capability and team capacity your business needs to operate and grow at the next level." }
+    ]
+  },
+  "account": {
+    "heading": "Already have an account?",
+    "text": "If you are here to create an account or login to your existing account",
+    "loginLabel": "Login Here",
+    "loginHref": "/signin",
+    "altHeading": "Something else",
+    "altText": "Have a different inquiry?",
+    "altLabel": "Chat with us",
+    "altHref": "/contact-us"
+  },
+  "testimonials": {
+    "eyebrow": "STUDENT & CLIENT STORIES",
+    "heading": "Real People. Real Skills. Real Results.",
+    "sub": "Hear from students at every stage of their business journey.",
+    "items": [
+      { "name": "Ken Gunsalu", "role": "Nutritionist and Agribusiness owner, NutriCare Malawi", "segment": "Small Business", "quote": "I used to pay designers for every poster. Now I do it myself in under an hour, even my porridge packaging.", "result": "Saves on designer fees and creates his own packaging.", "image": "/assets/testimonial-ken.jpeg" },
+      { "name": "Wyonna Jean Britten", "role": "CEO, The Organic Biochemist, Zimbabwe", "segment": "Established business", "quote": "The topics focused on exactly what my business needs. I never felt like I was wasting time on things I didn't need.", "result": "Stronger online presence, now helping other small businesses grow.", "image": "/assets/testimonial-wyonna.jpeg" },
+      { "name": "Timothy Choongo", "role": "Teacher and web programmer, Zambia", "segment": "Expertise", "quote": "CCS enabled me to use AI in my web programming, automate my WhatsApp, and advertise and sell my digital products.", "result": "Facebook page grew from 4,000 to almost 6,000 followers.", "image": "/assets/testimonial-timothy.jpg" },
+      { "name": "Marian K. Shevtsov", "role": "Economist and parenting coach, Netherlands", "segment": "Startup", "quote": "It was relatable, and it made it easy for me to finally give content creation a chance. The best journey I have ever been on.", "result": "Building the foundation to launch her own digital business.", "image": "/assets/testimonial-marian.jpg" },
+      { "name": "Chisanga Simwenwa", "role": "Founder, digital marketing agency, Zambia", "segment": "Established business", "quote": "I joined CCS already doing digital marketing. Now I serve multiple clients efficiently, deliver more professionally, and can train my own team.", "result": "Now attracting high-end clients.", "image": "/assets/testimonial-chisanga.png" },
+      { "name": "Suwilanji Phiri", "role": "Clinician and social media manager, Zambia", "segment": "Freelancer - Digital Skills", "quote": "It was very practical and easy to understand.", "result": "Now landing jobs, local and international.", "image": "/placeholder.svg" }
+    ]
+  },
+  "pillars": {
+    "eyebrow": "MORE THAN COURSES",
+    "sub": "Practical ways to build your digital capacity",
+    "items": [
+      { "title": "LEARNING", "sub": "Learn to do it yourself. Courses, programs and practical resources to build the skills and knowledge you need." },
+      { "title": "COACHING", "sub": "Get expert guidance. Coaching, feedback and strategic support to help you make better decisions and move forward." },
+      { "title": "HIRE HANDS-ON HELP", "sub": "Bring in an expert. Hands-on consulting and implementation support for bigger problems, bigger businesses and bigger moves." }
+    ],
+    "cta": { "label": "Find My Path", "href": "/choose-your-path" }
+  },
+  "footer": {
+    "heading": "SavvyPro",
+    "tagline": "Explore",
+    "line1": "Learn. Get Guidance. Get Hands-On Help. Courses, coaching and expert support for people building what's next.",
+    "line2": "Learn · Get Guidance · Get Hands-On Help",
+    "loginLabel": "Already have an account?",
+    "login": "Log in",
+    "loginHref": "/signin",
+    "altLabel": "Something else?",
+    "alt": "Contact Us",
+    "altHref": "/contact-us"
+  }
 }

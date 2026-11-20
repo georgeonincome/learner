@@ -18,7 +18,7 @@ function fmtDuration(sec: number): string {
 /**
  * DB-driven course detail (M5). Renders the real curriculum (chapters + lessons
  * with types and free previews) from Turso, multi-currency server-resolved
- * pricing, and the reference course-detail anatomy with original Lena branding.
+ * pricing, and the reference course-detail anatomy with original SavvyPro branding.
  */
 export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
   const course = (await getCourse(slug)) ?? (await getCourse(id))

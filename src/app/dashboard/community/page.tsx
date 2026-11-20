@@ -4,7 +4,7 @@ import { parseJson } from '@/lib/content'
 import { AppSurface } from '@/components/layout/AppSurface'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Community — Lena Learning' }
+export const metadata = { title: 'Community — SavvyPro' }
 
 export default async function CommunityIndexPage() {
   const spaces = await listSpaces()

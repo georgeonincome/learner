@@ -21,7 +21,7 @@ export async function sendEmail(input: MailInput): Promise<{ delivered: boolean;
         auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD },
       })
       await transport.sendMail({
-        from: process.env.SMTP_FROM || 'Lena Learning <no-reply@lena.local>',
+        from: process.env.SMTP_FROM || 'SavvyPro <no-reply@savvypro.org>',
         to: input.to, subject: input.subject, html: input.html,
       })
       delivered = true
@@ -40,17 +40,17 @@ export async function sendEmail(input: MailInput): Promise<{ delivered: boolean;
 const wrap = (title: string, body: string) =>
   `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14213d">
      <h1 style="font-size:20px">${title}</h1>${body}
-     <p style="font-size:12px;color:#667">Lena Learning · ${new Date().getFullYear()}</p>
+     <p style="font-size:12px;color:#667">SavvyPro · ${new Date().getFullYear()}</p>
    </div>`
 
 export const templates = {
   receipt: (name: string, orderId: string, amount: string) => ({
-    subject: `Your Lena Learning receipt (${orderId})`,
+    subject: `Your SavvyPro receipt (${orderId})`,
     html: wrap('Payment received', `<p>Hi ${name},</p><p>We received your payment of <strong>${amount}</strong>. Your order <strong>${orderId}</strong> is confirmed and your access is active.</p>`),
     template: 'receipt',
   }),
   lead: (name: string, slug: string) => ({
-    subject: 'Your free download from Lena Learning',
+    subject: 'Your free download from SavvyPro',
     html: wrap('Your download is ready', `<p>Hi ${name},</p><p>Thanks for requesting <strong>${slug}</strong>. Your download link is attached to this request in your account library.</p>`),
     template: 'lead-delivery',
   }),

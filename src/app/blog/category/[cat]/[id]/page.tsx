@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ cat: stri
   if (!category) return buildMetadata({ title: 'Category not found', description: 'This category does not exist.', path: `/blog/category/${cat}/${id}`, noIndex: true })
   return buildMetadata({
     title: `${category.name} articles`,
-    description: category.description || `Articles on ${category.name.toLowerCase()} from Lena.`,
+    description: category.description || `Articles on ${category.name.toLowerCase()} from SavvyPro.`,
     path: `/blog/category/${category.slug}/${category.id}`,
   })
 }

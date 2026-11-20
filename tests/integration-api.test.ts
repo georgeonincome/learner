@@ -1,9 +1,14 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterAll, describe, expect, it, vi } from 'vitest'
 import Stripe from 'stripe'
 import { POST as webhookPOST } from '../src/app/api/webhooks/stripe/route'
 import { GET as gateGET } from '../src/app/api/memberships/gate/route'
 import { POST as progressPOST } from '../src/app/api/progress/route'
-import { query } from '../src/lib/turso'
+import { getClient, query } from '../src/lib/turso'
+
+// The libSQL client is a module-scoped singleton; close it so vitest can exit.
+afterAll(async () => {
+  await (await getClient()).close()
+})
 
 // Session identity is mocked: route handlers run outside a Next request context.
 // Default: an authenticated integration user. Set mocks.uid = null to exercise

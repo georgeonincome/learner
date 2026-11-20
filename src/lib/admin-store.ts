@@ -66,9 +66,9 @@ export const adminStore: AdminStore =
     courses: initialCourses,
     posts: initialPosts,
     settings: {
-      siteName: 'Lena Learning',
+      siteName: 'SavvyPro',
       tagline: 'Practical tools, skills, training and hands-on support.',
-      supportEmail: 'hello@lena.local',
+      supportEmail: 'hello@savvypro.org',
       whatsapp: '+260 777 22 88 27',
       maintenanceMode: false,
     },

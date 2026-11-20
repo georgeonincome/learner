@@ -8,11 +8,11 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ ref?: string }> }) {
   const { ref } = await searchParams
-  if (!ref) return { title: 'Payment complete — Lena Learning', description: 'Your order has been received.' }
+  if (!ref) return { title: 'Payment complete — SavvyPro', description: 'Your order has been received.' }
   const label = ref.replace(/[-_]/g, ' ')
   return {
     title: `Payment complete — ${label}`,
-    description: `Your ${label} payment has been received. View your Lena order summary.`,
+    description: `Your ${label} payment has been received. View your SavvyPro order summary.`,
     robots: { index: false },
   }
 }

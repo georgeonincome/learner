@@ -5,7 +5,7 @@ import { BRAND_NAME, BRAND_URL, BRAND_DESCRIPTION, BRAND_LOGO } from '@/lib/bran
  * SEO factory (M2, audit A4). Every public route gets: unique title +
  * description, canonical, Open Graph, Twitter card. JSON-LD is emitted by the
  * page via <JsonLd> (BlogPosting/BreadcrumbList/CollectionPage/Course/Product —
- * the reference's observed schema types, with Lena values).
+ * the reference's observed schema types, with SavvyPro values).
  * No template-fallback descriptions: uniqueness is enforced per entity.
  */
 export interface SeoInput {

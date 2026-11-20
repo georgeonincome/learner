@@ -4,7 +4,7 @@ import { BookingForm } from '@/components/forms/BookingForm'
 import { AppSurface } from '@/components/layout/AppSurface'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Book a session — Lena Learning' }
+export const metadata = { title: 'Book a session — SavvyPro' }
 
 export default async function AppointmentsPage() {
   const services = await query<{ id: number; slug: string; name: string; description: string }>(

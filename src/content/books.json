@@ -1,104 +1,178 @@
 {
   "books": [
     {
-      "id": 1,
+      "id": 49792,
       "slug": "zero-to-hero-social-media-manager-book",
-      "title": "Guide 01 — A Practical Guide",
-      "category": "Social Media",
-      "description": "Original sample book content for Guide 01. Replace the chapters and cover in the CMS.",
-      "author": "Lena Editorial Team",
-      "format": "Ebook",
-      "price": 19,
-      "currency": "USD",
-      "is_free": false,
-      "pages": 120,
-      "cover_image": "/placeholder.svg",
-      "preview_chapters": 1,
-      "chapters": [
-        {
-          "title": "Introduction",
-          "body": "This is original sample content for Guide 01. It is safe to edit or replace."
-        },
-        {
-          "title": "Chapter 1 — The basics",
-          "body": "Work through the basics, then apply one small action to your own project."
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "slug": "social-media-content-creation-book",
-      "title": "Guide 02 — A Practical Guide",
-      "category": "Content Creation",
-      "description": "Original sample book content for Guide 02. Replace the chapters and cover in the CMS.",
-      "author": "Lena Editorial Team",
-      "format": "Ebook",
-      "price": 29,
-      "currency": "USD",
-      "is_free": false,
-      "pages": 95,
-      "preview_chapters": 1,
-      "chapters": [
-        {
-          "title": "Introduction",
-          "body": "This is original sample content for Guide 02. It is safe to edit or replace."
-        },
-        {
-          "title": "Chapter 1 — The basics",
-          "body": "Work through the basics, then apply one small action to your own project."
-        }
-      ],
-      "cover_image": "/placeholder.svg"
-    },
-    {
-      "id": 3,
-      "slug": "infopreneur-roadmap-book",
-      "title": "Guide 03 — A Practical Guide",
-      "category": "Business",
-      "description": "Original sample book content for Guide 03. Replace the chapters and cover in the CMS.",
-      "author": "Lena Editorial Team",
-      "format": "Ebook",
-      "price": 49,
-      "currency": "USD",
-      "is_free": false,
-      "pages": 140,
-      "preview_chapters": 1,
-      "chapters": [
-        {
-          "title": "Introduction",
-          "body": "This is original sample content for Guide 03. It is safe to edit or replace."
-        },
-        {
-          "title": "Chapter 1 — The basics",
-          "body": "Work through the basics, then apply one small action to your own project."
-        }
-      ],
-      "cover_image": "/placeholder.svg"
-    },
-    {
-      "id": 4,
-      "slug": "start-where-you-are-book",
-      "title": "Guide 04 — A Practical Guide",
-      "category": "Personal Development",
-      "description": "Original sample book content for Guide 04. Replace the chapters and cover in the CMS.",
-      "author": "Lena Editorial Team",
+      "title": "Zero to Hero Social Media Manager BOOK",
+      "author": "SavvyPro",
+      "category": "Books",
+      "description": "Discover a proven step-by-step guide to turn your love for social media into a real, income-generating skill — even if you’ve never managed a page before.",
       "format": "Ebook",
       "price": 0,
       "currency": "USD",
       "is_free": true,
-      "pages": 85,
-      "preview_chapters": 5,
+      "pages": 40,
+      "cover_image": "/placeholder.svg",
+      "preview_chapters": 2,
       "chapters": [
         {
           "title": "Introduction",
-          "body": "This is original sample content for Guide 04. It is safe to edit or replace."
+          "body": "Discover a proven step-by-step guide to turn your love for social media into a real, income-generating skill — even if you’ve never managed a page before."
         },
         {
-          "title": "Chapter 1 — The basics",
-          "body": "Work through the basics, then apply one small action to your own project."
+          "title": "Chapter 1",
+          "body": "Are You Tired of Watching Others Make Money Online While You Feel Left Behind?"
+        },
+        {
+          "title": "Chapter 2",
+          "body": "Unlock the rest of this book to keep reading."
         }
-      ],
-      "cover_image": "/placeholder.svg"
+      ]
+    },
+    {
+      "id": 900001,
+      "slug": "social-media-content-creation-book",
+      "title": "Social Media Content Creation BOOK",
+      "author": "SavvyPro",
+      "category": "Books",
+      "description": "#nprogress { pointer-events: none; } #nprogress .bar { background: #29D; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 3px; } #nprogress .peg { display: block; position: absolute; right: 0px; width: 100px; height: 100%; box-shadow: 0 0 10px #29D, 0 0 5px #29D; opacity: 1; -webkit-transform: rotate(3deg) translate(0px, -4px); -ms-transform: rotate(3deg) translate(0px, -4px); transform: rotate(3deg) translate(0px, -4px); } #nprogress .spinner { display: block; position: fixed; z-index: 1031; top: 15px; right: 15px; } #nprogress .spinner-icon { width: 18px; height: 18px; box-sizing: border-box; border: solid 2px transparent; border-top-color: #29D; border-left-color: #29D; border-radius: 50%; -webkit-animation: nprogresss-spinner 400ms linear infinite; animation: nprogress-spinner 400ms linear infinite; } .nprogress-custom-parent { overflow: hidden; position: relative; } .nprogress-custom-parent #nprogress .spinner, .nprogress-custom-parent #nprogress .bar { position: absolute; } @-webkit-keyframes nprogress-spinner { 0% { -webkit-transform: rotate(0deg); } 100% { -webkit-transform: rotate(360deg); } } @keyframes nprogress-spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } :root { --ezy_variable_WDV7i_LNXDl: #6662ff; --ezy_variable_WDV7i_LNXDs: #3a34df; --ezy_variable_WDV7i_LNXDw: #000000; --ezy_variable_WDV7i_LNXDy: #000000; --ezy_variable_WDV7i_LNXDx: #ffffff; --ezy_variable_WDV7i_LNXDz: #ffffff; --ezy_variable_WDV7i_LNXEo: #ffffff; --ezy_variable_WDV7i_LNXEp: #ffffff; --ezy_variable_WDV7i_LNXEq: #ffffff; --ezy_variable_WDV7i_LNXEr: #000000; --ezy_variable_WDV7i_LNXEs: #3a34df; --ezy_variable_WDV7i_LNXDt: #ffffff; --ezy_variable_WDV7i_LNXDu: #000000; --ezy_variable_WDV7i_LNXDv: #3a34df; } :root { --ezyPrimary: #6662ff; --ezyPrimary500: #6662ff; --ezyPrimaryRGB: 102 98 255; --ezyPrimary25: #f5f5ff; --ezyPrimary50: #eeeeff; --ezyPrimary100: #dddcff; --ezyPrimary200: #c4c2ff; --ezyPrimary300: #aaa8ff; --ezyPrimary400: #8885ff; --ezyPrimary600: #5c58e5; --ezyPrimary700: #524ecc; --ezyPrimary800: #3d3b99; --ezyPrimary900: #292766; --ezyPrimary950: #141433; --ezyPrimaryHover: #3a34df; --ezyPrimaryfg: #ffffff; --ezyPrimaryHoverfg: #ffffff; --ezySecondaryBtnBg: #ffffff; --ezySecondaryBtnBgHover: #ffffff; --ezySecondaryBtnFg: #000000; --ezySecondaryBtnFgHover: #3a34df; --ezyHeadingText: #000000; --ezyBodyText: #000000; --ezyBannerText: #ffffff; --ezyNavbarItemBg: #ffffff; --ezyNavbarItemFg: #000000; --ezyNavbarItemFgHover: #3a34df; } Struggling to grow on social media? It’s not your fault — you just need a content system that works. If your content isn’t growing your brand, sparking engagement, or bringing in sales… This book will fix that. One strategy. Five powerful content pillars. Zero fluff. I’m sharing the blueprint I developed over 13 years of managing social media pages. BUY NOW Stop guessing what to post. This book hands you the exact framework, content types, and real-world examples to grow faster with less effort plus 300 Ideas! You’re showing up online — but nothing’s working. Maybe you’re posting content consistently, but no one’s engaging. No comments. No clicks. No sales. Just silence.",
+      "format": "Ebook",
+      "price": 0,
+      "currency": "USD",
+      "is_free": true,
+      "pages": 52,
+      "cover_image": "/placeholder.svg",
+      "preview_chapters": 2,
+      "chapters": [
+        {
+          "title": "Introduction",
+          "body": "#nprogress { pointer-events: none; } #nprogress .bar { background: #29D; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 3px; } #nprogress .peg { display: block; position: absolute; right: 0px; width: 100px; height: 100%; box-shadow: 0 0 10px #29D, 0 0 5px #29D; opacity: 1; -webkit-transform: rotate(3deg) translate(0px, -4px); -ms-transform: rotate(3deg) translate(0px, -4px); transform: rotate(3deg) translate(0px, -4px); } #nprogress .spinner { display: block; position: fixed; z-index: 1031; top: 15px; right: 15px; } #nprogress .spinner-icon { width: 18px; height: 18px; box-sizing: border-box; border: solid 2px transparent; border-top-color: #29D; border-left-color: #29D; border-radius: 50%; -webkit-animation: nprogresss-spinner 400ms linear infinite; animation: nprogress-spinner 400ms linear infinite; } .nprogress-custom-parent { overflow: hidden; position: relative; } .nprogress-custom-parent #nprogress .spinner, .nprogress-custom-parent #nprogress .bar { position: absolute; } @-webkit-keyframes nprogress-spinner { 0% { -webkit-transform: rotate(0deg); } 100% { -webkit-transform: rotate(360deg); } } @keyframes nprogress-spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } :root { --ezy_variable_WDV7i_LNXDl: #6662ff; --ezy_variable_WDV7i_LNXDs: #3a34df; --ezy_variable_WDV7i_LNXDw: #000000; --ezy_variable_WDV7i_LNXDy: #000000; --ezy_variable_WDV7i_LNXDx: #ffffff; --ezy_variable_WDV7i_LNXDz: #ffffff; --ezy_variable_WDV7i_LNXEo: #ffffff; --ezy_variable_WDV7i_LNXEp: #ffffff; --ezy_variable_WDV7i_LNXEq: #ffffff; --ezy_variable_WDV7i_LNXEr: #000000; --ezy_variable_WDV7i_LNXEs: #3a34df; --ezy_variable_WDV7i_LNXDt: #ffffff; --ezy_variable_WDV7i_LNXDu: #000000; --ezy_variable_WDV7i_LNXDv: #3a34df; } :root { --ezyPrimary: #6662ff; --ezyPrimary500: #6662ff; --ezyPrimaryRGB: 102 98 255; --ezyPrimary25: #f5f5ff; --ezyPrimary50: #eeeeff; --ezyPrimary100: #dddcff; --ezyPrimary200: #c4c2ff; --ezyPrimary300: #aaa8ff; --ezyPrimary400: #8885ff; --ezyPrimary600: #5c58e5; --ezyPrimary700: #524ecc; --ezyPrimary800: #3d3b99; --ezyPrimary900: #292766; --ezyPrimary950: #141433; --ezyPrimaryHover: #3a34df; --ezyPrimaryfg: #ffffff; --ezyPrimaryHoverfg: #ffffff; --ezySecondaryBtnBg: #ffffff; --ezySecondaryBtnBgHover: #ffffff; --ezySecondaryBtnFg: #000000; --ezySecondaryBtnFgHover: #3a34df; --ezyHeadingText: #000000; --ezyBodyText: #000000; --ezyBannerText: #ffffff; --ezyNavbarItemBg: #ffffff; --ezyNavbarItemFg: #000000; --ezyNavbarItemFgHover: #3a34df; } Struggling to grow on social media? It’s not your fault — you just need a content system that works. If your content isn’t growing your brand, sparking engagement, or bringing in sales… This book will fix that. One strategy. Five powerful content pillars. Zero fluff. I’m sharing the blueprint I developed over 13 years of managing social media pages. BUY NOW Stop guessing what to post. This book hands you the exact framework, content types, and real-world examples to grow faster with less effort plus 300 Ideas! You’re showing up online — but nothing’s working. Maybe you’re posting content consistently, but no one’s engaging. No comments. No clicks. No sales. Just silence."
+        },
+        {
+          "title": "Chapter 1",
+          "body": "Or maybe… you don’t even know what to post. You stare at the screen, wondering what to say — and end up posting nothing at all. You’ve followed tips, watched videos, tried trends — but still feel stuck, confused, and invisible."
+        },
+        {
+          "title": "Chapter 2",
+          "body": "Unlock the rest of this book to keep reading."
+        }
+      ]
+    },
+    {
+      "id": 49795,
+      "slug": "infopreneur-roadmap-book",
+      "title": "Infopreneur Roadmap Book",
+      "author": "SavvyPro",
+      "category": "Books",
+      "description": "#nprogress { pointer-events: none; } #nprogress .bar { background: #29D; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 3px; } #nprogress .peg { display: block; position: absolute; right: 0px; width: 100px; height: 100%; box-shadow: 0 0 10px #29D, 0 0 5px #29D; opacity: 1; -webkit-transform: rotate(3deg) translate(0px, -4px); -ms-transform: rotate(3deg) translate(0px, -4px); transform: rotate(3deg) translate(0px, -4px); } #nprogress .spinner { display: block; position: fixed; z-index: 1031; top: 15px; right: 15px; } #nprogress .spinner-icon { width: 18px; height: 18px; box-sizing: border-box; border: solid 2px transparent; border-top-color: #29D; border-left-color: #29D; border-radius: 50%; -webkit-animation: nprogresss-spinner 400ms linear infinite; animation: nprogress-spinner 400ms linear infinite; } .nprogress-custom-parent { overflow: hidden; position: relative; } .nprogress-custom-parent #nprogress .spinner, .nprogress-custom-parent #nprogress .bar { position: absolute; } @-webkit-keyframes nprogress-spinner { 0% { -webkit-transform: rotate(0deg); } 100% { -webkit-transform: rotate(360deg); } } @keyframes nprogress-spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } :root { --ezy_variable_WDV7i_LNXDl: #6662ff; --ezy_variable_WDV7i_LNXDs: #3a34df; --ezy_variable_WDV7i_LNXDw: #000000; --ezy_variable_WDV7i_LNXDy: #000000; --ezy_variable_WDV7i_LNXDx: #ffffff; --ezy_variable_WDV7i_LNXDz: #ffffff; --ezy_variable_WDV7i_LNXEo: #ffffff; --ezy_variable_WDV7i_LNXEp: #ffffff; --ezy_variable_WDV7i_LNXEq: #ffffff; --ezy_variable_WDV7i_LNXEr: #000000; --ezy_variable_WDV7i_LNXEs: #3a34df; --ezy_variable_WDV7i_LNXDt: #ffffff; --ezy_variable_WDV7i_LNXDu: #000000; --ezy_variable_WDV7i_LNXDv: #3a34df; } :root { --ezyPrimary: #6662ff; --ezyPrimary500: #6662ff; --ezyPrimaryRGB: 102 98 255; --ezyPrimary25: #f5f5ff; --ezyPrimary50: #eeeeff; --ezyPrimary100: #dddcff; --ezyPrimary200: #c4c2ff; --ezyPrimary300: #aaa8ff; --ezyPrimary400: #8885ff; --ezyPrimary600: #5c58e5; --ezyPrimary700: #524ecc; --ezyPrimary800: #3d3b99; --ezyPrimary900: #292766; --ezyPrimary950: #141433; --ezyPrimaryHover: #3a34df; --ezyPrimaryfg: #ffffff; --ezyPrimaryHoverfg: #ffffff; --ezySecondaryBtnBg: #ffffff; --ezySecondaryBtnBgHover: #ffffff; --ezySecondaryBtnFg: #000000; --ezySecondaryBtnFgHover: #3a34df; --ezyHeadingText: #000000; --ezyBodyText: #000000; --ezyBannerText: #ffffff; --ezyNavbarItemBg: #ffffff; --ezyNavbarItemFg: #000000; --ezyNavbarItemFgHover: #3a34df; } People Keep Asking to “Pick Your Brain?” Here’s How to Turn That Into a Real Business Get A Proven System of Turning Your Knowleddge Into Income - Based on 8 Years of Exprience. It Works Even if If No One Knows You Yet. This is a roadmap for coaches, consultants, and everyday experts who want to earn online.",
+      "format": "Ebook",
+      "price": 0,
+      "currency": "USD",
+      "is_free": true,
+      "pages": 64,
+      "cover_image": "/placeholder.svg",
+      "preview_chapters": 2,
+      "chapters": [
+        {
+          "title": "Introduction",
+          "body": "#nprogress { pointer-events: none; } #nprogress .bar { background: #29D; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 3px; } #nprogress .peg { display: block; position: absolute; right: 0px; width: 100px; height: 100%; box-shadow: 0 0 10px #29D, 0 0 5px #29D; opacity: 1; -webkit-transform: rotate(3deg) translate(0px, -4px); -ms-transform: rotate(3deg) translate(0px, -4px); transform: rotate(3deg) translate(0px, -4px); } #nprogress .spinner { display: block; position: fixed; z-index: 1031; top: 15px; right: 15px; } #nprogress .spinner-icon { width: 18px; height: 18px; box-sizing: border-box; border: solid 2px transparent; border-top-color: #29D; border-left-color: #29D; border-radius: 50%; -webkit-animation: nprogresss-spinner 400ms linear infinite; animation: nprogress-spinner 400ms linear infinite; } .nprogress-custom-parent { overflow: hidden; position: relative; } .nprogress-custom-parent #nprogress .spinner, .nprogress-custom-parent #nprogress .bar { position: absolute; } @-webkit-keyframes nprogress-spinner { 0% { -webkit-transform: rotate(0deg); } 100% { -webkit-transform: rotate(360deg); } } @keyframes nprogress-spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } :root { --ezy_variable_WDV7i_LNXDl: #6662ff; --ezy_variable_WDV7i_LNXDs: #3a34df; --ezy_variable_WDV7i_LNXDw: #000000; --ezy_variable_WDV7i_LNXDy: #000000; --ezy_variable_WDV7i_LNXDx: #ffffff; --ezy_variable_WDV7i_LNXDz: #ffffff; --ezy_variable_WDV7i_LNXEo: #ffffff; --ezy_variable_WDV7i_LNXEp: #ffffff; --ezy_variable_WDV7i_LNXEq: #ffffff; --ezy_variable_WDV7i_LNXEr: #000000; --ezy_variable_WDV7i_LNXEs: #3a34df; --ezy_variable_WDV7i_LNXDt: #ffffff; --ezy_variable_WDV7i_LNXDu: #000000; --ezy_variable_WDV7i_LNXDv: #3a34df; } :root { --ezyPrimary: #6662ff; --ezyPrimary500: #6662ff; --ezyPrimaryRGB: 102 98 255; --ezyPrimary25: #f5f5ff; --ezyPrimary50: #eeeeff; --ezyPrimary100: #dddcff; --ezyPrimary200: #c4c2ff; --ezyPrimary300: #aaa8ff; --ezyPrimary400: #8885ff; --ezyPrimary600: #5c58e5; --ezyPrimary700: #524ecc; --ezyPrimary800: #3d3b99; --ezyPrimary900: #292766; --ezyPrimary950: #141433; --ezyPrimaryHover: #3a34df; --ezyPrimaryfg: #ffffff; --ezyPrimaryHoverfg: #ffffff; --ezySecondaryBtnBg: #ffffff; --ezySecondaryBtnBgHover: #ffffff; --ezySecondaryBtnFg: #000000; --ezySecondaryBtnFgHover: #3a34df; --ezyHeadingText: #000000; --ezyBodyText: #000000; --ezyBannerText: #ffffff; --ezyNavbarItemBg: #ffffff; --ezyNavbarItemFg: #000000; --ezyNavbarItemFgHover: #3a34df; } People Keep Asking to “Pick Your Brain?” Here’s How to Turn That Into a Real Business Get A Proven System of Turning Your Knowleddge Into Income - Based on 8 Years of Exprience. It Works Even if If No One Knows You Yet. This is a roadmap for coaches, consultants, and everyday experts who want to earn online."
+        },
+        {
+          "title": "Chapter 1",
+          "body": "I had been freelancing for nearly five years. Deep down, I wanted to teach others — to help them avoid the mistakes I made — but I kept telling myself I wasn’t ready. So I read more books. Took more courses. Waited to feel “qualified.”"
+        },
+        {
+          "title": "Chapter 2",
+          "body": "Unlock the rest of this book to keep reading."
+        }
+      ]
+    },
+    {
+      "id": 50151,
+      "slug": "start-where-you-are-book",
+      "title": "Start Where You Are Book",
+      "author": "SavvyPro",
+      "category": "Books",
+      "description": "#nprogress { pointer-events: none; } #nprogress .bar { background: #29D; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 3px; } #nprogress .peg { display: block; position: absolute; right: 0px; width: 100px; height: 100%; box-shadow: 0 0 10px #29D, 0 0 5px #29D; opacity: 1; -webkit-transform: rotate(3deg) translate(0px, -4px); -ms-transform: rotate(3deg) translate(0px, -4px); transform: rotate(3deg) translate(0px, -4px); } #nprogress .spinner { display: block; position: fixed; z-index: 1031; top: 15px; right: 15px; } #nprogress .spinner-icon { width: 18px; height: 18px; box-sizing: border-box; border: solid 2px transparent; border-top-color: #29D; border-left-color: #29D; border-radius: 50%; -webkit-animation: nprogresss-spinner 400ms linear infinite; animation: nprogress-spinner 400ms linear infinite; } .nprogress-custom-parent { overflow: hidden; position: relative; } .nprogress-custom-parent #nprogress .spinner, .nprogress-custom-parent #nprogress .bar { position: absolute; } @-webkit-keyframes nprogress-spinner { 0% { -webkit-transform: rotate(0deg); } 100% { -webkit-transform: rotate(360deg); } } @keyframes nprogress-spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } :root { --ezy_variable_WDV7i_LNXDl: #6662ff; --ezy_variable_WDV7i_LNXDs: #3a34df; --ezy_variable_WDV7i_LNXDw: #000000; --ezy_variable_WDV7i_LNXDy: #000000; --ezy_variable_WDV7i_LNXDx: #ffffff; --ezy_variable_WDV7i_LNXDz: #ffffff; --ezy_variable_WDV7i_LNXEo: #ffffff; --ezy_variable_WDV7i_LNXEp: #ffffff; --ezy_variable_WDV7i_LNXEq: #ffffff; --ezy_variable_WDV7i_LNXEr: #000000; --ezy_variable_WDV7i_LNXEs: #3a34df; --ezy_variable_WDV7i_LNXDt: #ffffff; --ezy_variable_WDV7i_LNXDu: #000000; --ezy_variable_WDV7i_LNXDv: #3a34df; } :root { --ezyPrimary: #6662ff; --ezyPrimary500: #6662ff; --ezyPrimaryRGB: 102 98 255; --ezyPrimary25: #f5f5ff; --ezyPrimary50: #eeeeff; --ezyPrimary100: #dddcff; --ezyPrimary200: #c4c2ff; --ezyPrimary300: #aaa8ff; --ezyPrimary400: #8885ff; --ezyPrimary600: #5c58e5; --ezyPrimary700: #524ecc; --ezyPrimary800: #3d3b99; --ezyPrimary900: #292766; --ezyPrimary950: #141433; --ezyPrimaryHover: #3a34df; --ezyPrimaryfg: #ffffff; --ezyPrimaryHoverfg: #ffffff; --ezySecondaryBtnBg: #ffffff; --ezySecondaryBtnBgHover: #ffffff; --ezySecondaryBtnFg: #000000; --ezySecondaryBtnFgHover: #3a34df; --ezyHeadingText: #000000; --ezyBodyText: #000000; --ezyBannerText: #ffffff; --ezyNavbarItemBg: #ffffff; --ezyNavbarItemFg: #000000; --ezyNavbarItemFgHover: #3a34df; } Your Product is Good. So Why Aren't People Buying? You know your product works.",
+      "format": "Ebook",
+      "price": 0,
+      "currency": "USD",
+      "is_free": true,
+      "pages": 76,
+      "cover_image": "/placeholder.svg",
+      "preview_chapters": 2,
+      "chapters": [
+        {
+          "title": "Introduction",
+          "body": "#nprogress { pointer-events: none; } #nprogress .bar { background: #29D; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 3px; } #nprogress .peg { display: block; position: absolute; right: 0px; width: 100px; height: 100%; box-shadow: 0 0 10px #29D, 0 0 5px #29D; opacity: 1; -webkit-transform: rotate(3deg) translate(0px, -4px); -ms-transform: rotate(3deg) translate(0px, -4px); transform: rotate(3deg) translate(0px, -4px); } #nprogress .spinner { display: block; position: fixed; z-index: 1031; top: 15px; right: 15px; } #nprogress .spinner-icon { width: 18px; height: 18px; box-sizing: border-box; border: solid 2px transparent; border-top-color: #29D; border-left-color: #29D; border-radius: 50%; -webkit-animation: nprogresss-spinner 400ms linear infinite; animation: nprogress-spinner 400ms linear infinite; } .nprogress-custom-parent { overflow: hidden; position: relative; } .nprogress-custom-parent #nprogress .spinner, .nprogress-custom-parent #nprogress .bar { position: absolute; } @-webkit-keyframes nprogress-spinner { 0% { -webkit-transform: rotate(0deg); } 100% { -webkit-transform: rotate(360deg); } } @keyframes nprogress-spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } :root { --ezy_variable_WDV7i_LNXDl: #6662ff; --ezy_variable_WDV7i_LNXDs: #3a34df; --ezy_variable_WDV7i_LNXDw: #000000; --ezy_variable_WDV7i_LNXDy: #000000; --ezy_variable_WDV7i_LNXDx: #ffffff; --ezy_variable_WDV7i_LNXDz: #ffffff; --ezy_variable_WDV7i_LNXEo: #ffffff; --ezy_variable_WDV7i_LNXEp: #ffffff; --ezy_variable_WDV7i_LNXEq: #ffffff; --ezy_variable_WDV7i_LNXEr: #000000; --ezy_variable_WDV7i_LNXEs: #3a34df; --ezy_variable_WDV7i_LNXDt: #ffffff; --ezy_variable_WDV7i_LNXDu: #000000; --ezy_variable_WDV7i_LNXDv: #3a34df; } :root { --ezyPrimary: #6662ff; --ezyPrimary500: #6662ff; --ezyPrimaryRGB: 102 98 255; --ezyPrimary25: #f5f5ff; --ezyPrimary50: #eeeeff; --ezyPrimary100: #dddcff; --ezyPrimary200: #c4c2ff; --ezyPrimary300: #aaa8ff; --ezyPrimary400: #8885ff; --ezyPrimary600: #5c58e5; --ezyPrimary700: #524ecc; --ezyPrimary800: #3d3b99; --ezyPrimary900: #292766; --ezyPrimary950: #141433; --ezyPrimaryHover: #3a34df; --ezyPrimaryfg: #ffffff; --ezyPrimaryHoverfg: #ffffff; --ezySecondaryBtnBg: #ffffff; --ezySecondaryBtnBgHover: #ffffff; --ezySecondaryBtnFg: #000000; --ezySecondaryBtnFgHover: #3a34df; --ezyHeadingText: #000000; --ezyBodyText: #000000; --ezyBannerText: #ffffff; --ezyNavbarItemBg: #ffffff; --ezyNavbarItemFg: #000000; --ezyNavbarItemFgHover: #3a34df; } Your Product is Good. So Why Aren't People Buying? You know your product works."
+        },
+        {
+          "title": "Chapter 1",
+          "body": "You've seen it help people. You believe in it. And when someone actually sits down and listens to you explain it — they get it too."
+        },
+        {
+          "title": "Chapter 2",
+          "body": "Unlock the rest of this book to keep reading."
+        }
+      ]
+    },
+    {
+      "id": 900004,
+      "slug": "7-steps-to-better-sales-book",
+      "title": "7 Steps to Better Sales Book",
+      "author": "SavvyPro",
+      "category": "Books",
+      "description": "#nprogress { pointer-events: none; } #nprogress .bar { background: #29D; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 3px; } #nprogress .peg { display: block; position: absolute; right: 0px; width: 100px; height: 100%; box-shadow: 0 0 10px #29D, 0 0 5px #29D; opacity: 1; -webkit-transform: rotate(3deg) translate(0px, -4px); -ms-transform: rotate(3deg) translate(0px, -4px); transform: rotate(3deg) translate(0px, -4px); } #nprogress .spinner { display: block; position: fixed; z-index: 1031; top: 15px; right: 15px; } #nprogress .spinner-icon { width: 18px; height: 18px; box-sizing: border-box; border: solid 2px transparent; border-top-color: #29D; border-left-color: #29D; border-radius: 50%; -webkit-animation: nprogresss-spinner 400ms linear infinite; animation: nprogress-spinner 400ms linear infinite; } .nprogress-custom-parent { overflow: hidden; position: relative; } .nprogress-custom-parent #nprogress .spinner, .nprogress-custom-parent #nprogress .bar { position: absolute; } @-webkit-keyframes nprogress-spinner { 0% { -webkit-transform: rotate(0deg); } 100% { -webkit-transform: rotate(360deg); } } @keyframes nprogress-spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } :root { --ezy_variable_WDV7i_LNXDl: #6662ff; --ezy_variable_WDV7i_LNXDs: #3a34df; --ezy_variable_WDV7i_LNXDw: #000000; --ezy_variable_WDV7i_LNXDy: #000000; --ezy_variable_WDV7i_LNXDx: #ffffff; --ezy_variable_WDV7i_LNXDz: #ffffff; --ezy_variable_WDV7i_LNXEo: #ffffff; --ezy_variable_WDV7i_LNXEp: #ffffff; --ezy_variable_WDV7i_LNXEq: #ffffff; --ezy_variable_WDV7i_LNXEr: #000000; --ezy_variable_WDV7i_LNXEs: #3a34df; --ezy_variable_WDV7i_LNXDt: #ffffff; --ezy_variable_WDV7i_LNXDu: #000000; --ezy_variable_WDV7i_LNXDv: #3a34df; } :root { --ezyPrimary: #6662ff; --ezyPrimary500: #6662ff; --ezyPrimaryRGB: 102 98 255; --ezyPrimary25: #f5f5ff; --ezyPrimary50: #eeeeff; --ezyPrimary100: #dddcff; --ezyPrimary200: #c4c2ff; --ezyPrimary300: #aaa8ff; --ezyPrimary400: #8885ff; --ezyPrimary600: #5c58e5; --ezyPrimary700: #524ecc; --ezyPrimary800: #3d3b99; --ezyPrimary900: #292766; --ezyPrimary950: #141433; --ezyPrimaryHover: #3a34df; --ezyPrimaryfg: #ffffff; --ezyPrimaryHoverfg: #ffffff; --ezySecondaryBtnBg: #ffffff; --ezySecondaryBtnBgHover: #ffffff; --ezySecondaryBtnFg: #000000; --ezySecondaryBtnFgHover: #3a34df; --ezyHeadingText: #000000; --ezyBodyText: #000000; --ezyBannerText: #ffffff; --ezyNavbarItemBg: #ffffff; --ezyNavbarItemFg: #000000; --ezyNavbarItemFgHover: #3a34df; } Your Product is Good. So Why Aren't People Buying? You know your product works.",
+      "format": "Ebook",
+      "price": 0,
+      "currency": "USD",
+      "is_free": true,
+      "pages": 88,
+      "cover_image": "/placeholder.svg",
+      "preview_chapters": 2,
+      "chapters": [
+        {
+          "title": "Introduction",
+          "body": "#nprogress { pointer-events: none; } #nprogress .bar { background: #29D; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 3px; } #nprogress .peg { display: block; position: absolute; right: 0px; width: 100px; height: 100%; box-shadow: 0 0 10px #29D, 0 0 5px #29D; opacity: 1; -webkit-transform: rotate(3deg) translate(0px, -4px); -ms-transform: rotate(3deg) translate(0px, -4px); transform: rotate(3deg) translate(0px, -4px); } #nprogress .spinner { display: block; position: fixed; z-index: 1031; top: 15px; right: 15px; } #nprogress .spinner-icon { width: 18px; height: 18px; box-sizing: border-box; border: solid 2px transparent; border-top-color: #29D; border-left-color: #29D; border-radius: 50%; -webkit-animation: nprogresss-spinner 400ms linear infinite; animation: nprogress-spinner 400ms linear infinite; } .nprogress-custom-parent { overflow: hidden; position: relative; } .nprogress-custom-parent #nprogress .spinner, .nprogress-custom-parent #nprogress .bar { position: absolute; } @-webkit-keyframes nprogress-spinner { 0% { -webkit-transform: rotate(0deg); } 100% { -webkit-transform: rotate(360deg); } } @keyframes nprogress-spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } :root { --ezy_variable_WDV7i_LNXDl: #6662ff; --ezy_variable_WDV7i_LNXDs: #3a34df; --ezy_variable_WDV7i_LNXDw: #000000; --ezy_variable_WDV7i_LNXDy: #000000; --ezy_variable_WDV7i_LNXDx: #ffffff; --ezy_variable_WDV7i_LNXDz: #ffffff; --ezy_variable_WDV7i_LNXEo: #ffffff; --ezy_variable_WDV7i_LNXEp: #ffffff; --ezy_variable_WDV7i_LNXEq: #ffffff; --ezy_variable_WDV7i_LNXEr: #000000; --ezy_variable_WDV7i_LNXEs: #3a34df; --ezy_variable_WDV7i_LNXDt: #ffffff; --ezy_variable_WDV7i_LNXDu: #000000; --ezy_variable_WDV7i_LNXDv: #3a34df; } :root { --ezyPrimary: #6662ff; --ezyPrimary500: #6662ff; --ezyPrimaryRGB: 102 98 255; --ezyPrimary25: #f5f5ff; --ezyPrimary50: #eeeeff; --ezyPrimary100: #dddcff; --ezyPrimary200: #c4c2ff; --ezyPrimary300: #aaa8ff; --ezyPrimary400: #8885ff; --ezyPrimary600: #5c58e5; --ezyPrimary700: #524ecc; --ezyPrimary800: #3d3b99; --ezyPrimary900: #292766; --ezyPrimary950: #141433; --ezyPrimaryHover: #3a34df; --ezyPrimaryfg: #ffffff; --ezyPrimaryHoverfg: #ffffff; --ezySecondaryBtnBg: #ffffff; --ezySecondaryBtnBgHover: #ffffff; --ezySecondaryBtnFg: #000000; --ezySecondaryBtnFgHover: #3a34df; --ezyHeadingText: #000000; --ezyBodyText: #000000; --ezyBannerText: #ffffff; --ezyNavbarItemBg: #ffffff; --ezyNavbarItemFg: #000000; --ezyNavbarItemFgHover: #3a34df; } Your Product is Good. So Why Aren't People Buying? You know your product works."
+        },
+        {
+          "title": "Chapter 1",
+          "body": "You've seen it help people. You believe in it. And when someone actually sits down and listens to you explain it — they get it too."
+        },
+        {
+          "title": "Chapter 2",
+          "body": "Unlock the rest of this book to keep reading."
+        }
+      ]
+    },
+    {
+      "id": 900003,
+      "slug": "words-that-sell-copywriting-secrets-that-make-customers-buy",
+      "title": "Words That Sell: Copywriting Secrets That Make Customers Buy",
+      "author": "SavvyPro",
+      "category": "Books",
+      "description": "Words That Sell: Copywriting Secrets That Make Customers Buy",
+      "format": "Ebook",
+      "price": 0,
+      "currency": "USD",
+      "is_free": true,
+      "pages": 100,
+      "cover_image": "/placeholder.svg",
+      "preview_chapters": 2,
+      "chapters": [
+        {
+          "title": "Introduction",
+          "body": "Welcome to Words That Sell: Copywriting Secrets That Make Customers Buy."
+        },
+        {
+          "title": "Chapter 1",
+          "body": "Read this chapter in the full book."
+        },
+        {
+          "title": "Chapter 2",
+          "body": "Unlock the rest of this book to keep reading."
+        }
+      ]
     }
   ]
 }

@@ -6,7 +6,7 @@ import brand from '@/lib/brand'
 
 export const metadata = {
   // No title.template: buildMetadata() already produces the final branded title
-  // (a template here would double the "— Lena" suffix). Pages without their own
+  // (a template here would double the "— SavvyPro" suffix). Pages without their own
   // metadata fall back to this default.
   title: { default: `${brand.name} — ${brand.tagline}` },
   description: brand.description,

@@ -66,7 +66,7 @@ export default async function DashboardCoursePage({ params }: { params: Promise<
             <div className="grid gap-4 lg:grid-cols-12">
               <div className="lg:col-span-8 space-y-4">
                 {nextLesson ? (
-                  <Link href={`/dashboard/course/${course.id}/lesson/${nextLesson.id}`}
+                  <Link href={`/student/courses/${course.id}/watch/${nextLesson.id}`}
                     className="no-underline block rounded-xl bg-[var(--color-cta)] px-5 py-4 text-center text-sm font-semibold text-[var(--color-cta-text)]">
                     {percent > 0 ? 'Resume where you left off' : 'Start the first lesson'} →
                   </Link>
@@ -85,7 +85,7 @@ export default async function DashboardCoursePage({ params }: { params: Promise<
                             <span className="text-sm truncate text-[var(--color-text-secondary)]">{lesson.title}</span>
                             <span className="text-[10px] uppercase text-[var(--color-text-muted)] shrink-0">{TYPE_LABEL[lesson.lesson_type] ?? lesson.lesson_type}</span>
                           </div>
-                          <Link href={`/dashboard/course/${course.id}/lesson/${lesson.id}`}
+                          <Link href={`/student/courses/${course.id}/watch/${lesson.id}`}
                             className="no-underline text-sm text-[var(--color-primary-text)] font-medium shrink-0">{done(lesson.id) ? 'Review' : 'Open'}</Link>
                         </div>
                       ))}

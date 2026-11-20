@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Account settings',
-  description: 'Manage your Lena profile, email and password.',
+  description: 'Manage your SavvyPro profile, email and password.',
   path: '/user',
   noIndex: true,
 })

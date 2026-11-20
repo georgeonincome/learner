@@ -4,7 +4,7 @@ import { WebinarRegistrationForm } from '@/components/forms/WebinarRegistrationF
 import { AppSurface } from '@/components/layout/AppSurface'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Webinars — Lena Learning' }
+export const metadata = { title: 'Webinars — SavvyPro' }
 
 export default async function WebinarsPage() {
   const webinars = await query<{ id: number; title: string; description: string; slug: string }>(

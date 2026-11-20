@@ -2,7 +2,7 @@ import { pageMeta } from '@/lib/page-metadata'
 import { TemplatePage } from '@/components/templates/TemplatePage'
 import { ChatPanel } from '@/components/ai/ChatPanel'
 
-export const metadata = pageMeta('savvybot-ai-agent', 'Lena AI assistant')
+export const metadata = pageMeta('savvybot-ai-agent', 'SavvyPro AI assistant')
 
 export default function Page() {
   return (

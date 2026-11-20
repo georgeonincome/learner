@@ -5,7 +5,7 @@ import { query } from '@/lib/turso'
 import { AppSurface } from '@/components/layout/AppSurface'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'My memberships — Lena Learning' }
+export const metadata = { title: 'My memberships — SavvyPro' }
 
 export default async function MembershipsPage() {
   const uid = await getCurrentUserId()

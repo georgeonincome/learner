@@ -12,7 +12,7 @@ export interface AiProvider {
   streamAnswer(messages: AiMessage[]): AsyncGenerator<string>
 }
 
-const moneyOnlineAnswer = `Thanks for asking — there are several legitimate routes to earning online. At Lena Learning we focus on offering value in one of four ways:
+const moneyOnlineAnswer = `Thanks for asking — there are several legitimate routes to earning online. At SavvyPro we focus on offering value in one of four ways:
 
 1. The Gig Economy — offer services, coaching, or consulting.
 2. E-commerce — sell goods you create or source.
@@ -23,7 +23,7 @@ Our lead trainer teaches straightforward methods that require real effort: curio
 
 const jobsAnswer = `Freelance platforms are only one channel — plenty of clients never visit them. With the right skills and mindset, you will find opportunities all around you. A common beginner mistake is hunting for gigs instead of looking for problems to solve. Businesses and individuals want solutions: learn to solve a real problem and work will follow.`
 
-const defaultAnswer = `Great question. At Lena Learning we focus on practical digital skills you can use right away: content creation, freelancing, digital marketing, and building an expert business. Browse our courses to find a path that fits where you are right now, and join the community to ask follow-up questions.`
+const defaultAnswer = `Great question. At SavvyPro we focus on practical digital skills you can use right away: content creation, freelancing, digital marketing, and building an expert business. Browse our courses to find a path that fits where you are right now, and join the community to ask follow-up questions.`
 
 function pickAnswer(messages: AiMessage[]) {
   const text = messages
@@ -62,7 +62,7 @@ const openAiProvider: AiProvider = {
       body: JSON.stringify({
         model, stream: true, max_tokens: 500,
         messages: [
-          { role: 'system', content: 'You are the Lena Learning assistant. Answer concisely about digital skills, courses and learning. Do not invent pricing or guarantees.' },
+          { role: 'system', content: 'You are the SavvyPro assistant. Answer concisely about digital skills, courses and learning. Do not invent pricing or guarantees.' },
           ...messages.map((m) => ({ role: m.role, content: m.content })),
         ],
       }),
@@ -106,7 +106,7 @@ const anthropicProvider: AiProvider = {
       },
       body: JSON.stringify({
         model, stream: true, max_tokens: 500,
-        system: 'You are the Lena Learning assistant. Answer concisely about digital skills, courses and learning.',
+        system: 'You are the SavvyPro assistant. Answer concisely about digital skills, courses and learning.',
         messages: messages.map((m) => ({ role: m.role, content: m.content })),
       }),
     })

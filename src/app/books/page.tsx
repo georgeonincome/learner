@@ -9,7 +9,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   if (ref === 'stripe-payment') {
     return buildMetadata({
       title: 'Books — secure payment',
-      description: 'Complete your book purchase securely on Lena and unlock your library instantly.',
+      description: 'Complete your book purchase securely on SavvyPro and unlock your library instantly.',
       path: '/books?ref=stripe-payment',
     })
   }

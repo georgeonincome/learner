@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const cert = await getCertificate(slug)
   return {
     title: cert ? `Verified certificate — ${cert.course_title}` : 'Certificate verification',
-    description: 'Verify a Lena Learning certificate of completion.',
+    description: 'Verify a SavvyPro certificate of completion.',
     robots: { index: false },
   }
 }

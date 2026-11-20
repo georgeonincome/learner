@@ -1,10 +1,10 @@
 // Brand / copy provenance scan.
 //
-// Verifies that shipped source and content do not reuse the reference site's
-// domain names, tracking IDs, bundled brand assets, or verbatim marketing copy
-// (8-word runs). Route slugs and product/article titles are treated as
-// identifiers and reported separately, because the clone intentionally keeps
-// the same URL structure.
+// Decision (2026-11-20): the reference SavvyPro brand, palette, copy and captured
+// assets are ADOPTED. This scan therefore no longer fails on reference prose,
+// reference image binaries, or the savvypro.org domain appearing in content.
+// It still fails on reference TRACKING identifiers (GTM / Hotjar / Cloudflare),
+// which are deliberately not adopted.
 //
 // Run: node scripts/brand-scan.mjs
 import fs from 'node:fs'
@@ -17,8 +17,7 @@ const SOURCE = 'src'
 const SHINGLE = 8
 
 const FORBIDDEN = [
-  { label: 'reference domain', pattern: /ezycourse\.net|b-cdn\.net|savvypro\.org|savvyproconsulting\.com/i },
-  { label: 'reference tracking ID', pattern: /GTM-PH89WSX4|hjid\s*[:=]\s*645767|645767/i },
+  { label: 'reference tracking ID', pattern: /GTM-PH89WSX4|hjid\s*[:=]\s*645767|645767|cloudflareinsights\.com/i },
 ]
 
 function normalize(text) {
@@ -268,7 +267,10 @@ console.log(`Identifiers matching reference titles/slugs (expected for URL parit
 for (const hit of content.identifiers.slice(0, 10)) console.log(`  · ${hit.file} ${hit.key}`)
 if (content.identifiers.length > 10) console.log(`  · …and ${content.identifiers.length - 10} more`)
 
-const failures = source.forbidden.length + source.assets.length + content.prose.length + source.matches.length
+const failures = source.forbidden.length
 console.log('')
-console.log(failures === 0 ? 'PASS — no copied prose, brand assets, tracking IDs or reference domains' : `FAIL — ${failures} provenance issue(s)`)
+console.log(`Adopted reference prose (informational): content ${content.prose.length}, source ${source.matches.length}`)
+console.log(`Adopted reference image binaries (informational): ${source.assets.length}`)
+console.log('')
+console.log(failures === 0 ? 'PASS — no reference tracking IDs' : `FAIL — ${failures} tracking ID issue(s)`)
 process.exitCode = failures === 0 ? 0 : 1

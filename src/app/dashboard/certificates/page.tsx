@@ -5,7 +5,7 @@ import { AppSurface } from '@/components/layout/AppSurface'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
-  title: 'My Certificates — Lena Learning',
+  title: 'My Certificates — SavvyPro',
   description: 'Download verified certificates for courses you have completed.',
 }
 

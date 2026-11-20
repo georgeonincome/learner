@@ -49,7 +49,7 @@ export default async function AdminLayout({
         <div className="mx-auto max-w-[1264px] px-2 sm:px-2 py-4 flex items-center justify-between">
           <div>
             <h1 className="font-heading font-bold text-xl text-text-primary">
-              Lena Admin
+              SavvyPro Admin
             </h1>
             <p className="text-xs text-text-muted">
               Signed in as {identity.uid} ({identity.role})

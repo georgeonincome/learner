@@ -2,25 +2,26 @@ import Link from 'next/link'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { Footer } from '@/components/layout/Footer'
 import brand from '@/content/brand.json'
+import homeData from '@/content/home.json'
 import coursesData from '@/content/courses.json'
 import booksData from '@/content/books.json'
 import blogData from '@/content/blog.json'
-import { debrand } from '@/lib/brand'
 
 /**
- * Original Tailwind templates (Decision 1). No captured markup, vendor CSS or
- * reference class names — only structural measurements from docs/UI-SPEC/*.
- * Copy is debranded at render; step 5 replaces it with editable original seed.
+ * SavvyPro templates. Geometry and copy follow the captured reference
+ * (docs/VISUAL_SPECIFICATION.md): hero 100px + #090e21 image, #d9d9d9 bands,
+ * white 10px-radius cards, #101b2f dark sections, #00a3ff / #ff007a buttons.
  */
 
 const SECTION = 'mx-auto w-full max-w-[1320px] px-4 sm:px-6'
-const H1 = 'font-heading text-[28px] leading-tight font-bold text-[var(--color-text-primary)] md:text-[50px]'
+const H1 = 'font-hero text-[28px] leading-tight font-bold text-[var(--color-text-primary)] md:text-[50px]'
 const H2 = 'font-heading text-[24px] leading-tight font-bold text-[var(--color-text-primary)] md:text-[36px]'
 const BODY = 'text-sm leading-7 text-[var(--color-text-secondary)] md:text-base'
-const BTN = 'no-underline inline-flex items-center justify-center rounded-[10px] bg-[var(--color-cta)] px-5 py-3 text-sm font-semibold text-[var(--color-cta-text)] transition-colors hover:bg-[var(--color-cta-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]'
-const BTN_ALT = 'no-underline inline-flex items-center justify-center rounded-[10px] border border-[var(--color-border-card)] px-5 py-3 text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-surface-elevated)]'
-const CARD = 'rounded-xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-5'
-const EYEBROW = 'text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-primary-text)]'
+const BTN = 'no-underline inline-flex items-center justify-center rounded-[5px] bg-[#00a3ff] px-5 py-2.5 text-sm font-semibold text-[#151515] transition-colors hover:bg-[#3b3b3b] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6662ff]'
+const BTN_CTA = 'no-underline inline-flex items-center justify-center rounded-[50px] bg-[#ff007a] px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-[#3b3b3b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6662ff]'
+const BTN_ALT = 'no-underline inline-flex items-center justify-center rounded-[5px] border border-[var(--color-border)] bg-white px-5 py-2.5 text-sm font-semibold text-[#212529] transition-colors hover:bg-[#f1f1f1]'
+const CARD = 'rounded-[10px] bg-white p-5 text-[#212529]'
+const EYEBROW = 'text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-text-primary)]'
 
 type Course = { id: number; slug: string; title: string; category: string; description: string; price: number; currency: string; is_free: boolean; thumbnail: string }
 type Book = { id: number; slug: string; title: string; author: string; description: string; format: string; price: number; currency: string; is_free: boolean; cover_image: string }
@@ -29,6 +30,14 @@ type Post = { slug: string; title: string; excerpt: string; category: string; pu
 const courses = (coursesData as { courses: Course[] }).courses ?? []
 const books = (booksData as { books: Book[] }).books ?? []
 const posts = (blogData as { posts: Post[] }).posts ?? []
+const home = homeData as {
+  nav: { label: string; href: string }[]
+  hero: { eyebrow: string; headline: string; sub: string; stats: { value: string; label: string }[]; ctas: { label: string; href: string; variant: string }[] }
+  pathPicker: { heading: string; paths: { id: number; title: string; button: string; href: string; sub: string }[] }
+  account: { heading: string; text: string; loginLabel: string; loginHref: string; altHeading: string; altText: string; altLabel: string; altHref: string }
+  testimonials: { eyebrow: string; heading: string; sub: string; items: { name: string; role: string; segment: string; quote: string; result: string; image: string }[] }
+  pillars: { eyebrow: string; sub: string; items: { title: string; sub: string }[]; cta: { label: string; href: string } }
+}
 
 function money(amount: number, currency: string) {
   return amount <= 0 ? 'Free' : `${currency} ${amount.toFixed(2)}`
@@ -38,7 +47,7 @@ function Hero({ eyebrow, title, text, primary, secondary }: {
   eyebrow: string; title: string; text: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string }
 }) {
   return (
-    <section className="border-b border-[var(--color-border-card)] bg-[var(--color-bg-hero)] py-16 md:py-24">
+    <section className="border-b border-[var(--color-border)] bg-[var(--color-bg-hero)] py-16 md:py-24">
       <div className={SECTION}>
         <p className={`${EYEBROW} mb-3`}>{eyebrow}</p>
         <h1 className={`${H1} max-w-3xl`}>{title}</h1>
@@ -56,18 +65,18 @@ function Hero({ eyebrow, title, text, primary, secondary }: {
 
 function CardGrid({ title, items }: { title: string; items: { title: string; text: string; meta: string; href: string; image: string; price: string }[] }) {
   return (
-    <section className="py-14 md:py-20">
+    <section className="bg-[#d9d9d9] py-10 md:py-[50px]">
       <div className={SECTION}>
         <h2 className={`${H2} mb-8`}>{title}</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {items.map((item) => (
             <Link key={item.href} href={item.href} className="no-underline">
-              <article className={`${CARD} h-full transition-colors hover:border-[var(--color-primary)]`}>
+              <article className={`${CARD} h-full transition-colors hover:border-[#6662ff]`}>
                 <img src={item.image} alt="" className="mb-4 aspect-video w-full rounded-lg object-cover" loading="lazy" />
-                <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-primary-text)]">{item.meta}</p>
-                <h3 className="mt-1 font-heading text-base font-bold text-[var(--color-text-primary)]">{item.title}</h3>
-                <p className="mt-2 line-clamp-3 text-sm text-[var(--color-text-secondary)]">{item.text}</p>
-                <p className="mt-4 text-sm font-semibold text-[var(--color-text-primary)]">{item.price}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-[#5b6475]">{item.meta}</p>
+                <h3 className="mt-1 font-heading text-base font-bold text-[#212529]">{item.title}</h3>
+                <p className="mt-2 line-clamp-3 text-sm text-[#5b6475]">{item.text}</p>
+                <p className="mt-4 text-sm font-semibold text-[#212529]">{item.price}</p>
               </article>
             </Link>
           ))}
@@ -78,98 +87,106 @@ function CardGrid({ title, items }: { title: string; items: { title: string; tex
 }
 
 function HomeTemplate() {
-  const stats = [
-    { value: '3,800+', label: 'Learners' },
-    { value: '30+', label: 'Countries' },
-    { value: '32', label: 'Courses' },
-    { value: '10', label: 'Books' },
-  ]
+  const h = home.hero
   return (
     <>
-      <section className="relative overflow-hidden bg-[var(--color-bg-hero)] py-20 md:py-[100px]">
+      {/* Hero — reference: 100px padding, #090e21 + hero image, H1 50/40/28, sub 25px */}
+      <section className="bg-[#090e21] bg-cover bg-center py-10 md:py-[100px]" style={{ backgroundImage: 'url(/assets/hero.png)' }}>
+        <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
+          <div className="max-w-3xl">
+            <h1 className="font-hero text-[28px] font-bold leading-tight text-white md:text-[50px]">{h.headline}</h1>
+            <p className="mb-7 mt-5 text-base leading-7 text-[#d1d5db] md:text-[25px] md:leading-[48px]">{h.sub}</p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              {h.ctas.map((c) => (
+                <Link key={c.label} href={c.href} className={c.variant === 'magenta' ? BTN_CTA : BTN}>{c.label}</Link>
+              ))}
+            </div>
+            <dl className="mt-12 grid max-w-2xl grid-cols-2 gap-6 sm:grid-cols-4">
+              {h.stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="font-hero text-2xl font-bold text-white md:text-[30px]">{s.value}</dt>
+                  <dd className="mt-1 text-xs uppercase tracking-wide text-[#d1d5db]">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Path picker — reference: #d9d9d9, H1 53px/40px, 5 white cards radius 10 */}
+      <section className="bg-[#d9d9d9] py-10 md:py-[50px]">
         <div className={SECTION}>
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <p className={`${EYEBROW} mb-4`}>{debrand(brand.tagline)}</p>
-              <h1 className={H1}>Build practical digital skills and a business that lasts.</h1>
-              <p className={`${BODY} mt-6 max-w-2xl`}>
-                Learn the tools, follow a clear path and get the support you need to turn
-                what you know into real income.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Link className={BTN} href="/courses">Explore courses</Link>
-                <Link className={BTN_ALT} href="/choose-your-path">Find your path</Link>
+          <h2 className="mb-8 mt-8 font-hero text-[40px] font-bold text-[#212529] md:text-[53px]">{home.pathPicker.heading}</h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {home.pathPicker.paths.map((p) => (
+              <article key={p.id} className={`${CARD} flex flex-col`}>
+                <h3 className="font-heading text-base font-bold text-[#212529]">{p.title}</h3>
+                <p className="mt-2 flex-1 text-sm text-[#5b6475]">{p.sub}</p>
+                <Link className="mt-5 inline-flex items-center justify-center rounded-[5px] bg-[#00a3ff] px-4 py-2 text-sm font-semibold text-[#151515] no-underline hover:bg-[#3b3b3b] hover:text-white" href={p.href}>
+                  {p.button}
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Account strip — reference: 2 columns, Login Here / Chat with us */}
+      <section className="bg-[#d9d9d9] py-5 md:py-[20px]">
+        <div className={SECTION}>
+          <div className="grid gap-8 md:grid-cols-2">
+            <div>
+              <h3 className="font-hero text-lg font-bold text-[#212529]">{home.account.heading}</h3>
+              <p className="mt-1 text-sm text-[#5b6475]">{home.account.text}</p>
+              <Link href={home.account.loginHref} className="mt-2 inline-block font-heading text-base font-bold text-[#212529] underline">{home.account.loginLabel}</Link>
+            </div>
+            <div>
+              <h3 className="font-hero text-lg font-bold text-[#212529]">{home.account.altHeading}</h3>
+              <p className="mt-1 text-sm text-[#5b6475]">{home.account.altText}</p>
+              <Link href={home.account.altHref} className="mt-2 inline-block font-heading text-base font-bold text-[#212529] underline">{home.account.altLabel}</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials — reference: #d9d9d9 100px, white cards + #16243e panel */}
+      <section className="bg-[#d9d9d9] py-10 md:py-[100px]">
+        <div className={SECTION}>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#212529]">{home.testimonials.eyebrow}</p>
+          <h2 className="mt-2 font-hero text-[28px] font-bold text-[#212529] md:text-[40px]">{home.testimonials.heading}</h2>
+          <p className="mt-2 text-sm text-[#5b6475] md:text-base">{home.testimonials.sub}</p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {home.testimonials.items.map((t) => (
+              <article key={t.name} className={`${CARD} flex gap-4`}>
+                <img src={t.image} alt={t.name} className="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" />
+                <div>
+                  <p className="text-sm font-semibold text-[#212529]">{t.name}</p>
+                  <p className="text-xs text-[#5b6475]">{t.role} · {t.segment}</p>
+                  <p className="mt-2 text-sm leading-6 text-[#212529]">“{t.quote}”</p>
+                  <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#5b6475]">The result</p>
+                  <p className="text-sm text-[#212529]">{t.result}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pillars — reference: #101b2f 30px */}
+      <section className="bg-[#101b2f] py-8 md:py-[30px]">
+        <div className={SECTION}>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white">{home.pillars.eyebrow}</p>
+          <p className="mt-1 text-sm text-[#d1d5db]">{home.pillars.sub}</p>
+          <div className="mt-6 grid gap-8 md:grid-cols-3">
+            {home.pillars.items.map((p) => (
+              <div key={p.title}>
+                <h3 className="font-heading text-lg font-bold text-white">{p.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#d1d5db]">{p.sub}</p>
               </div>
-              <dl className="mt-12 grid max-w-2xl grid-cols-2 gap-6 sm:grid-cols-4">
-                {stats.map((s) => (
-                  <div key={s.label}>
-                    <dt className="font-heading text-2xl font-bold text-[var(--color-text-primary)] md:text-[30px]">{s.value}</dt>
-                    <dd className="mt-1 text-xs uppercase tracking-wide text-[var(--color-text-muted)]">{s.label}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 md:py-20">
-        <div className={SECTION}>
-          <h2 className={`${H2} mb-4`}>Choose where to begin</h2>
-          <p className={`${BODY} mb-8 max-w-2xl`}>Pick a path that matches where you are today.</p>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { title: 'Start where you are', href: '/path-landing-getting-started', text: 'New to online work? Build the foundations first.' },
-              { title: 'Build your expert business', href: '/path-landing-build-expert', text: 'Package your knowledge into an offer people want.' },
-              { title: 'Grow what you have', href: '/path-landing-grow-my-business', text: 'Systems and marketing for an existing business.' },
-            ].map((p) => (
-              <Link key={p.href} href={p.href} className="no-underline">
-                <article className={`${CARD} h-full hover:border-[var(--color-primary)]`}>
-                  <h3 className="font-heading text-lg font-bold text-[var(--color-text-primary)]">{p.title}</h3>
-                  <p className="mt-2 text-sm text-[var(--color-text-secondary)]">{p.text}</p>
-                  <p className="mt-5 text-sm font-semibold text-[var(--color-primary-text)]">Explore path →</p>
-                </article>
-              </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      <CardGrid
-        title="Popular courses"
-        items={courses.slice(0, 8).map((c) => ({
-          title: debrand(c.title), text: debrand(c.description), meta: debrand(c.category),
-          href: `/course-detail/${c.slug}/${c.id}`, image: c.thumbnail || '/placeholder.svg', price: money(c.price, c.currency),
-        }))}
-      />
-
-      <section className="border-y border-[var(--color-border-card)] bg-[var(--color-bg-surface)] py-14 md:py-20">
-        <div className={SECTION}>
-          <h2 className={`${H2} mb-8`}>What learners say</h2>
-          <div className="grid gap-5 md:grid-cols-3">
-            {[
-              'The steps were clear and I could follow them while working full time.',
-              'I finally have a system for creating content instead of guessing every day.',
-              'The community made the difference — real answers from real people.',
-            ].map((quote) => (
-              <blockquote key={quote} className={`${CARD} m-0`}>
-                <p className="text-sm leading-7 text-[var(--color-text-secondary)]">“{quote}”</p>
-                <footer className="mt-4 text-xs text-[var(--color-text-muted)]">Lena learner</footer>
-              </blockquote>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 md:py-20">
-        <div className={SECTION}>
-          <div className="rounded-2xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface-elevated)] p-8 text-center md:p-14">
-            <h2 className={H2}>Start learning today</h2>
-            <p className={`${BODY} mx-auto mt-3 max-w-xl`}>Choose a free course or book and build momentum this week.</p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link className={BTN} href="/free">Explore free learning</Link>
-              <Link className={BTN_ALT} href="/books">Browse books</Link>
-            </div>
+          <div className="mt-8">
+            <Link href={home.pillars.cta.href} className={BTN_CTA}>{home.pillars.cta.label}</Link>
           </div>
         </div>
       </section>
@@ -180,24 +197,24 @@ function HomeTemplate() {
 function CatalogTemplate() {
   return (
     <>
-      <Hero eyebrow="Catalog" title="Courses that build real skills" text="Browse the full library and pick the next skill you want to learn." />
+      <Hero eyebrow="Catalog" title="All products" text="Browse the full library and pick the next skill you want to learn." />
       <section className="py-12 md:py-16">
         <div className={SECTION}>
           <form role="search" className="mb-8 flex flex-wrap gap-3" action="/courses">
             <label htmlFor="catalog-search" className="sr-only">Search courses</label>
             <input id="catalog-search" name="q" type="search" placeholder="Search courses"
-              className="min-w-64 flex-1 rounded-lg border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] px-4 py-3 text-sm text-[var(--color-text-primary)]" />
+              className="min-w-64 flex-1 rounded-lg border border-[var(--color-border)] bg-white px-4 py-3 text-sm text-[#212529]" />
             <button type="submit" className={BTN}>Search</button>
           </form>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {courses.slice(0, 12).map((c) => (
               <Link key={c.id} href={`/course-detail/${c.slug}/${c.id}`} className="no-underline">
-                <article className={`${CARD} h-full hover:border-[var(--color-primary)]`}>
+                <article className={`${CARD} h-full hover:border-[#6662ff]`}>
                   <img src={c.thumbnail || '/placeholder.svg'} alt="" className="mb-4 aspect-video w-full rounded-lg object-cover" loading="lazy" />
-                  <p className="text-xs uppercase tracking-wide text-[var(--color-primary-text)]">{debrand(c.category)}</p>
-                  <h2 className="mt-1 font-heading text-base font-bold text-[var(--color-text-primary)]">{debrand(c.title)}</h2>
-                  <p className="mt-2 line-clamp-2 text-sm text-[var(--color-text-secondary)]">{debrand(c.description)}</p>
-                  <p className="mt-4 font-semibold text-[var(--color-text-primary)]">{money(c.price, c.currency)}</p>
+                  <p className="text-xs uppercase tracking-wide text-[#5b6475]">{c.category}</p>
+                  <h2 className="mt-1 font-heading text-base font-bold text-[#212529]">{c.title}</h2>
+                  <p className="mt-2 line-clamp-2 text-sm text-[#5b6475]">{c.description}</p>
+                  <p className="mt-4 font-semibold text-[#212529]">{money(c.price, c.currency)}</p>
                 </article>
               </Link>
             ))}
@@ -211,18 +228,18 @@ function CatalogTemplate() {
 function BooksTemplate() {
   return (
     <>
-      <Hero eyebrow="Library" title="Books and guides for practical work" text="Free and paid titles you can read online or download to your library." />
-      <section className="py-12 md:py-16">
+      <Hero eyebrow="Books" title="Books and guides" text="Free and paid titles you can read online or download to your library." />
+      <section className="bg-[#d9d9d9] py-12 md:py-[50px]">
         <div className={SECTION}>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {books.slice(0, 6).map((b) => (
               <Link key={b.id} href={`/read/${b.slug}`} className="no-underline">
-                <article className={`${CARD} h-full hover:border-[var(--color-primary)]`}>
+                <article className={`${CARD} h-full hover:border-[#6662ff]`}>
                   <img src={b.cover_image || '/placeholder.svg'} alt="" className="mb-4 aspect-[3/4] w-full rounded-lg object-cover" loading="lazy" />
-                  <p className="text-xs uppercase tracking-wide text-[var(--color-primary-text)]">{debrand(b.format)}</p>
-                  <h2 className="mt-1 font-heading text-base font-bold text-[var(--color-text-primary)]">{debrand(b.title)}</h2>
-                  <p className="mt-2 line-clamp-2 text-sm text-[var(--color-text-secondary)]">{debrand(b.description)}</p>
-                  <p className="mt-4 font-semibold text-[var(--color-text-primary)]">{money(b.price, b.currency)}</p>
+                  <p className="text-xs uppercase tracking-wide text-[#5b6475]">{b.format}</p>
+                  <h2 className="mt-1 font-heading text-base font-bold text-[#212529]">{b.title}</h2>
+                  <p className="mt-2 line-clamp-2 text-sm text-[#5b6475]">{b.description}</p>
+                  <p className="mt-4 font-semibold text-[#212529]">{money(b.price, b.currency)}</p>
                 </article>
               </Link>
             ))}
@@ -236,17 +253,17 @@ function BooksTemplate() {
 function BlogTemplate() {
   return (
     <>
-      <Hero eyebrow="Journal" title="Notes on digital work" text="Practical writing on learning, selling and building an independent income." />
-      <section className="py-12 md:py-16">
+      <Hero eyebrow="Blog" title="Digital Growth, Simplified." text="Practical writing on learning, selling and building an independent income." />
+      <section className="bg-[#f4f4f4] py-12 md:py-[50px]">
         <div className={SECTION}>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {posts.slice(0, 12).map((p) => (
               <Link key={p.slug} href={`/blog/${p.slug}`} className="no-underline">
-                <article className={`${CARD} h-full hover:border-[var(--color-primary)]`}>
+                <article className={`${CARD} h-full hover:border-[#6662ff]`}>
                   <img src={p.coverImage || '/placeholder.svg'} alt="" className="mb-4 aspect-video w-full rounded-lg object-cover" loading="lazy" />
-                  <p className="text-xs uppercase tracking-wide text-[var(--color-primary-text)]">{debrand(p.category)} · {p.publishedAt}</p>
-                  <h2 className="mt-2 font-heading text-lg font-bold text-[var(--color-text-primary)]">{debrand(p.title)}</h2>
-                  <p className="mt-2 text-sm text-[var(--color-text-secondary)]">{debrand(p.excerpt)}</p>
+                  <p className="text-xs uppercase tracking-wide text-[#5b6475]">{p.category} · {p.publishedAt}</p>
+                  <h2 className="mt-2 font-heading text-lg font-bold text-[#212529]">{p.title}</h2>
+                  <p className="mt-2 text-sm text-[#5b6475]">{p.excerpt}</p>
                 </article>
               </Link>
             ))}
@@ -263,9 +280,9 @@ function LegalTemplate({ title }: { title: string }) {
       <Hero eyebrow="Information" title={title} text="Clear terms for using this site and its learning materials." />
       <section className="py-12 md:py-16">
         <div className={`${SECTION} max-w-3xl space-y-8`}>
-          {['Overview', 'Your use of this site', 'Payments and refunds', 'Contact'].map((h) => (
-            <div key={h}>
-              <h2 className="mb-2 font-heading text-lg font-bold text-[var(--color-text-primary)]">{h}</h2>
+          {['Overview', 'Your use of this site', 'Payments and refunds', 'Contact'].map((heading) => (
+            <div key={heading}>
+              <h2 className="mb-2 font-heading text-lg font-bold text-[var(--color-text-primary)]">{heading}</h2>
               <p className={BODY}>
                 This page is an editable placeholder. Replace it with the final {title.toLowerCase()} in the CMS before launch.
               </p>
@@ -287,9 +304,9 @@ function PathTemplate({ title }: { title: string }) {
           <ol className="m-0 grid list-none gap-5 p-0 md:grid-cols-3">
             {['Learn the foundations', 'Practise with a real project', 'Apply it to your own work'].map((s, i) => (
               <li key={s} className={CARD}>
-                <p className="font-heading text-3xl font-bold text-[var(--color-primary-text)]">0{i + 1}</p>
-                <h3 className="mt-2 font-heading text-lg font-bold text-[var(--color-text-primary)]">{s}</h3>
-                <p className="mt-2 text-sm text-[var(--color-text-secondary)]">Work at your own pace and revisit any lesson when you need to.</p>
+                <p className="font-heading text-3xl font-bold text-[#6662ff]">0{i + 1}</p>
+                <h3 className="mt-2 font-heading text-lg font-bold text-[#212529]">{s}</h3>
+                <p className="mt-2 text-sm text-[#5b6475]">Work at your own pace and revisit any lesson when you need to.</p>
               </li>
             ))}
           </ol>
@@ -306,8 +323,8 @@ function LeadTemplate({ title }: { title: string }) {
       <section className="py-14 md:py-20">
         <div className={`${SECTION} max-w-xl`}>
           <form action="/api/leads/claim" method="post" className={CARD}>
-            <label htmlFor="lead-email" className="mb-2 block text-sm font-medium text-[var(--color-text-primary)]">Email address</label>
-            <input id="lead-email" name="email" type="email" required className="mb-4 w-full rounded-lg border border-[var(--color-border-card)] bg-[var(--color-bg-surface-elevated)] px-4 py-3 text-sm text-[var(--color-text-primary)]" />
+            <label htmlFor="lead-email" className="mb-2 block text-sm font-medium text-[#212529]">Email address</label>
+            <input id="lead-email" name="email" type="email" required className="mb-4 w-full rounded-lg border border-[var(--color-border)] bg-white px-4 py-3 text-sm text-[#212529]" />
             <input name="slug" type="hidden" value={title.toLowerCase().replace(/[^a-z0-9]+/g, '-')} />
             <button type="submit" className={BTN}>Send me the guide</button>
           </form>
@@ -320,12 +337,12 @@ function LeadTemplate({ title }: { title: string }) {
 function GenericTemplate({ title }: { title: string }) {
   return (
     <>
-      <Hero eyebrow={brand.name} title={title} text={debrand(brand.description)} />
+      <Hero eyebrow={brand.name} title={title} text={brand.description} />
       <section className="py-14 md:py-20">
         <div className={`${SECTION} max-w-3xl`}>
           <p className={BODY}>
-            This page is part of the Lena learning platform. Courses, books and coaching are
-            built to help you learn a skill and apply it in your own work.
+            SavvyPro — courses, books and coaching that help you learn a skill and apply it
+            in your own work.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link className={BTN} href="/courses">Browse courses</Link>

@@ -37,6 +37,10 @@ coverage/
 local.db
 *.db-journal
 
+# Lighthouse runs under WSL create literal Windows-path profile dirs in the CWD
+C:\\Users\\*\
+lighthouse.*/
+
 # Regenerable evidence captures (scripts/capture-live.mjs + capture-browser.mjs)
 captured/
 captured-browser/

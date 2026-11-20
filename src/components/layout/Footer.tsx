@@ -1,44 +1,41 @@
 import Link from 'next/link'
 import brand from '@/lib/brand'
+import homeData from '@/content/home.json'
 
-/** Lena footer (original copy; reference footer structure: brand line + links). */
+/**
+ * Reference footer (docs/VISUAL_SPECIFICATION.md §6): dark #122637 band with the
+ * brand line, "Learn · Get Guidance · Get Hands-On Help", and the
+ * login / contact strip.
+ */
 export function Footer() {
   const year = new Date().getFullYear()
+  const f = (homeData as { footer: { heading: string; tagline: string; line1: string; line2: string; loginLabel: string; login: string; loginHref: string; altLabel: string; alt: string; altHref: string } }).footer
   return (
-    <footer data-layout-section className="bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] border-t border-[var(--color-border-card)]">
-      <div className="mx-auto max-w-[1264px] px-4 sm:px-5 py-10">
-        <div className="grid gap-8 grid-cols-1 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <p className="font-heading font-bold text-lg mb-2">{brand.name}</p>
-            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed max-w-md">
-              {brand.tagline} Courses, books, coaching and a community that helps you ship real work.
-            </p>
+    <footer data-layout-section className="bg-[#122637] text-white">
+      <div className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6">
+        <div className="grid gap-8 md:grid-cols-2">
+          <div>
+            <p className="font-heading text-lg font-bold">{f.heading}</p>
+            <p className="mt-3 max-w-md text-sm leading-6 text-[#d1d5db]">{f.line1}</p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wide text-[var(--color-text-muted)] mb-3">Explore</p>
-            <ul className="space-y-2 text-sm list-none p-0 m-0">
-              <li><Link className="no-underline text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)]" href="/courses">Courses</Link></li>
-              <li><Link className="no-underline text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)]" href="/books">Books</Link></li>
-              <li><Link className="no-underline text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)]" href="/blog">Blog</Link></li>
-              <li><Link className="no-underline text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)]" href="/groups">Community</Link></li>
-            </ul>
-          </div>
-          <div>
-            <p className="text-xs uppercase tracking-wide text-[var(--color-text-muted)] mb-3">Support</p>
-            <ul className="space-y-2 text-sm list-none p-0 m-0">
-              <li><Link className="no-underline text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)]" href="/contact-us">Contact us</Link></li>
-              <li><Link className="no-underline text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)]" href="/terms-and-conditions">Terms</Link></li>
-              <li><Link className="no-underline text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)]" href="/privacy-policy">Privacy</Link></li>
-              <li><Link className="no-underline text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)]" href="/refund-policy">Refunds</Link></li>
-            </ul>
+            <p className="text-sm text-[#94a3b8]">{f.line2}</p>
+            <div className="mt-4 flex flex-wrap gap-6 text-sm">
+              <span className="text-[#d1d5db]">{f.loginLabel}</span>
+              <Link href={f.loginHref} className="font-semibold text-white underline underline-offset-4 hover:text-[#00a3ff]">{f.login}</Link>
+              <span className="text-[#d1d5db]">{f.altLabel}</span>
+              <Link href={f.altHref} className="font-semibold text-white underline underline-offset-4 hover:text-[#00a3ff]">{f.alt}</Link>
+            </div>
           </div>
         </div>
-        <div className="mt-8 pt-5 border-t border-[var(--color-border-card)] flex flex-wrap gap-3 justify-between text-xs text-[var(--color-text-muted)]">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-[#94a3b8]">
           <p className="m-0">© {year} {brand.legalName}. All rights reserved.</p>
           <p className="m-0">
-            <Link href="/login" className="no-underline text-[var(--color-primary-text)] hover:text-[var(--color-primary)]">Log in</Link>
+            <Link href="/terms-and-conditions" className="text-[#d1d5db] no-underline hover:text-white">Terms</Link>
             {' · '}
-            <Link href="/signup" className="no-underline text-[var(--color-primary-text)] hover:text-[var(--color-primary)]">Create account</Link>
+            <Link href="/privacy-policy" className="text-[#d1d5db] no-underline hover:text-white">Privacy</Link>
+            {' · '}
+            <Link href="/refund-policy" className="text-[#d1d5db] no-underline hover:text-white">Refunds</Link>
           </p>
         </div>
       </div>

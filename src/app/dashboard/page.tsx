@@ -91,7 +91,7 @@ export default async function DashboardPage() {
                     </div>
                   </div>
                   <div className="mt-auto pt-3 border-t border-[var(--color-border-card)] flex items-center justify-between">
-                    <Link href={c.continueId ? `/dashboard/course/${c.course.id}/lesson/${c.continueId}` : `/dashboard/course/${c.course.id}`}
+                    <Link href={c.continueId ? `/student/courses/${c.course.id}/watch/${c.continueId}` : `/dashboard/course/${c.course.id}`}
                       className="no-underline text-sm text-[var(--color-primary-text)] font-medium">
                       {c.percent > 0 ? 'Resume learning' : 'Start learning'}
                     </Link>

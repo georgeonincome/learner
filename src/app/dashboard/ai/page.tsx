@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ChatPanel } from '@/components/ai/ChatPanel'
 import { AppSurface } from '@/components/layout/AppSurface'
 
-export const metadata = { title: 'AI assistant — Lena Learning', description: 'Ask questions about your learning.' }
+export const metadata = { title: 'AI assistant — SavvyPro', description: 'Ask questions about your learning.' }
 
 export default function AiPage() {
   return (

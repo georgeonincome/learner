@@ -1,4 +1,4 @@
-/** JSON-LD emitter (server component). Reference-observed schema types, Lena values. */
+/** JSON-LD emitter (server component). Reference-observed schema types, SavvyPro values. */
 export function JsonLd({ data }: { data: object | object[] }) {
   const items = Array.isArray(data) ? data : [data]
   return (
