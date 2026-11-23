@@ -1,5 +1,19 @@
 # GAPS.md — Unverifiable / inferred items
 
+## Current stack note (2026-11-22)
+
+Resolved: the platform no longer uses Firebase Auth/Firestore or Stripe.
+Identity and all data are in Turso; payments are Flutterwave v3.
+
+Remaining environment-dependent gaps:
+- Live Flutterwave hosted checkout and webhook delivery require real test keys
+  and a public callback URL; not exercised locally.
+- Transactional email delivery requires SMTP credentials; local outbox used.
+- Browser E2E journeys are skipped unless credentials are supplied.
+- Shared (cross-process) rate limiting recommended for multi-instance deploys.
+
+Items below are historical reference-analysis notes from the earlier stack.
+
 Everything below cannot be verified from the reference evidence. Each item is marked
 `[inferred]` (conservative best guess based on observable patterns) or `[unknown]`
 (no evidence at all). Conservative implementation: build the smallest thing that

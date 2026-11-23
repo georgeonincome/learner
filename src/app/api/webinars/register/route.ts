@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { getTursoClient } from '@/lib/turso'
+import { getTursoClient, query } from '@/lib/turso'
+import crypto from 'node:crypto'
 import { getCurrentUserId } from '@/lib/session'
 import { createIcsEvent } from '@/lib/ics'
 import { rateLimit } from '@/lib/rate-limit'
@@ -36,11 +37,13 @@ export async function POST(req: Request) {
       )`,
     )
 
-    const id = `webreg_${Date.now()}`
-    // Demo webinar starts 7 days from now at 18:00 UTC, 60 minutes long.
-    const start = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
-    start.setUTCHours(18, 0, 0, 0)
-    const end = new Date(start.getTime() + 60 * 60 * 1000)
+    const id = `webreg_${crypto.randomUUID()}`
+    const webinars = await query<{ title: string; starts_at: string | null; duration_min: number }>(
+      'SELECT title, starts_at, duration_min FROM webinars WHERE CAST(id AS TEXT) = ? OR slug = ? LIMIT 1', [String(webinarId), String(webinarId)],
+    )
+    const webinar = webinars[0]
+    const start = webinar?.starts_at ? new Date(webinar.starts_at) : new Date(Date.now() + 7 * 86400_000)
+    const end = new Date(start.getTime() + (webinar?.duration_min || 60) * 60_000)
     const icsUrl = `/api/webinars/register/${id}/ics`
 
     await getTursoClient().execute({
@@ -51,17 +54,13 @@ export async function POST(req: Request) {
 
     const ics = createIcsEvent({
       uid: id,
-      title: 'SavvyPro Webinar: Beginner Freelancer Blueprint',
+      title: `SavvyPro Webinar: ${webinar?.title ?? 'Beginner Freelancer Blueprint'}`,
       description: `Hi ${name ?? 'there'}, you're registered for the SavvyPro webinar.`,
       startsAt: start,
       endsAt: end,
     })
 
-    const webinar = await getTursoClient().execute({
-      sql: 'SELECT title FROM webinars WHERE CAST(id AS TEXT) = ? OR slug = ? LIMIT 1',
-      args: [String(webinarId), String(webinarId)],
-    })
-    const title = String(webinar.rows[0]?.title ?? 'SavvyPro webinar')
+    const title = String(webinar?.title ?? 'SavvyPro webinar')
     const email = parsed.data.email
     if (email) await sendEmail({ to: email, ...templates.webinar(name || (email.split('@')[0] ?? 'Learner'), title) })
 

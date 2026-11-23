@@ -1,42 +1,34 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAdminIdentity } from '@/lib/admin-guard'
-import { getFirebaseAdminAuth } from '@/lib/firebase-admin'
-import { query } from '@/lib/turso'
+import { requireAdminPermission } from '@/lib/admin-guard'
+import { PERMISSIONS, logAudit, hasPermission } from '@/lib/rbac'
+import { setUserRole } from '@/lib/auth'
 import { z } from 'zod'
-import { safeParse } from '@/lib/validation'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const roleSchema = z.object({ role: z.enum(['student', 'instructor', 'editor', 'admin', 'teacher']) })
+const schema = z.object({ role: z.enum(['student', 'instructor', 'content_manager', 'admin', 'super_admin']) })
 
-/**
- * Role assignment (M3, closes audit B7). Admin-only. Sets the Firebase custom
- * claim (read by admin-guard / middleware) AND the profiles.role column AND the
- * Firestore users/{uid}.role doc (for firestore.rules compatibility). Audit-logged.
- */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ uid: string }> }) {
-  const admin = await getAdminIdentity()
+  const admin = await requireAdminPermission(PERMISSIONS.USERS_MANAGE)
   if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   const { uid } = await params
-  const parsed = safeParse(roleSchema, await req.json())
-  if (!parsed.success) return NextResponse.json({ error: parsed.error }, { status: 400 })
-  const { role } = parsed.data
+  const parsed = schema.safeParse(await req.json().catch(() => null))
+  if (!parsed.success) return NextResponse.json({ error: 'Invalid role' }, { status: 400 })
+  // Only roles.manage holders may grant elevated roles. A plain `admin` with
+  // users.manage must not be able to promote itself to super_admin.
+  const elevated = ['admin', 'super_admin']
+  if (elevated.includes(parsed.data.role) && !(await hasPermission(admin.uid, PERMISSIONS.ROLES_MANAGE))) {
+    return NextResponse.json({ error: 'Only a role manager can grant elevated roles' }, { status: 403 })
+  }
+  if (uid === admin.uid) {
+    return NextResponse.json({ error: 'You cannot change your own role' }, { status: 403 })
+  }
   try {
-    // 'teacher' is the legacy admin-equivalent claim used by admin-guard.
-    const claimRole = role === 'teacher' ? 'teacher' : role
-    await getFirebaseAdminAuth().setCustomUserClaims(uid, { role: claimRole })
-    await query(
-      `INSERT INTO profiles (auth_user_id, role) VALUES (?, ?)
-       ON CONFLICT(auth_user_id) DO UPDATE SET role = excluded.role`,
-      [uid, role],
-    )
-    await query(
-      `INSERT INTO audit_log (actor, action, entity_type, entity_id, diff) VALUES (?,?,?,?,?)`,
-      [admin.uid, 'role.set', 'user', uid, JSON.stringify({ role })],
-    )
-    return NextResponse.json({ ok: true, uid, role })
+    await setUserRole(uid, parsed.data.role)
+    await logAudit(admin.uid, 'role.set', 'user', uid, { role: parsed.data.role })
+    return NextResponse.json({ ok: true, uid, role: parsed.data.role })
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : 'Failed to set role' }, { status: 500 })
+    return NextResponse.json({ error: err instanceof Error ? err.message : 'Failed' }, { status: 500 })
   }
 }

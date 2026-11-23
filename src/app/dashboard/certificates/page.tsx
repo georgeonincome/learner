@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getVerifiedUserId } from '@/lib/session'
 import { listCertificates } from '@/lib/certificates'
-import { AppSurface } from '@/components/layout/AppSurface'
+import { DashboardShell } from '../_components/DashboardShell'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
@@ -15,50 +15,56 @@ export default async function CertificatesPage() {
   const certificates = uid ? await listCertificates(uid) : []
 
   return (
-    <AppSurface>
-      <div className="py-10 md:py-16 px-2 sm:px-2">
-        <div className="mx-auto max-w-[1264px]">
-          <div className="flex items-center gap-2 mb-6">
-            <Link href="/dashboard" className="no-underline text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)]">← Back to dashboard</Link>
-            <span className="text-xs text-[var(--color-text-muted)]">/</span>
-            <span className="text-sm font-medium text-[var(--color-text-primary)]">Certificates</span>
-          </div>
+    <DashboardShell active="Certificates" contentClassName="px-7 py-7">
+      <h1 className="mb-6 text-[22px] font-bold leading-[1.3] text-[#111]">My Certificates</h1>
 
-          <h1 className="font-heading font-bold mb-2 text-2xl text-[var(--color-text-primary)]">My Certificates</h1>
-          <p className="text-[var(--color-text-secondary)] text-sm mb-8">Download certificates for courses you have completed.</p>
-
-          {!uid ? (
-            <p className="text-sm text-[var(--color-text-secondary)]">Sign in and verify your email to see your certificates.</p>
-          ) : certificates.length === 0 ? (
-            <div className="text-center py-20">
-              <p className="text-[var(--color-text-muted)]">You haven&apos;t earned any certificates yet. Complete a course to earn one.</p>
-              <div className="mt-4">
-                <Link href="/courses" className="no-underline inline-block rounded-[10px] bg-[var(--color-cta)] px-5 py-3 text-sm font-semibold text-[var(--color-cta-text)]">Browse courses</Link>
-              </div>
-            </div>
-          ) : (
-            <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+      <div className="overflow-hidden rounded-[6px] border border-[#ececef]">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[720px] border-collapse text-left text-[14px] text-[#212529]">
+            <thead className="bg-[#f8f8fa] text-[#4b5563]">
+              <tr>
+                {['ID', 'Course', 'Enrolled Date', 'Completion Date', 'Action', 'Social Share'].map((h) => (
+                  <th key={h} scope="col" className="border-b border-r border-[#ececef] px-4 py-3 font-normal last:border-r-0">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
               {certificates.map((cert) => (
-                <div key={cert.id} className="flex flex-col h-full border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] rounded-xl p-5">
-                  <div className="h-32 flex items-center justify-center rounded-lg bg-[var(--color-bg-surface-elevated)] mb-4">
-                    <span className="font-heading font-bold tracking-widest text-[var(--color-primary-text)]">CERTIFICATE</span>
-                  </div>
-                  <h3 className="font-heading font-bold text-[var(--color-text-primary)] mb-1">{cert.course_title || `Course #${cert.course_id}`}</h3>
-                  <p className="text-[var(--color-text-muted)] text-sm mb-4">Completed {new Date(cert.issued_at).toLocaleDateString()}</p>
-                  <div className="mt-auto pt-3 border-t border-[var(--color-border-card)] flex gap-3">
-                    <a href={`/api/certificates/download?slug=${encodeURIComponent(cert.slug)}`} className="no-underline">
-                      <span className="inline-block rounded-[10px] border border-[var(--color-border-card)] px-3 py-2 text-sm text-[var(--color-text-primary)]">Download</span>
-                    </a>
-                    <Link href={`/certificate/${cert.slug}`} className="no-underline">
-                      <span className="inline-block rounded-[10px] border border-[var(--color-border-card)] px-3 py-2 text-sm text-[var(--color-text-primary)]">Verify</span>
-                    </Link>
-                  </div>
-                </div>
+                <tr key={cert.id} className="border-b border-[#ececef] last:border-b-0">
+                  <td className="border-r border-[#ececef] px-4 py-3 align-top text-[12px]">{cert.id}</td>
+                  <td className="border-r border-[#ececef] px-4 py-3 align-top">{cert.course_title || `Course #${cert.course_id}`}</td>
+                  <td className="border-r border-[#ececef] px-4 py-3 align-top">—</td>
+                  <td className="border-r border-[#ececef] px-4 py-3 align-top">
+                    {cert.issued_at ? new Date(cert.issued_at).toLocaleDateString() : '—'}
+                  </td>
+                  <td className="border-r border-[#ececef] px-4 py-3 align-top">
+                    <Link className="mr-2 text-[#6662ff] no-underline hover:underline" href={`/api/certificates/download?slug=${encodeURIComponent(cert.slug)}`}>Download</Link>
+                    <Link className="text-[#6662ff] no-underline hover:underline" href={`/certificate/${cert.slug}`}>Verify</Link>
+                  </td>
+                  <td className="px-4 py-3 align-top text-[#9ca3af]">—</td>
+                </tr>
               ))}
-            </div>
-          )}
+            </tbody>
+          </table>
+        </div>
+
+        {certificates.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-24 text-[#b7bdc8]">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" strokeWidth="1">
+              <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z" />
+              <path d="m3 7.5 9 4.5 9-4.5M12 12v9" />
+            </svg>
+            <p className="mt-4 text-[14px]">No Data</p>
+          </div>
+        ) : null}
+
+        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#ececef] bg-[#f8f8fa] px-5 py-4">
+          <span className="text-[12px] text-[#4b5563]">0-{certificates.length} of {certificates.length} table</span>
+          <button type="button" disabled aria-label="Previous page" className="flex h-[32px] w-[32px] items-center justify-center rounded-[5px] border border-[#d9d9e0] bg-white text-[#9ca3af]">‹</button>
+          <button type="button" aria-current="page" className="h-[32px] w-[32px] rounded-[5px] border border-[#d9d9e0] bg-white text-[13px] text-[#212529]">1</button>
+          <button type="button" disabled aria-label="Next page" className="flex h-[32px] w-[32px] items-center justify-center rounded-[5px] border border-[#d9d9e0] bg-white text-[#9ca3af]">›</button>
         </div>
       </div>
-    </AppSurface>
+    </DashboardShell>
   )
 }

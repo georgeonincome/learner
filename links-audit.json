@@ -1,0 +1,375 @@
+{
+  "at": "2026-11-21T02:47:11.706Z",
+  "findings": [
+    {
+      "route": "/susan-mwenda-mulongoti-consultant/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/susan-mwenda-mulongoti-consultant/",
+      "kind": "broken-image",
+      "detail": "https://letcheck.b-cdn.net/1887/clneb651y02ox869na44121t2.jpg -> 0"
+    },
+    {
+      "route": "/susan-mwenda-mulongoti-consultant/",
+      "kind": "broken-image",
+      "detail": "https://letcheck.b-cdn.net/1887/clkolkenm01hkyc1z87tuczt7.png -> 0"
+    },
+    {
+      "route": "/enroll-in-digital-ntreprenuership-academy/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/enroll-in-digital-ntreprenuership-academy/",
+      "kind": "broken-image",
+      "detail": "https://letcheck.b-cdn.net/1887/clnldkt3p02lp3e9n9tmh6a7i.png -> 0"
+    },
+    {
+      "route": "/about-us/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/testimonials/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/testimonials/",
+      "kind": "broken-image",
+      "detail": "https://letcheck.b-cdn.net/1887/clneb651y02ox869na44121t2.jpg -> 0"
+    },
+    {
+      "route": "/testimonials/",
+      "kind": "broken-image",
+      "detail": "https://letcheck.b-cdn.net/1887/clnldkt3p02lp3e9n9tmh6a7i.png -> 0"
+    },
+    {
+      "route": "/contact-us/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/digital-entreprenuership-program/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/digital-entreprenuership-program/",
+      "kind": "broken-image",
+      "detail": "https://letcheck.b-cdn.net/1887/clneb651y02ox869na44121t2.jpg -> 0"
+    },
+    {
+      "route": "/audio-details/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/audio-library/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/savvypro-terms-and-conditions/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/savvypro-privacy-policy/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/for-businesses/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/inner-circle/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/private-1-on-1-consultation/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/offers/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/offers/",
+      "kind": "broken-image",
+      "detail": "https://letcheck.b-cdn.net/1887/clneb651y02ox869na44121t2.jpg -> 0"
+    },
+    {
+      "route": "/7-daily-sales-and-marketing-actions-for-your-sales-team/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/mini-courses/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/mini-courses/",
+      "kind": "broken-image",
+      "detail": "https://letcheck.b-cdn.net/1887/clsyarwxh05nrrh8z9qjcg44m.png -> 0"
+    },
+    {
+      "route": "/mini-courses/",
+      "kind": "broken-image",
+      "detail": "https://letcheck.b-cdn.net/1887/clsne0s0q01fst58zgtqw3ay6.png -> 0"
+    },
+    {
+      "route": "/content-creation-school/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/ccs-vsl1/",
+      "kind": "broken-image",
+      "detail": "https://f.ezycourse.net/1887/cm4o2vt1c00kwg39n0wlp5ckx.png -> 0"
+    },
+    {
+      "route": "/freebies/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/freebies/",
+      "kind": "broken-image",
+      "detail": "https://letcheck.b-cdn.net/1887/clnldkt3p02lp3e9n9tmh6a7i.png -> 0"
+    },
+    {
+      "route": "/freebies/",
+      "kind": "broken-image",
+      "detail": "https://letcheck.b-cdn.net/1887/clneb651y02ox869na44121t2.jpg -> 0"
+    },
+    {
+      "route": "/savvypro-mobile-apps/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/freelancers/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/pabbly-form-test/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/vacostcalculator/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/kinsumo-test/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/5-types-of-expert-businesses-you-can-launch/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/join-our-mailing-list/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/launch-your-expert-business-bootcamp/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/testing-social-media-sharing-buttons-for-pages/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/botpenguin-images/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/zero-to-hero-social-media-manager-book/",
+      "kind": "broken-image",
+      "detail": "https://ezycourse.b-cdn.net/1887/cmdpsak5l033zoe9nafy8ee9i.png -> 0"
+    },
+    {
+      "route": "/social-media-content-creation-book/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/marketing-software/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/free/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/freelancer-bundle/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/win-a-book/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/ccs-testimonials/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/ccs-program-outline-download/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/ccp-pdf-program/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/savvypro-lp1/",
+      "kind": "broken-image",
+      "detail": "https://f.ezycourse.net/1887/cm4o2vt1c00kwg39n0wlp5ckx.png -> 0"
+    },
+    {
+      "route": "/infopreneur-roadmap-book/",
+      "kind": "broken-image",
+      "detail": "https://images.unsplash.com/photo-1698767008609-f5fa6137b9e6?w=1080&q=80 -> 0"
+    },
+    {
+      "route": "/digital-skills-class/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/digital-skills-class/",
+      "kind": "broken-image",
+      "detail": "https://f.ezycourse.net/1887/cm9f9ffyh034b8x9n78bkb2kk.png -> 0"
+    },
+    {
+      "route": "/3keys-to-getting-more-customers/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/digital-skills-and-tools-to-build-your-business-signup/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/choose-your-path/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/savvypro-digital-skills-class/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/savvypro-digital-skills-class/",
+      "kind": "broken-image",
+      "detail": "https://f.ezycourse.net/1887/cm4o2vt1c00kwg39n0wlp5ckx.png -> 0"
+    },
+    {
+      "route": "/microgigs/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/freelancer-webinar/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/webinar-registration-freelancing/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/susan-mwenda-mulongoti/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/savvypro-digital-skills-club/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/ebooks/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/words-that-sell-copywriting-secrets-that-make-customers-buy/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/visibility-tips-signup/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/courses/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/7-step-whatspp-automation-system-setup/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/pdf-download-file-7-step-whatsapp-automation/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/whatsapp-automation-toolkit/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/refund-policy/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/coaching-program-detail/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/learn-digital-skills/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    },
+    {
+      "route": "/learning-with-a-coach/",
+      "kind": "broken-link",
+      "detail": "/ https://www.amazon.com/stores/author/B0C3YVVJKT -> 404 (text=\"Our Books on Amazon\")"
+    }
+  ]
+}

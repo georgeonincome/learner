@@ -58,9 +58,10 @@ async function metrics(page, selector, isRef) {
     if (!root) return { sections: [], typography: [], sectionCount: 0, isRef }
     const rootTop = root.getBoundingClientRect().top
     const allChildren = [...(root.children ?? [])]
-    const children = isRef
-      ? allChildren.filter((el) => ['section', 'div'].includes(el.tagName.toLowerCase()) && !['header','footer'].includes(el.tagName.toLowerCase()))
-      : allChildren
+    // Compare the builder's `section` elements only. The reference content root
+    // also carries a trailing footer `div` wrapper, and the captured pages inject
+    // a `<style>` element — neither is a page section.
+    const children = allChildren.filter((el) => el.tagName.toLowerCase() === 'section')
     const sections = children.slice(0, 14).map((el) => {
       const r = el.getBoundingClientRect()
       return {
@@ -71,13 +72,14 @@ async function metrics(page, selector, isRef) {
         cls: (el.className || '').toString().slice(0, 60),
       }
     })
+    const sectionCount = children.length
     const typography = ['h1', 'h2', 'p'].map((tag) => {
       const el = (isRef ? root : document.querySelector(selector))?.querySelector(tag) || document.querySelector(tag)
       if (!el) return null
       const cs = getComputedStyle(el)
       return { tag, fontSize: Math.round(parseFloat(cs.fontSize)), fontWeight: cs.fontWeight, lineHeight: cs.lineHeight }
     }).filter(Boolean)
-    return { sections, typography, sectionCount: sections.length, isRef }
+    return { sections, typography, sectionCount, isRef }
   }, { selector, isRef })
 }
 
@@ -110,6 +112,7 @@ for (const t of TEMPLATES) {
       const refTags = row.ref.sections.map((s) => s.tag)
       const lenaTags = row.lena.sections.map((s) => s.tag)
       const orderOk = refTags.length === lenaTags.length && refTags.every((tag, i) => tag === lenaTags[i])
+      const countOk = row.ref.sectionCount === row.lena.sectionCount
       const boxDeltas = row.ref.sections.map((s, i) => {
         const l = row.lena.sections[i]
         return l ? Math.max(Math.abs(s.top - l.top), Math.abs(s.height - l.height), Math.abs(s.width - l.width)) : 999
@@ -122,7 +125,9 @@ for (const t of TEMPLATES) {
       const maxType = Math.max(...typeDeltas, 0)
       row.boxDelta = maxBox
       row.typeDelta = maxType
-      row.status = orderOk && maxBox <= 4 && maxType <= 4 ? 'PASS' : 'FAIL'
+      row.countOk = countOk
+      row.status = countOk && orderOk && maxBox <= 4 && maxType <= 4 ? 'PASS' : 'FAIL'
+      if (!countOk) row.notes.push(`section count ref=${row.ref.sectionCount} lena=${row.lena.sectionCount}`)
       if (!orderOk) row.notes.push(`section order ref=[${refTags.join(',')}] lena=[${lenaTags.join(',')}]`)
       if (maxBox > 4) row.notes.push(`max box delta ${maxBox}px`)
       if (maxType > 4) row.notes.push(`max type delta ${maxType}px`)

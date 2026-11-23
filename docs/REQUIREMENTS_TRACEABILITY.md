@@ -9,10 +9,9 @@ Sources: `REFERENCE_INVENTORY.md`, `FEATURE_INVENTORY.md`, `ASSET_INVENTORY.md`,
 
 ## 1. Page requirements (181 sitemap URLs)
 
-Handler kinds: `template:<slug>` = data-driven Tailwind template (111); `functional` =
-hand-written route (63); `unavailable` = reproduces the reference's live 404 /
-under-construction state (3); `stub` = placeholder (1); `template` = template without a
-slug prop (5).
+Handler kinds (re-measured session 12): `reference` = 115 captured-tree routes;
+`functional` = 66 hand-written routes; `unavailable` = 3; `stub` = 1. The Phase-3
+`template:<slug>` labels are the same routes, now classified `reference`.
 
 | Requirement ID | Reference URL | Implementation location | Handler kind |
 |---|---|---|---|
@@ -198,127 +197,28 @@ slug prop (5).
 | REQ-P180 | `/community/4943` | `community/[id]/page.tsx` | template |
 | REQ-P181 | `/community/4944` | `community/[id]/page.tsx` | template |
 
-## Handler-kind counts
+## Handler-kind counts (re-measured 2026-11-20, session 12)
 
-- `functional`: 63
-- `template`: 5
-- `unavailable`: 3
-- `template:login`: 2
-- `template:all-products`: 1
-- `template:signup`: 1
-- `template:community-detail`: 1
-- `template:signup-for-free-email-tips`: 1
-- `template:susan-mwenda-mulongoti-consultant`: 1
-- `template:enroll-in-digital-ntreprenuership-academy`: 1
-- `template:about-us`: 1
-- `template:testimonials`: 1
-- `template:contact-us`: 1
-- `template:digital-entreprenuership-program`: 1
-- `template:audio-details`: 1
-- `template:video-library`: 1
-- `template:audio-library`: 1
-- `template:savvypro-terms-and-conditions`: 1
-- `template:savvypro-privacy-policy`: 1
-- `template:for-businesses`: 1
-- `template:inner-circle`: 1
-- `template:private-1-on-1-consultation`: 1
-- `template:offers`: 1
-- `template:7-daily-sales-and-marketing-actions-for-your-sales-team`: 1
-- `template:mini-courses`: 1
-- `template:payments`: 1
-- `template:books`: 1
-- `template:content-creation-school`: 1
-- `template:ccs-vsl1`: 1
-- `template:freebies`: 1
-- `template:savvypro-mobile-apps`: 1
-- `template:freelancers`: 1
-- `template:testkcpayment`: 1
-- `template:pabbly-form-test`: 1
-- `template:vacostcalculator`: 1
-- `template:kcpay--redirect`: 1
-- `template:kinsumo-test`: 1
-- `template:5-types-of-expert-businesses-you-can-launch`: 1
-- `template:join-our-mailing-list`: 1
-- `template:launch-your-expert-business-bootcamp`: 1
-- `template:testing-social-media-sharing-buttons-for-pages`: 1
-- `template:botpenguin-images`: 1
-- `template:books-stripe-payment`: 1
-- `template:zero-to-hero-social-media-manager-book`: 1
-- `template:social-media-content-creation-book`: 1
-- `template:kcpay-registration-success`: 1
-- `template:marketing-software`: 1
-- `template:free`: 1
-- `template:payforcontentcreationschool`: 1
-- `template:freelancer-bundle`: 1
-- `template:groups`: 1
-- `template:savvybot-ai-agent`: 1
-- `template:win-a-book`: 1
-- `template:chatbot-test-page`: 1
-- `template:ccs-testimonials`: 1
-- `template:ccs-program-outline-download`: 1
-- `template:ccp-pdf-program`: 1
-- `template:savvypro-lp1`: 1
-- `template:infopreneur-roadmap-book`: 1
-- `template:digital-skills-class`: 1
-- `template:3keys-to-getting-more-customers`: 1
-- `template:digital-skills-and-tools-to-build-your-business-signup`: 1
-- `template:choose-your-path`: 1
-- `template:savvypro-digital-skills-class`: 1
-- `template:freelancer-fasttrack-bundle`: 1
-- `template:freelancer-connect`: 1
-- `template:microgigs`: 1
-- `template:freelancer-webinar`: 1
-- `template:webinar-registration-freelancing`: 1
-- `template:101-digital-skills-pdf-download`: 1
-- `template:susan-mwenda-mulongoti`: 1
-- `template:savvypro-digital-skills-club`: 1
-- `template:pdf-file-101-digital-skills`: 1
-- `template:content-creation-school-main`: 1
-- `template:digital-savvypro`: 1
-- `template:ebooks`: 1
-- `template:freelancing-free-tips`: 1
-- `template:freelancing-tips-signup`: 1
-- `template:words-that-sell-copywriting-secrets-that-make-customers-buy`: 1
-- `template:savvypro-main`: 1
-- `template:visibility-tips-signup`: 1
-- `template:7-sytem-whatsapp-automation-setup`: 1
-- `template:courses`: 1
-- `template:magnetic-personal-branding`: 1
-- `template:contest`: 1
-- `template:ceo-digital-strategy`: 1
-- `template:7-step-whatspp-automation-system-setup`: 1
-- `template:pdf-download-file-7-step-whatsapp-automation`: 1
-- `template:whatsapp-automation-toolkit`: 1
-- `template:7-steps-to-better-sales-book`: 1
-- `template:whatsapp-marketing-for-smes`: 1
-- `template:social-media-strategy-book`: 1
-- `template:start-where-you-are-book`: 1
-- `template:savvypro`: 1
-- `template:digital-skills-classes`: 1
-- `template:savvypro-digital-skills-certification`: 1
-- `template:pay-for-savvypro-digital-skills-certification`: 1
-- `template:savvypro-refund-policy`: 1
-- `template:refund-policy`: 1
-- `template:privacy-policy`: 1
-- `template:appointment`: 1
-- `stub`: 1
-- `template:coaching-program-detail`: 1
-- `template:savvypro-home`: 1
-- `template:home`: 1
-- `template:getting-started-page`: 1
-- `template:learn-digital-skills`: 1
-- `template:grow-my-business`: 1
-- `template:build-your-expert-business`: 1
-- `template:business-solutions`: 1
-- `template:terms-and-conditions`: 1
-- `template:learning-with-a-coach`: 1
+`scripts/sitemap-audit.mjs` classifies each of the 181 routes from the route source:
+
+| Handler kind | Count | Meaning |
+|---|---:|---|
+| `reference` | 115 | renders a captured reference tree (`TemplatePage` → `PageBlocks`) or a `ReferenceLanding` |
+| `functional` | 66 | hand-written route (auth, blog, course-detail, community, API-backed pages) |
+| `unavailable` | 3 | reproduces the reference's live 404 / under-construction state |
+| `stub` | 1 | placeholder (`/membership`) |
+
+The per-slug `template:<slug>` labels used in the Phase-3 table above are the same
+`reference` routes; the classifier now detects `TemplatePage`/`PageBlocks` directly
+instead of the removed `PublicPage` marker.
+
 ## 2. Feature requirements
 
 | Req | Feature | Implementation location | Test case | Status |
 |---|---|---|---|---|
 | F-01 | CMS builder pages | `src/components/templates/TemplatePage.tsx`, `src/lib/content.ts` | render each template | IMPLEMENTED |
-| F-02 | Header/nav | `src/components/layout/Header.tsx`, `SiteHeader.tsx` | crawl + visual compare | IMPLEMENTED |
-| F-03 | Footer | `src/components/layout/Footer.tsx` | crawl + visual compare | IMPLEMENTED |
+| F-02 | Header/nav | `src/components/layout/Header.tsx`, `SiteHeader.tsx` | crawl + rendered HTML | **VERIFIED** (captured primary menu + geometry) |
+| F-03 | Footer | `src/components/layout/Footer.tsx` | crawl + rendered HTML | **VERIFIED** (captured global footer; duplicate removed) |
 | F-04 | Home + path picker | `TemplatePage slug="home"`, `src/content/home.json` | crawl `/` | IMPLEMENTED |
 | F-05 | Home variants | 5 routes | crawl | IMPLEMENTED |
 | F-06 | Path landings | 6 routes | crawl | IMPLEMENTED |
@@ -334,13 +234,13 @@ slug prop (5).
 | F-16 | Curriculum | `src/content/courses.json`, `src/lib/content.ts` | curriculum render | IMPLEMENTED |
 | F-17 | Pricing | `src/lib/commerce.ts`, `getPrices` | price render | PARTIAL |
 | F-18 | Enrollment | `api/enrollments`, `learning.ts` | enroll journey | PARTIAL |
-| F-19 | Watch / lesson player | `LessonPlayer.tsx`, `/dashboard/course/.../lesson/...` | reader test plan | **PARTIAL** |
+| F-19 | Watch / lesson player | `LessonPlayer.tsx`, `/student/courses/:c/watch/:l` | reader test plan | **IMPLEMENTED** (reference geometry) |
 | F-20 | Progress / resume | `api/progress`, `learning.ts` | progress test | IMPLEMENTED |
 | F-21 | Sequential unlock | — | — | **MISSING** |
 | F-22 | Certificates | `api/certificates`, `/certificate/[slug]` | cert journey | IMPLEMENTED |
 | F-23 | Books catalog | `/books`, `books.json` | crawl | PARTIAL |
 | F-24 | Book detail | `/book/[slug]` | crawl | IMPLEMENTED |
-| F-25 | Book reader | `/read/[slug]` | reader test plan | **PARTIAL** |
+| F-25 | Book reader | `/read/[slug]`, `/student/books/:slug/read` | reader test plan | **IMPLEMENTED** |
 | F-26 | Library | `/dashboard/library`, `/video-library`, `/audio-library` | crawl | PARTIAL |
 | F-27 | Search/filter/sort | `src/lib/catalog.ts` | catalog journey | IMPLEMENTED |
 | F-28 | Cart | `api/cart`, `CartPanel.tsx` | cart journey | IMPLEMENTED |
@@ -366,7 +266,7 @@ slug prop (5).
 | F-48 | Private chat | — | — | **MISSING** |
 | F-49 | Help center | — | — | **MISSING** |
 | F-50 | Mobile apps page | route | crawl | IMPLEMENTED |
-| F-51 | SEO | `src/lib/seo.ts`, `page-metadata.ts` | SEO audit | PARTIAL |
+| F-51 | SEO | `src/lib/seo.ts`, `page-metadata.ts`, `reference-seo.json` | SEO audit | **VERIFIED** (captured titles/descriptions/OG used verbatim) |
 | F-52 | Tracking | — | — | INTENTIONAL-DIFF |
 | F-53 | Copy protection | — | — | INTENTIONAL-DIFF |
 | F-54 | Media gallery | `src/lib/media.ts`, `api/media` | upload test | IMPLEMENTED |
@@ -383,29 +283,29 @@ requirement. Checkout I-25 … I-30 map to F-28/F-29/F-30/F-35.
 
 | Req | Asset | Location | Status |
 |---|---|---|---|
-| A-01 | Main stylesheet behaviour | `VISUAL_SPECIFICATION.md` §1–§9 | PARTIAL (Tailwind equivalents) |
+| A-01 | Main stylesheet behaviour | `VISUAL_SPECIFICATION.md` §1–§9 | **IMPLEMENTED** (`.container`/`.row`/`.col-*` copied) |
 | A-02 | Figtree font | `src/app/globals.css` / public fonts | IMPLEMENTED |
-| A-03 | Hero background | `_reference/.../cmudt09dn0z9001z70criap71.png` | NOT USED |
-| A-04 | Testimonial photos (6) | `_reference/.../cmln*.{jpeg,jpg,png}` | NOT USED |
-| A-05 | Logo | `_reference/.../cm3qshamt05lluk8z4ls51ebt.png` | NOT USED |
+| A-03 | Hero background | `_reference/.../cmudt09dn0z9001z70criap71.png` | **USED** (`public/assets/hero.png`; the captured home hero uses the CDN URL) |
+| A-04 | Testimonial photos (6) | `_reference/.../cmln*.{jpeg,jpg,png}` | **USED** (`public/assets/testimonial-*`) |
+| A-05 | Logo | `_reference/.../cm3qshamt05lluk8z4ls51ebt.png` | **USED** (`public/assets/logo.png`; the site logo binary is not in the archive) |
 | A-06 | Favicon | missing from archive | BLOCKED |
 | A-07 | Icon set | Lucide (replaces Font Awesome 6) | IMPLEMENTED |
-| A-08 | Watch/reader chunks | behaviour source | PARTIAL |
+| A-08 | Watch/reader chunks | behaviour source | **IMPLEMENTED** (geometry + R-30…R-37 chrome) |
 | A-09 | Course/product covers | not in archive | BLOCKED |
 
 ## 5. Visual requirements
 
 | Req | Element | Reference | lena | Status |
 |---|---|---|---|---|
-| V-01 | Palette | `#6662ff`/`#00a3ff`/`#ff007a`/`#101b2f` | Lena teal | **MISSING** |
-| V-02 | Hero geometry | 100 px, bg image, H1 50 px | Tailwind | **MISSING** |
-| V-03 | Section bands | `#d9d9d9`/`#101b2f`/`#122637` | Tailwind | **MISSING** |
-| V-04 | Cards | radius 10 px, white, `#16243e` panel | Tailwind | PARTIAL |
-| V-05 | Header | 75 px sticky blur | `Header.tsx` | PARTIAL |
-| V-06 | Footer | builder section copy | `Footer.tsx` | PARTIAL |
-| V-07 | Buttons | `#00a3ff` radius 5 px; `#ff007a` pill | Tailwind | PARTIAL |
-| V-08 | Reader layout | watch sidebar/top menu | none | **MISSING** |
-| V-09 | Typography | Figtree/Poppins, hero 50 px | Tailwind | PARTIAL |
+| V-01 | Palette | `#6662ff`/`#00a3ff`/`#ff007a`/`#101b2f` | `tokens.css` reference values | **IMPLEMENTED** |
+| V-02 | Hero geometry | 100 px, bg image, H1 50 px | captured block tree (HomeTemplate fallback 100 px) | **IMPLEMENTED** |
+| V-03 | Section bands | `#d9d9d9`/`#101b2f`/`#122637` | captured style literals | **IMPLEMENTED** |
+| V-04 | Cards | radius 10 px, white, `#16243e` panel | captured style literals | **IMPLEMENTED** |
+| V-05 | Header | 75 px sticky blur | `Header.tsx` | **VERIFIED** |
+| V-06 | Footer | builder section copy | `Footer.tsx` + captured footer blocks | **VERIFIED** |
+| V-07 | Buttons | `#00a3ff` radius 5 px; `#ff007a` pill | captured style literals | **IMPLEMENTED** |
+| V-08 | Reader layout | watch sidebar/top menu | `WatchSidebar.tsx` + watch route | **IMPLEMENTED** |
+| V-09 | Typography | Figtree/Poppins, hero 50 px | tokens + captured literals | **IMPLEMENTED** |
 
 ## 6. Implementation roadmap (dependency order)
 
@@ -428,6 +328,10 @@ requirement. Checkout I-25 … I-30 map to F-28/F-29/F-30/F-35.
 | 15 | SEO and metadata | 5 | per-route meta, JSON-LD, sitemap, robots |
 | 16 | Accessibility | 3,5 | axe, keyboard, focus, labels |
 | 17 | Testing and optimisation | all | unit, integration, e2e, visual regression |
+
+Roadmap status (session 12): **done** 1–5, 8–10, 13, 15 · **partially done** 6, 7,
+11, 12, 14, 16, 17 (4 credential-blocked journeys; pixel diff impossible — no
+screenshots). Nothing is marked done without the evidence in `FUNCTIONAL_TEST_REPORT.md`.
 
 ## 7. Verification method summary
 

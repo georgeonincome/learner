@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getCurrentUserId } from '@/lib/session'
 import { query } from '@/lib/turso'
+import { canUserAccessResource, type ResourceType } from '@/lib/entitlements'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -16,6 +17,14 @@ export async function GET(req: Request) {
   const uid = await getCurrentUserId()
   if (resource === 'public') return NextResponse.json({ allowed: true, reason: 'public' })
   if (!uid) return NextResponse.json({ allowed: false, reason: 'Sign in required' })
+
+  // A concrete `type:id` resource is checked against the actual entitlement
+  // engine (tier grants, expiry, enrolments), not merely "has any membership".
+  const scoped = /^(course|book|program|product|membership|lesson|resource)[:/](\d+)$/.exec(resource)
+  if (scoped) {
+    const decision = await canUserAccessResource(uid, scoped[1] as ResourceType, Number(scoped[2]))
+    return NextResponse.json({ allowed: decision.allowed, reason: decision.reason })
+  }
 
   const rows = await query<{ status: string; ends_at: string | null }>(
     `SELECT status, ends_at FROM memberships WHERE auth_user_id = ? AND status = 'active' LIMIT 1`, [uid],

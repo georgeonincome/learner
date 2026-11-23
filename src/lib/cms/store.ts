@@ -1,5 +1,24 @@
 import { query, insert } from '@/lib/turso'
 import { revalidateTag, revalidatePath } from 'next/cache'
+import { sanitizeChapterHtml } from '@/lib/markdown'
+
+/** Sanitise trusted-staff HTML on write so a compromised content editor cannot store XSS. */
+function sanitizeCmsValue(table: string, key: string, value: unknown): unknown {
+  if (table === 'blog_posts' && key === 'body') return sanitizeChapterHtml(String(value ?? ''))
+  if (table === 'chapters' && key === 'content') return sanitizeChapterHtml(String(value ?? ''))
+  if (table === 'lessons' && key === 'content') {
+    let content: Record<string, any>
+    try { content = typeof value === 'string' ? JSON.parse(value || '{}') : (value ?? {}) } catch { return value }
+    if (!content || typeof content !== 'object') return value
+    if (typeof content.html === 'string') content = { ...content, html: sanitizeChapterHtml(content.html) }
+    if (Array.isArray(content.multi)) {
+      content = { ...content, multi: content.multi.map((m: any) => m && typeof m === 'object' && typeof m.content?.html === 'string'
+        ? { ...m, content: { ...m.content, html: sanitizeChapterHtml(m.content.html) } } : m) }
+    }
+    return content
+  }
+  return value
+}
 
 /**
  * CMS store (M4, plan §0.3). Turso-authoritative CRUD for content entities with
@@ -66,11 +85,27 @@ export const ENTITIES: Record<Entity, EntityCfg> = {
   navigation_items: { table: 'navigation_items', columns: ['menu', 'label', 'href', 'position', 'parent_id', 'open_new_tab'], json: [], tag: () => ['settings'], paths: () => [] },
 }
 
+function sanitizeBookChapters(value: unknown): unknown {
+  let chapters = value
+  if (typeof chapters === 'string') {
+    try { chapters = JSON.parse(chapters) } catch { return value }
+  }
+  if (!Array.isArray(chapters)) return value
+  return chapters.map((chapter) => {
+    if (!chapter || typeof chapter !== 'object' || !('html' in chapter)) return chapter
+    const c = chapter as Record<string, unknown>
+    return { ...c, html: sanitizeChapterHtml(String(c.html ?? '')) }
+  })
+}
+
 function serialize(cfg: EntityCfg, data: Record<string, any>): Record<string, any> {
   const out: Record<string, any> = {}
   for (const [k, v] of Object.entries(data)) {
     if (!cfg.columns.includes(k)) continue
-    out[k] = cfg.json.includes(k) && typeof v !== 'string' ? JSON.stringify(v ?? null) : v
+    const value = cfg.table === 'books' && k === 'chapters'
+      ? sanitizeBookChapters(v)
+      : sanitizeCmsValue(cfg.table, k, v)
+    out[k] = cfg.json.includes(k) && typeof value !== 'string' ? JSON.stringify(value ?? null) : value
   }
   return out
 }
@@ -153,8 +188,10 @@ export async function deleteEntity(entity: Entity, id: string | number, author: 
   const before = await getEntity(entity, id)
   if (!before) return
   await snapshot(entity, id, author)
-  if (cfg.columns.includes('deleted_at')) {
-    await query(`UPDATE ${cfg.table} SET deleted_at = datetime('now'), status='archived' WHERE id = ?`, [id])
+  if (cfg.columns.includes('status')) {
+    // Soft delete: keep the row so revisions can still be restored. Deleting
+    // with a hard DELETE made the snapshot restore path throw "Not found".
+    await query(`UPDATE ${cfg.table} SET status='archived' WHERE id = ?`, [id])
   } else {
     await query(`DELETE FROM ${cfg.table} WHERE id = ?`, [id])
   }

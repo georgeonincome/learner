@@ -308,13 +308,18 @@ Hero `padding:100px 0; background:#fafafa`; list `padding:30px 0 50px; backgroun
 
 ---
 
-## 11. Deviations in the current lena build (to be corrected)
+## 11. Deviations in the lena build — status
 
-| Area | Reference | lena now | Severity |
+Phase-2 snapshot of the gaps, with the session-12 disposition:
+
+| Area | Reference | lena now | Status |
 |---|---|---|---|
-| Palette | `#6662ff` / `#00a3ff` / `#ff007a` / `#101b2f` / `#d9d9d9` | Lena teal `#0e7c66` / `#e8a33d` | **critical** |
-| Hero | 100 px padding, bg image `#090e21`, H1 50 px | Tailwind template | **critical** |
-| Cards | 10 px radius, white, `#16243e` panels | Tailwind cards | high |
-| Header | 75 px sticky `_stMenu`, backdrop blur | `Header.tsx` | high |
-| Reader | watch layout (above) | chapter list | **critical** |
-| Typography | Figtree/Poppins, hero 50 px | Tailwind defaults | high |
+| Palette | `#6662ff` / `#00a3ff` / `#ff007a` / `#101b2f` / `#d9d9d9` | `tokens.css` reference values | **corrected** |
+| Hero | 100 px padding, bg image `#090e21`, H1 50 px | captured block tree (HomeTemplate fallback 100 px) | **corrected** |
+| Cards | 10 px radius, white, `#16243e` panels | captured style literals | **corrected** |
+| Header | 75 px sticky `_stMenu`, backdrop blur | `Header.tsx` (captured menu + geometry) | **corrected** |
+| Footer | builder section `#122637`, 40 px | `Footer.tsx` + captured footer blocks; duplicate removed | **corrected** |
+| Reader | watch layout (above) | `WatchSidebar.tsx` + watch route + book engine | **implemented** (not pixel-diffed) |
+| Typography | Figtree/Poppins, hero 50 px | tokens + captured literals | **implemented** |
+| Grid | `.container` / `.row` / `.col-*` | copied from `bba21c04c9008d1b.css` | **corrected** |
+| Pixel diff | — | no reference screenshots exist in the archive | **blocked** |

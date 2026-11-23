@@ -57,7 +57,7 @@ function handlerKind(route, routes) {
   const dir = matchRoute(route, routes)
   if (!dir) return 'missing'
   const src = fs.readFileSync(path.join(dir, 'page.tsx'), 'utf8')
-  if (/PublicPage/.test(src)) return 'spec'
+  if (/(PublicPage|TemplatePage|PageBlocks|ReferenceLanding)/.test(src)) return 'reference'
   return 'functional'
 }
 
@@ -139,7 +139,7 @@ for (const url of urls) {
 await browser.close()
 
 function handler(h) {
-  return h === 'spec' ? 'spec    ' : h === 'functional' ? 'function' : 'MISSING '
+  return h === 'reference' ? 'reference' : h === 'functional' ? 'function' : 'MISSING '
 }
 function truncate(s, n) {
   return s.length > n ? s.slice(0, n - 1) + '…' : s

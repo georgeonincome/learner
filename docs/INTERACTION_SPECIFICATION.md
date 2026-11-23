@@ -148,3 +148,34 @@ The following are commonly assumed but **not** present in the reference evidence
 
 These must not be implemented unless a later reference artifact evidences them
 (Rule 3: no invented functionality).
+
+---
+
+## 12. Captured controls with no link — label-derived actions **[inferred]**
+
+The captured builder trees contain **132 controls** (68 distinct labels) whose
+`settings.general.link` is empty (`{}` or `{type:""}`). On the source site these
+are wired by minified JS handlers that are not part of the archive, so the
+original destination is **not recoverable**. Rule 5 (“no inert controls”) still
+requires an action, so `src/components/pageblocks/PageBlocks.tsx` maps each
+captured label to a **discovered route** by ordered rules. Every target is a route
+that exists in `REFERENCE_INVENTORY.md`; nothing new is invented.
+
+| Rule (ordered) | Example captured labels | Target |
+|---|---|---|
+| back to the top | Back to the top | `#top` |
+| whatsapp | Chat With Our Team on WhatsApp, INQUIRE ON WHATSAPP, Chat On Whatsapp Now | `https://wa.me/260777228827` |
+| sign in / login / member | Already a Member? SIGN IN | `/signin` |
+| pricing / membership | Pricing | `/membership` |
+| payment options | See other payment options | `/books-stripe-payment` |
+| freelancer | Find a Freelancer | `/freelancers` |
+| contact / inquire | Get in Touch | `/contact-us` |
+| video | CLICK ON THE VIDEO TO PLAY, Video Number 2/3 | `/video-library` |
+| community | 12,000+ Community Members | `/community` |
+| book / download / selar / app | Get This Book, Download App and Buy from It, By on Selar, Download the Magnetic Brand Checklist | `/books` |
+| enrol / join / get started / buy / price | Enroll with Stripe - $21, ENROLL NOW, Enrol Now - ZMW 550, Join CCS — K1,500, 🔑 GET THE K250 KIT NOW → | `/courses` |
+| default (topics, stats, placeholders) | Email Marketing, SEO, Content Creation, 3,000+ People Trained, Button Name, Link text | `/courses` |
+
+Known limitation: these destinations are **inferred** from the label, not
+recovered from the reference. They are documented here rather than presented as
+original behaviour.

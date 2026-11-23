@@ -8,8 +8,8 @@ import { useCallback, useEffect, useState } from 'react'
  * publish toggle. Closes the "lessons = client-state string list" mock (audit F2).
  */
 const LESSON_TYPES = ['video', 'text', 'audio', 'pdf', 'download', 'asgmt', 'quiz']
-const inputCls = 'rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] px-3 py-2 text-sm text-[var(--color-text-primary)] outline-none focus:border-[var(--color-primary)]'
-const btnGhost = 'rounded-[8px] border border-[var(--color-border-card)] text-[var(--color-text-primary)] text-xs px-3 py-1.5 hover:border-[var(--color-primary)] cursor-pointer'
+const inputCls = 'rounded-[8px] border border-[var(--color-border-card)] bg-white px-3 py-2 text-sm text-[var(--color-text-on-light)] outline-none focus:border-[var(--color-primary)]'
+const btnGhost = 'rounded-[8px] border border-[var(--color-border-card)] text-[var(--color-text-on-light)] text-xs px-3 py-1.5 hover:border-[var(--color-primary)] cursor-pointer'
 const btnPrimary = 'rounded-[8px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white text-xs font-medium px-3 py-1.5 cursor-pointer'
 
 export function CurriculumEditor() {
@@ -20,6 +20,8 @@ export function CurriculumEditor() {
   const [newChapter, setNewChapter] = useState('')
   const [newLesson, setNewLesson] = useState({ title: '', lesson_type: 'video', chapter_id: '' })
   const [msg, setMsg] = useState('')
+  const [editingLesson, setEditingLesson] = useState<any | null>(null)
+  const [contentForm, setContentForm] = useState<Record<string, string>>({})
 
   useEffect(() => { fetch('/api/admin/cms/courses?drafts=1').then((r) => r.json()).then((j) => setCourses(j.items ?? [])) }, [])
   const loadCurriculum = useCallback(async (cid: string) => {
@@ -54,6 +56,56 @@ export function CurriculumEditor() {
   async function delLesson(id: any) { await fetch(`/api/admin/cms/lessons/${id}`, { method: 'DELETE' }); loadCurriculum(courseId) }
   async function toggleFree(l: any) { await fetch(`/api/admin/cms/lessons/${l.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ is_free: l.is_free ? 0 : 1 }) }); loadCurriculum(courseId) }
 
+  function openLesson(l: any) {
+    let content: Record<string, any> = {}
+    try { content = typeof l.content === 'string' ? JSON.parse(l.content || '{}') : (l.content ?? {}) } catch { content = {} }
+    setEditingLesson(l)
+    setContentForm({
+      html: String(content.html ?? content.text ?? content.body ?? ''),
+      videoUrl: String(content.videoUrl ?? ''),
+      audioUrl: String(content.audioUrl ?? ''),
+      fileMediaId: String(content.fileMediaId ?? ''),
+      fileName: String(content.fileName ?? ''),
+      prompt: String(content.prompt ?? ''),
+      questions: JSON.stringify(content.questions ?? [], null, 2),
+      duration_sec: String(l.duration_sec ?? ''),
+      drip_offset_days: String(l.drip_offset_days ?? ''),
+      prerequisite_lesson_id: String(l.prerequisite_lesson_id ?? ''),
+      is_published: String(l.is_published ?? 1),
+    })
+  }
+
+  async function saveLessonContent() {
+    if (!editingLesson) return
+    let content: Record<string, any> = {}
+    try { content = typeof editingLesson.content === 'string' ? JSON.parse(editingLesson.content || '{}') : (editingLesson.content ?? {}) } catch { content = {} }
+    let questions: any[] = []
+    try { questions = JSON.parse(contentForm.questions || '[]') } catch { setMsg('Questions must be valid JSON. Nothing was saved.'); return }
+    const nextContent = {
+      ...content,
+      html: contentForm.html,
+      videoUrl: contentForm.videoUrl || null,
+      audioUrl: contentForm.audioUrl || null,
+      fileMediaId: contentForm.fileMediaId || null,
+      fileName: contentForm.fileName || '',
+      prompt: contentForm.prompt || '',
+      questions,
+      pending: false,
+    }
+    const res = await fetch(`/api/admin/cms/lessons/${editingLesson.id}`, {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        content: nextContent,
+        duration_sec: Number(contentForm.duration_sec) || 0,
+        drip_offset_days: Number(contentForm.drip_offset_days) || 0,
+        prerequisite_lesson_id: contentForm.prerequisite_lesson_id ? Number(contentForm.prerequisite_lesson_id) : null,
+        is_published: Number(contentForm.is_published) || 0,
+      }),
+    })
+    if (!res.ok) { const j = await res.json().catch(() => ({})); setMsg(j.error ?? 'Could not save lesson content.'); return }
+    setMsg('Lesson content saved.'); setEditingLesson(null); loadCurriculum(courseId)
+  }
+
   return (
     <div className="rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-6 mt-8">
       <h3 className="font-heading font-bold text-lg text-[var(--color-text-primary)] mb-4">Curriculum (chapters &amp; lessons)</h3>
@@ -80,6 +132,7 @@ export function CurriculumEditor() {
                     <li key={l.id} className="flex items-center gap-2 text-xs text-[var(--color-text-secondary)]">
                       <span className="uppercase text-[var(--color-text-muted)] w-16">{l.lesson_type}</span>
                       <span className="flex-1 truncate">{l.title}</span>
+                      <button className={btnGhost} onClick={() => openLesson(l)}>Edit content</button>
                       <button className={btnGhost} onClick={() => toggleFree(l)}>{l.is_free ? 'Free ✓' : 'Locked'}</button>
                       <button className={btnGhost} onClick={() => moveLesson(l.id, -1)}>↑</button>
                       <button className={btnGhost} onClick={() => moveLesson(l.id, 1)}>↓</button>
@@ -98,6 +151,64 @@ export function CurriculumEditor() {
             ))}
             {!chapters.length ? <p className="text-sm text-[var(--color-text-muted)]">No chapters yet.</p> : null}
           </div>
+
+          {editingLesson ? (
+            <div className="mb-6 rounded-[10px] border border-[var(--color-primary)] bg-white p-4">
+              <div className="mb-3 flex items-center justify-between">
+                <h4 className="font-heading text-sm font-bold text-[var(--color-text-on-light)]">
+                  Lesson content — {editingLesson.title}
+                </h4>
+                <button className={btnGhost} onClick={() => setEditingLesson(null)}>Close</button>
+              </div>
+              <div className="grid gap-3 md:grid-cols-2">
+                <label className="md:col-span-2">
+                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">Text / HTML content</span>
+                  <textarea rows={5} className={inputCls + ' w-full'} value={contentForm.html ?? ''} onChange={(e) => setContentForm({ ...contentForm, html: e.target.value })} />
+                </label>
+                <label>
+                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">Video URL</span>
+                  <input className={inputCls + ' w-full'} value={contentForm.videoUrl ?? ''} onChange={(e) => setContentForm({ ...contentForm, videoUrl: e.target.value })} />
+                </label>
+                <label>
+                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">Audio URL</span>
+                  <input className={inputCls + ' w-full'} value={contentForm.audioUrl ?? ''} onChange={(e) => setContentForm({ ...contentForm, audioUrl: e.target.value })} />
+                </label>
+                <label>
+                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">File media ID (PDF/download)</span>
+                  <input className={inputCls + ' w-full'} value={contentForm.fileMediaId ?? ''} onChange={(e) => setContentForm({ ...contentForm, fileMediaId: e.target.value })} />
+                </label>
+                <label>
+                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">File name</span>
+                  <input className={inputCls + ' w-full'} value={contentForm.fileName ?? ''} onChange={(e) => setContentForm({ ...contentForm, fileName: e.target.value })} />
+                </label>
+                <label className="md:col-span-2">
+                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">Assignment / quiz prompt</span>
+                  <textarea rows={2} className={inputCls + ' w-full'} value={contentForm.prompt ?? ''} onChange={(e) => setContentForm({ ...contentForm, prompt: e.target.value })} />
+                </label>
+                <label className="md:col-span-2">
+                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">Quiz questions (JSON array)</span>
+                  <textarea rows={4} className={inputCls + ' w-full'} value={contentForm.questions ?? '[]'} onChange={(e) => setContentForm({ ...contentForm, questions: e.target.value })} />
+                </label>
+                <label>
+                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">Duration (seconds)</span>
+                  <input type="number" className={inputCls + ' w-full'} value={contentForm.duration_sec ?? ''} onChange={(e) => setContentForm({ ...contentForm, duration_sec: e.target.value })} />
+                </label>
+                <label>
+                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">Drip offset (days)</span>
+                  <input type="number" className={inputCls + ' w-full'} value={contentForm.drip_offset_days ?? ''} onChange={(e) => setContentForm({ ...contentForm, drip_offset_days: e.target.value })} />
+                </label>
+                <label>
+                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">Prerequisite lesson ID</span>
+                  <input className={inputCls + ' w-full'} value={contentForm.prerequisite_lesson_id ?? ''} onChange={(e) => setContentForm({ ...contentForm, prerequisite_lesson_id: e.target.value })} />
+                </label>
+                <label>
+                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">Published (1/0)</span>
+                  <input className={inputCls + ' w-full'} value={contentForm.is_published ?? '1'} onChange={(e) => setContentForm({ ...contentForm, is_published: e.target.value })} />
+                </label>
+              </div>
+              <button className={btnPrimary + ' mt-4'} onClick={saveLessonContent}>Save lesson content</button>
+            </div>
+          ) : null}
         </>
       ) : <p className="text-sm text-[var(--color-text-muted)]">Select a course to edit its curriculum.</p>}
     </div>

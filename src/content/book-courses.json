@@ -1,0 +1,8 @@
+{
+  "_comment": "Book slug -> reference course id (database/reference/all-courses.json). The reference delivers books as courses, so the course curriculum supplies the book's real chapter structure; the book's own chapter text (src/content/books.json) is merged in by title.",
+  "zero-to-hero-social-media-manager-book": 10317,
+  "social-media-content-creation-book": 3995,
+  "infopreneur-roadmap-book": 3982,
+  "start-where-you-are-book": 49791,
+  "words-that-sell-copywriting-secrets-that-make-customers-buy": 23197
+}

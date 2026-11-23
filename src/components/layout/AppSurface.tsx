@@ -1,13 +1,13 @@
 import React from 'react'
-import { SiteHeader } from './SiteHeader'
+import { SiteHeaderServer } from './SiteHeaderServer'
 
 /**
  * Surface for the app's own screens (checkout, dashboard, lesson player, book
  * reader, catalog-driven course page).
  *
- * The captured reference pages are light with dark navy cards; these screens are
- * the product's own dark-themed app area, so they sit on the brand ink with the
- * light text tokens (`text-text-primary`, `bg-surface`, `text-text-muted`).
+ * The captured app screens (dashboard, cart, checkout, lesson player) are light:
+ * white cards with hairline borders on a near-white page background. The surface
+ * only supplies the shared site header — individual screens own their content.
  */
 export function AppSurface({ children }: { children: React.ReactNode }) {
   return (
@@ -15,13 +15,11 @@ export function AppSurface({ children }: { children: React.ReactNode }) {
       className="app-surface"
       style={{
         minHeight: '100vh',
-        background: 'var(--brand-ink)',
-        color: 'var(--color-text-primary)',
-        // The brand ink is darker than the cards; keep text off the edges.
-        paddingBottom: '2px',
+        background: '#fafafa',
+        color: '#212529',
       }}
     >
-      <SiteHeader />
+      <SiteHeaderServer />
       {children}
     </div>
   )

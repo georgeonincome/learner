@@ -65,14 +65,14 @@ with curriculum in Turso (`scripts/seed-original.mts`). Auth: a signed-in sessio
 
 | ID | Feature | Reference evidence | Status |
 |---|---|---|---|
-| R-30 | Countdown timer + download box | `_couse_watch_countdown_*` | **MISSING** |
-| R-31 | Multi-lesson (`is_lesson_multiple`) | `multiLessons` | **MISSING** |
-| R-32 | Subtitle track select | `setCurrentSubtitle` | **MISSING** |
-| R-33 | Motivation popup | `motivationPopup` | **MISSING** |
-| R-34 | Sidebar tabs (antd) | `course_watch_sidebar_tabs` | **MISSING** (search + accordion only) |
-| R-35 | Book reader as watch page | books are courses | **PARTIAL** (`/read/[slug]` separate) |
-| R-36 | Video poster 380 px + overlay | `_criClm_box1_vdo` | **MISSING** (player uses plain video) |
-| R-37 | Assignment/download countdown card | `_couse_watch_countdown_inner_download` | **MISSING** |
+| R-30 | Countdown timer + download box | `_couse_watch_countdown_*` | **IMPLEMENTED** (AccessCountdown + DownloadBox) |
+| R-31 | Multi-lesson (`is_lesson_multiple`) | `multiLessons` | **IMPLEMENTED** (`content.multi`) |
+| R-32 | Subtitle track select | `setCurrentSubtitle` | **IMPLEMENTED** (`content.subtitles`) |
+| R-33 | Motivation popup | `motivationPopup` | **IMPLEMENTED** (on Mark complete) |
+| R-34 | Sidebar tabs (antd) | `course_watch_sidebar_tabs` | **IMPLEMENTED** (Curriculum / About) |
+| R-35 | Book reader as watch page | books are courses | **IMPLEMENTED** (`/student/books/:slug/read` + progress) |
+| R-36 | Video poster 380 px + overlay | `_criClm_box1_vdo` | **IMPLEMENTED** (VideoPoster + captured poster asset) |
+| R-37 | Assignment/download countdown card | `_couse_watch_countdown_inner_download` | **IMPLEMENTED** (DownloadBox + assignment card) |
 
 ## 6. Not-evidenced features (must NOT be tested/added)
 

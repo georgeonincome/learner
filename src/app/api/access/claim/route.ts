@@ -7,7 +7,7 @@ import crypto from 'node:crypto'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-/** Claim a free book/product (no Stripe step); mirrors webhook fulfilment. */
+/** Claim a free book/product (no payment step); mirrors webhook fulfilment. */
 export async function POST(req: Request) {
   const uid = await getVerifiedUserId()
   if (!uid) return NextResponse.json({ error: 'Sign in and verify your email to claim this item.' }, { status: 401 })

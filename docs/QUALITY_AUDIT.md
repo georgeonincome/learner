@@ -20,7 +20,7 @@ No unnecessary dependency added in this pass.
 
 | Issue | Detail | Severity |
 |---|---|---|
-| Two headers | `layout/Header.tsx` + `layout/SiteHeader.tsx` | low — verify which is canonical |
+| Two headers | `layout/Header.tsx` + `layout/SiteHeader.tsx` | resolved — `SiteHeader` resolves the session and wraps `Header` |
 | Two auth forms | `auth/LoginForm.tsx`, `auth/SignupForm.tsx`, `auth/RefAuthForm.tsx` | low |
 | Two lesson routes | `/dashboard/course/:c/lesson/:l` (now a redirect) + `/student/courses/:c/watch/:l` | resolved (canonical watch) |
 | Legacy docs | `AUDIT.md`, `PROGRESS.md`, `docs/AUDIT-REPORT.md`, `docs/PROGRESS.md` overlap | low |
@@ -40,10 +40,11 @@ No unnecessary dependency added in this pass.
 
 | Check | Result | Source |
 |---|---|---|
-| Static pages | 119 static, 4 SSG, 78 dynamic | build |
-| First Load JS (home) | 112 kB | build |
+| Route table | 159 page routes + 47 API handlers (220 route rows) | build |
+| Static pages | 118 static, 4 SSG, 82 dynamic | build |
+| First Load JS (home) | 113 kB | build |
 | Largest route chunk | `_app` legacy only (reference); lena chunks < 100 kB | build |
-| Lighthouse performance (mobile) | 70 / 72 / 76 / 73 (home / course-detail / dashboard / lesson) | `docs/QUALITY.md` |
+| Lighthouse performance (mobile) | 70 / 72 / 76 / 73 (home / course-detail / dashboard / lesson) — **historical, not re-run this pass** | `docs/QUALITY.md` |
 | Lighthouse accessibility | 100 on all four | `docs/QUALITY.md` |
 | Lighthouse SEO | 100 home/course-detail; 69 dashboard/lesson | `docs/QUALITY.md` |
 
@@ -79,11 +80,13 @@ The watch page adds `<header>` (top menu), `<nav aria-label="Course curriculum">
 | Gate | Result |
 |---|---|
 | `npx tsc --noEmit` | 0 errors |
-| `npm run build` | exit 0, 71 lint warnings (no errors) |
+| `npm run build` | exit 0, 87 lint warnings (0 errors) |
 | `node scripts/check-no-reference.mjs` | PASS |
-| `npm test` | 6 files / 22 tests pass |
+| `npm test` | 6 files / 21 tests pass |
 | `node scripts/route-coverage.mjs` | 181/181, 0 unmatched |
 | `node scripts/brand-scan.mjs` | PASS (no reference prose/domains/IDs) |
+| `node scripts/sitemap-audit.mjs` | 181/181 200, 0 console/page errors |
+| `node scripts/links-audit.mjs` | 0 dead anchors, 0 internal broken links |
 
 ## 9. Issues found in this pass
 
@@ -93,11 +96,21 @@ The watch page adds `<header>` (top menu), `<nav aria-label="Course curriculum">
 | 3 dead links on the home page | repointed to real routes |
 | Stale production server served an old build | server restarted; clean rebuild |
 | `getClient().close()` type error | `(await getClient()).close()` |
+| Header menu was not the captured menu | replaced with the captured primary menu from `index.html` |
+| Invented footer rendered twice on captured pages | shared footer suppressed when a captured tree already contains one |
+| Captured grid CSS missing | `.row` / `.row > *` / `.col-*` copied from `bba21c04c9008d1b.css` |
+| SEO metadata invented from slugs | captured titles/descriptions/OG extracted to `reference-seo.json` and used verbatim |
+| 132 captured controls had `href="#"` | label-derived actions to discovered routes (documented as inferred) |
+| 3 captured links pointed at undiscovered slugs | aliased to the closest discovered route |
 
 ## 10. Recommendations
 
 1. Remove `course-detail-slugs.json` or wire it in.
 2. Remove the 1,540 Lighthouse files from git and add the path to `.gitignore`.
-3. Consolidate `Header`/`SiteHeader` and the auth form trio.
+3. Consolidate the auth form trio (`LoginForm`, `SignupForm`, `RefAuthForm`).
 4. Add `CollectionPage` JSON-LD for blog categories.
 5. Re-run axe/Lighthouse after the reader rebuild.
+6. Fix `layout-compare.mjs` to align `section` elements (not raw children) and re-run,
+   so layout parity gets a real score.
+7. Re-run Lighthouse; the 87 lint warnings and the 70–76 mobile performance scores are
+   the two remaining quality debts.

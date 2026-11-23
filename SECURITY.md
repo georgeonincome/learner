@@ -1,48 +1,22 @@
-# Security notes — SavvyPro rebuild (`lena/`)
+# Security notes — SavvyPro (`lena/`)
 
-## Authentication & sessions
-- Firebase Auth issues ID tokens in the browser. The client exchanges the ID
-  token for an httpOnly, `Secure` (production), `SameSite=Lax` session cookie
-  via `POST /api/auth/session`. The token is verified server-side with the
-  Firebase Admin SDK before a session cookie is created.
-- `GET /api/auth/me` verifies the session cookie with revocation checks.
-- All admin routes and APIs are guarded by `getAdminIdentity()` which requires
-  an `admin` or `teacher` custom claim. In local demo mode a demo admin is used
-  so the UI can be exercised (see `GAPS.md`).
-- Middleware redirects unauthenticated users away from protected page prefixes.
+See `SECURITY_SPECIFICATION.md` for the full security design and
+`SECURITY_TEST_REPORT.md` for verification evidence.
 
-## Authorization on data
-- `firestore.rules` restricts content writes to teachers/admins, user documents
-  to their owner, community posts/comments to their author, and certificates to
-  their owner.
-- Turso tables are accessed only through route handlers; user-owned records are
-  scoped by the authenticated `uid` where applicable.
-- Note: some read APIs return all records in demo mode. Scope them to the
-  authenticated user before production (tracked in `GAPS.md`).
+## Summary
 
-## Validation
-- All mutating API routes validate request bodies with zod schemas in
-  `src/lib/validation.ts` and reject malformed payloads with HTTP 400.
-
-## Rate limiting
-- `src/lib/rate-limit.ts` provides an in-memory sliding-window limiter applied
-  to session creation, checkout, progress updates, community posts/comments,
-  appointments, webinars, lead claims, form submissions and the AI chat.
-- In-memory state is per-process; use a shared store (Turso/Redis) in a
-  multi-instance production deployment.
-
-## Headers
-- `next.config.js` sets CSP, `X-Content-Type-Options`, `X-Frame-Options`,
-  `Referrer-Policy`, `X-DNS-Prefetch-Control` and (production only) HSTS.
-
-## Payments
-- Stripe Checkout is created server-side; the webhook verifies the
-  `stripe-signature` header and enforces idempotency before creating orders and
-  enrollments. Never trust client-supplied payment amounts.
-
-## Secrets
-- `.env.local` is git-ignored; `.env.example` documents all required keys.
-  Never commit real API keys or service-account credentials.
-
-## Known limitations
-See `GAPS.md` for [inferred]/[unknown] items that need production decisions.
+- **Identity:** first-party in Turso. Passwords hashed with scrypt; opaque
+  session tokens stored only as SHA-256 hashes in `sessions`; httpOnly,
+  SameSite=Lax cookie; expiry, logout, password-change and suspension revocation.
+- **Authorization:** relational RBAC (roles/permissions/user_roles) enforced in
+  route handlers via `requireAdminPermission()`. All student data is scoped to
+  the uid from the verified session.
+- **Access control:** one `canUserAccessResource()` service for books, courses,
+  lessons and resources; fails closed and honours expiry.
+- **Payments:** Flutterwave v3. Webhooks require `verif-hash`, re-verify each
+  charge with the Flutterwave API, check amount/reference and are idempotent.
+  The browser callback also re-verifies; query parameters never mark orders paid.
+- **Validation & abuse:** zod validation on mutations; rate limiting on auth,
+  checkout, progress and admin APIs; CSP and security headers in `next.config.js`.
+- **Files & secrets:** MIME/size-validated uploads with an authorising private
+  file proxy; all credentials supplied through environment variables.

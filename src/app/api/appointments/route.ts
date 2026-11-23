@@ -76,7 +76,7 @@ export async function POST(req: Request) {
       args: [id, uid, staffId, start.toISOString(), end.toISOString(), icsUrl],
     })
 
-    const profile = await query<{ email: string }>('SELECT email FROM profiles WHERE id = ? LIMIT 1', [uid])
+    const profile = await query<{ email: string }>('SELECT email FROM profiles WHERE auth_user_id = ? LIMIT 1', [uid])
     if (profile[0]?.email) {
       await sendEmail({ to: profile[0].email, ...templates.booking((profile[0].email.split('@')[0] ?? 'Learner'), start.toLocaleString()) })
     }

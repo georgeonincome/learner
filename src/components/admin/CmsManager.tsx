@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { BookChapterMarkdownUpload } from './BookChapterMarkdownUpload'
 
 /**
  * Generic CMS manager (M4). Turso-backed CRUD via /api/admin/cms/[entity] with
@@ -15,6 +16,9 @@ const FIELDS: Record<string, Field[]> = {
     { key: 'category', label: 'Category', type: 'text' }, { key: 'short_description', label: 'Short description', type: 'textarea' },
     { key: 'description', label: 'Description', type: 'textarea' }, { key: 'course_type', label: 'Type', type: 'select', options: ['SINGLE', 'BUNDLE'] },
     { key: 'course_level', label: 'Level', type: 'text' }, { key: 'progressive_mode', label: 'Sequential unlock (0/1)', type: 'number' },
+    { key: 'cover_media_id', label: 'Cover media ID (upload in Media Library, then Copy ID)', type: 'text' },
+    { key: 'max_enrollments', label: 'Max enrolments', type: 'number' },
+    { key: 'enrollment_days', label: 'Access days', type: 'number' },
     { key: 'learning_list', label: 'What you’ll learn (JSON array)', type: 'json' }, { key: 'includes_list', label: 'Includes (JSON array)', type: 'json' },
   ],
   books: [
@@ -23,6 +27,8 @@ const FIELDS: Record<string, Field[]> = {
     { key: 'description', label: 'Description', type: 'textarea' }, { key: 'format', label: 'Format', type: 'select', options: ['ebook', 'audiobook', 'pdf'] },
     { key: 'pages', label: 'Pages', type: 'number' }, { key: 'preview_chapters', label: 'Preview chapters', type: 'number' },
     { key: 'access', label: 'Access', type: 'select', options: ['free', 'purchase', 'membership'] },
+    { key: 'cover_media_id', label: 'Cover media ID', type: 'text' },
+    { key: 'file_media_id', label: 'Book file media ID (upload in Media Library)', type: 'text' },
     { key: 'chapters', label: 'Chapters (JSON [{title,body}])', type: 'json' },
   ],
   blog_posts: [
@@ -41,6 +47,14 @@ const FIELDS: Record<string, Field[]> = {
     { key: 'price_zmw', label: 'Price ZMW', type: 'number' }, { key: 'interval', label: 'Interval', type: 'select', options: ['month', 'year', 'one_time'] },
     { key: 'features', label: 'Features (JSON array)', type: 'json' },
   ],
+  community_spaces: [
+    { key: 'name', label: 'Name', type: 'text' }, { key: 'slug', label: 'Slug', type: 'text' },
+    { key: 'tagline', label: 'Tagline', type: 'text' }, { key: 'description', label: 'Description', type: 'textarea' },
+    { key: 'access', label: 'Access', type: 'select', options: ['free', 'paid', 'membership'] },
+    { key: 'member_count', label: 'Display member count', type: 'number' },
+    { key: 'channels', label: 'Channels (JSON array)', type: 'json' },
+    { key: 'cover_media_id', label: 'Cover media ID', type: 'text' },
+  ],
   testimonials: [
     { key: 'name', label: 'Name', type: 'text' }, { key: 'role', label: 'Role', type: 'text' },
     { key: 'quote', label: 'Quote', type: 'textarea' }, { key: 'result', label: 'Result', type: 'text' }, { key: 'position', label: 'Position', type: 'number' },
@@ -52,11 +66,24 @@ const SEO_FIELDS: Field[] = [
   { key: 'og_image', label: 'OG image URL', type: 'text' }, { key: 'canonical', label: 'Canonical URL', type: 'text' },
 ]
 
+// NOT NULL numeric columns must never be sent as `null` from a blank form.
+// Sensible defaults let an administrator create a book/course/tier without
+// knowing the database constraints.
+const NUMERIC_DEFAULTS: Record<string, number> = {
+  progressive_mode: 0, pages: 0, preview_chapters: 1, price_usd: 0, price_zmw: 0,
+  position: 0, duration_sec: 0, max_enrollments: 0, category_id: 0,
+}
+
 function toForm(item: any, fields: Field[]): Record<string, string> {
   const f: Record<string, string> = {}
   for (const fld of fields) {
     const v = item?.[fld.key]
-    f[fld.key] = v == null ? '' : (fld.type === 'json' && typeof v === 'string' ? v : String(v))
+    if (v == null) {
+      f[fld.key] = fld.type === 'number' && !item && fld.key in NUMERIC_DEFAULTS
+        ? String(NUMERIC_DEFAULTS[fld.key]) : ''
+    } else {
+      f[fld.key] = fld.type === 'json' && typeof v === 'string' ? v : String(v)
+    }
   }
   return f
 }
@@ -64,7 +91,11 @@ function fromForm(form: Record<string, string>, fields: Field[]): Record<string,
   const out: Record<string, any> = {}
   for (const fld of fields) {
     const raw = form[fld.key]
-    if (raw === '' || raw == null) { out[fld.key] = fld.type === 'number' ? null : ''; continue }
+    if (raw === '' || raw == null) {
+      if (fld.type === 'number' && fld.key in NUMERIC_DEFAULTS) out[fld.key] = NUMERIC_DEFAULTS[fld.key]
+      else if (fld.type !== 'number') out[fld.key] = ''
+      continue
+    }
     if (fld.type === 'number') out[fld.key] = Number(raw)
     else if (fld.type === 'json') { try { out[fld.key] = JSON.parse(raw) } catch { out[fld.key] = raw } }
     else out[fld.key] = raw
@@ -72,13 +103,19 @@ function fromForm(form: Record<string, string>, fields: Field[]): Record<string,
   return out
 }
 
-const inputCls = 'w-full rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] px-3 py-2 text-sm text-[var(--color-text-primary)] outline-none focus:border-[var(--color-primary)]'
+const inputCls = 'w-full rounded-[8px] border border-[var(--color-border-card)] bg-white px-3 py-2 text-sm text-[var(--color-text-on-light)] outline-none focus:border-[var(--color-primary)]'
 const btnPrimary = 'rounded-[8px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] disabled:opacity-60 text-white text-sm font-medium px-4 py-2 cursor-pointer'
 const btnGhost = 'rounded-[8px] border border-[var(--color-border-card)] text-[var(--color-text-primary)] text-sm px-3 py-1.5 hover:border-[var(--color-primary)] cursor-pointer'
 
 export function CmsManager({ entity, title }: { entity: string; title: string }) {
   const fields = FIELDS[entity] ?? [{ key: 'title', label: 'Title', type: 'text' as const }, { key: 'slug', label: 'Slug', type: 'text' as const }]
   const [items, setItems] = useState<any[]>([])
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(20)
+  const [total, setTotal] = useState(0)
+  const [pages, setPages] = useState(0)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [editing, setEditing] = useState<any | null>(null)
   const [form, setForm] = useState<Record<string, string>>({})
   const [revisions, setRevisions] = useState<any[]>([])
@@ -87,10 +124,29 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
   const [scheduleAt, setScheduleAt] = useState('')
 
   const load = useCallback(async () => {
-    const r = await fetch(`/api/admin/cms/${entity}?drafts=1`, { cache: 'no-store' })
-    if (r.ok) setItems((await r.json()).items ?? [])
-  }, [entity])
-  useEffect(() => { load() }, [load])
+    setLoading(true); setError('')
+    try {
+      const r = await fetch(`/api/admin/cms/${entity}?drafts=1&page=${page}&pageSize=${pageSize}`, { cache: 'no-store' })
+      const data = await r.json()
+      if (r.status === 403) {
+        setError('You do not have permission to view this content.')
+        setItems([]); setTotal(0); setPages(0)
+      } else if (!r.ok) {
+        setError(data.error ?? 'Could not load content.')
+        setItems([]); setTotal(0); setPages(0)
+      } else {
+        setItems(data.items ?? [])
+        setTotal(Number(data.total ?? 0))
+        setPages(Number(data.pages ?? 0))
+      }
+    } catch {
+      setError('Network error while loading content.')
+    } finally {
+      setLoading(false)
+    }
+  }, [entity, page, pageSize])
+  useEffect(() => { void load() }, [load])
+  useEffect(() => { setPage(1) }, [entity, pageSize])
 
   function startNew() { setEditing({}); setForm(toForm({}, [...fields, ...SEO_FIELDS])); setRevisions([]); setMsg('') }
   async function startEdit(item: any) {
@@ -100,14 +156,33 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
   }
   async function save() {
     setBusy(true); setMsg('')
+    // Never persist malformed JSON: parse() silently falls back to [] when
+    // reading chapters/blocks, which would look like a successful save while
+    // destroying the chapter list in the reader.
+    for (const fld of fields.filter((f) => f.type === 'json')) {
+      const raw = form[fld.key]
+      if (raw && raw.trim()) {
+        try { JSON.parse(raw) } catch {
+          setMsg(`${fld.label} must be valid JSON. Nothing was saved.`)
+          setBusy(false)
+          return
+        }
+      }
+    }
     const data = fromForm(form, [...fields, ...SEO_FIELDS])
+    const required = fields.filter((f) => f.key === 'title' || f.key === 'slug' || f.key === 'name')
+    if (required.some((f) => !String(data[f.key] ?? '').trim())) {
+      setMsg('Title and slug (or name) are required. Nothing was saved.')
+      setBusy(false)
+      return
+    }
     try {
       const r = editing?.id
         ? await fetch(`/api/admin/cms/${entity}/${editing.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         : await fetch(`/api/admin/cms/${entity}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       const j = await r.json()
       if (!r.ok) throw new Error(j.error || 'Save failed')
-      setMsg('Saved.'); setEditing(null); await load()
+      setMsg('Saved.'); setEditing(null); setPage(1); await load()
     } catch (e) { setMsg(e instanceof Error ? e.message : 'Save failed') } finally { setBusy(false) }
   }
   async function action(id: any, action: string, extra: Record<string, any> = {}) {
@@ -116,27 +191,27 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
       const r = await fetch(`/api/admin/cms/${entity}/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...extra }) })
       const j = await r.json()
       if (!r.ok) throw new Error(j.error || 'Action failed')
-      setMsg(`${action} done.`); await load(); if (editing?.id === id) setEditing(null)
+      setMsg(`${action} done.`); setPage(1); await load(); if (editing?.id === id) setEditing(null)
     } catch (e) { setMsg(e instanceof Error ? e.message : 'Action failed') } finally { setBusy(false) }
   }
   async function remove(id: any) {
     if (!confirm('Delete this item?')) return
     setBusy(true)
     await fetch(`/api/admin/cms/${entity}/${id}`, { method: 'DELETE' })
-    setEditing(null); await load(); setBusy(false)
+    setEditing(null); setPage(1); await load(); setBusy(false)
   }
 
   return (
     <div>
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <h2 className="font-heading font-bold text-2xl text-[var(--color-text-primary)]">{title} <span className="text-sm text-[var(--color-text-muted)]">({items.length})</span></h2>
+        <h2 className="font-heading font-bold text-2xl text-[var(--color-text-on-light)]">{title} <span className="text-sm text-[var(--color-text-muted)]">({total})</span></h2>
         <button className={btnPrimary} onClick={startNew}>+ New</button>
       </div>
       {msg ? <p role="status" className="text-sm text-[var(--color-primary-text)] mb-4">{msg}</p> : null}
 
       {editing ? (
         <div className="rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-6 mb-8">
-          <h3 className="font-heading font-bold text-lg text-[var(--color-text-primary)] mb-4">{editing.id ? `Edit #${editing.id}` : 'New item'}</h3>
+          <h3 className="font-heading font-bold text-lg text-[var(--color-text-on-light)] mb-4">{editing.id ? `Edit #${editing.id}` : 'New item'}</h3>
           <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
             {fields.map((f) => (
               <label key={f.key} className={f.type === 'textarea' || f.type === 'json' ? 'md:col-span-2' : ''}>
@@ -153,6 +228,14 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
               </label>
             ))}
           </div>
+          {entity === 'books' ? (
+            <div className="mt-4">
+              <BookChapterMarkdownUpload
+                chaptersJson={form.chapters ?? '[]'}
+                onChange={(nextJson) => setForm((current) => ({ ...current, chapters: nextJson }))}
+              />
+            </div>
+          ) : null}
           <details className="mt-4">
             <summary className="text-sm text-[var(--color-text-secondary)] cursor-pointer">SEO fields</summary>
             <div className="grid gap-4 grid-cols-1 md:grid-cols-2 mt-3">
@@ -175,6 +258,8 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
                 <input type="datetime-local" className={inputCls + ' max-w-[220px]'} value={scheduleAt} onChange={(e) => setScheduleAt(e.target.value)} />
                 <button className={btnGhost} disabled={busy || !scheduleAt} onClick={() => action(editing.id, 'schedule', { publishAt: new Date(scheduleAt).toISOString() })}>Schedule</button>
                 <button className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'duplicate')}>Duplicate</button>
+                <button className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'archive')}>Archive</button>
+                <button className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'restore-from-archive')}>Restore</button>
                 <button className={btnGhost} disabled={busy} onClick={() => remove(editing.id)}>Delete</button>
               </>
             ) : null}
@@ -196,23 +281,43 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
         </div>
       ) : null}
 
-      <div className="space-y-2">
-        {items.map((it) => (
-          <div key={it.id} className="flex items-center justify-between gap-3 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-4">
-            <div className="min-w-0">
-              <p className="text-[var(--color-text-primary)] font-medium truncate">{it.title ?? it.name ?? it.question ?? `#${it.id}`}</p>
-              <p className="text-xs text-[var(--color-text-muted)] truncate">#{it.id} · {it.slug ?? ''} · <span className={it.status === 'published' ? 'text-[var(--color-success)]' : it.status === 'scheduled' ? 'text-[var(--color-warning)]' : ''}>{it.status ?? '—'}</span></p>
-            </div>
-            <div className="flex gap-2 shrink-0">
-              <button className={btnGhost} onClick={() => startEdit(it)}>Edit</button>
-              {it.status !== 'published'
-                ? <button className={btnGhost} disabled={busy} onClick={() => action(it.id, 'publish')}>Publish</button>
-                : <button className={btnGhost} disabled={busy} onClick={() => action(it.id, 'unpublish')}>Unpublish</button>}
+      {loading ? (
+        <p className="text-[var(--color-text-muted)] text-sm py-8 text-center">Loading…</p>
+      ) : error ? (
+        <p role="alert" className="text-sm text-red-500 py-8 text-center">{error}</p>
+      ) : (
+        <>
+          <div className="space-y-2">
+            {items.map((it) => (
+              <div key={it.id} className="flex items-center justify-between gap-3 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-4">
+                <div className="min-w-0">
+                  <p className="text-[var(--color-text-primary)] font-medium truncate">{it.title ?? it.name ?? it.question ?? `#${it.id}`}</p>
+                  <p className="text-xs text-[var(--color-text-muted)] truncate">#{it.id} · {it.slug ?? ''} · <span className={it.status === 'published' ? 'text-[var(--color-success)]' : it.status === 'scheduled' ? 'text-[var(--color-warning)]' : ''}>{it.status ?? '—'}</span></p>
+                </div>
+                <div className="flex gap-2 shrink-0">
+                  <button className={btnGhost} onClick={() => startEdit(it)}>Edit</button>
+                  {it.status !== 'published'
+                    ? <button className={btnGhost} disabled={busy} onClick={() => action(it.id, 'publish')}>Publish</button>
+                    : <button className={btnGhost} disabled={busy} onClick={() => action(it.id, 'unpublish')}>Unpublish</button>}
+                </div>
+              </div>
+            ))}
+            {!items.length ? <p className="text-[var(--color-text-muted)] text-sm py-8 text-center">No items yet.</p> : null}
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--color-text-muted)]">
+            <span>Page {page} of {pages || 1} · {total} total</span>
+            <div className="flex items-center gap-2">
+              <label className="flex items-center gap-1">Per page
+                <select value={pageSize} onChange={(e) => setPageSize(Number(e.target.value))} className="rounded border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] px-2 py-1 text-xs text-[var(--color-text-primary)]">
+                  {[10, 20, 50].map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </label>
+              <button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded border border-[var(--color-border-card)] px-2 py-1 text-xs disabled:opacity-50">Previous</button>
+              <button type="button" disabled={page >= pages} onClick={() => setPage((p) => p + 1)} className="rounded border border-[var(--color-border-card)] px-2 py-1 text-xs disabled:opacity-50">Next</button>
             </div>
           </div>
-        ))}
-        {!items.length ? <p className="text-[var(--color-text-muted)] text-sm py-8 text-center">No items yet.</p> : null}
-      </div>
+        </>
+      )}
     </div>
   )
 }

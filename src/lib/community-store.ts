@@ -1,8 +1,8 @@
 /**
- * Lightweight in-memory community store used for the local/demo build.
- * In production this maps to the Firestore `communityGroups` hierarchy
- * (see firestore.rules). Kept on globalThis so it survives module reloads
- * during development. Group data mirrors the captured reference UI.
+ * Community store. Durable community content lives in Turso
+ * (`community_spaces`, `community_posts`, `community_comments`). This in-memory
+ * store is only a fallback for local/demo mode. Kept on globalThis so it
+ * survives module reloads during development.
  */
 
 export interface CommunityComment {

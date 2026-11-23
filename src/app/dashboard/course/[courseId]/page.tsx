@@ -5,7 +5,7 @@ import { listProgress } from '@/lib/learning'
 import { getCourse, getCurriculum, getPrices } from '@/lib/content'
 import { hasEntityAccess } from '@/lib/access'
 import { CheckoutButton, EnrollFreeButton } from '@/components/commerce/CheckoutButton'
-import { AppSurface } from '@/components/layout/AppSurface'
+import { DashboardShell } from '../../_components/DashboardShell'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,90 +34,80 @@ export default async function DashboardCoursePage({ params }: { params: Promise<
   const isFree = !defaultPrice || Number(defaultPrice.price) <= 0 || defaultPrice.price_type === 'FREE'
 
   return (
-    <AppSurface>
-      <main className="py-10 md:py-16 px-2 sm:px-4">
-        <div className="mx-auto max-w-[1264px]">
-          <nav className="flex items-center gap-2 mb-6 text-sm">
-            <Link href="/dashboard" className="no-underline text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)]">Dashboard</Link>
-            <span className="text-[var(--color-text-muted)]">/</span>
-            <span className="text-[var(--color-text-primary)] font-medium">{course.title}</span>
-          </nav>
+    <DashboardShell active="Courses" contentClassName="p-7">
+      <h1 className="mb-2 text-[22px] font-bold text-[#111]">{course.title}</h1>
+      <p className="mb-8 text-[13px] text-[#6b7280]">{course.short_description || course.description}</p>
 
-          <h1 className="font-heading font-bold mb-2 text-2xl text-[var(--color-text-primary)]">{course.title}</h1>
-          <p className="text-sm mb-8 text-[var(--color-text-secondary)]">{course.short_description || course.description}</p>
-
-          {!access.allowed ? (
-            <div className="rounded-xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-6 text-center">
-              <h2 className="font-heading font-bold text-lg mb-2 text-[var(--color-text-primary)]">
-                {isFree ? 'Enrol to start learning' : 'This course is not in your library yet'}
-              </h2>
-              <p className="text-sm mb-5 text-[var(--color-text-secondary)]">
-                {isFree ? 'It is free — enrol and start the first lesson now.'
-                  : `${defaultPrice?.currency ?? 'USD'} ${Number(defaultPrice?.price ?? 0).toFixed(2)} · ${all.length} lessons · ${curriculum.length} chapters`}
-              </p>
-              {isFree ? (
-                <EnrollFreeButton courseId={String(course.id)} label="Enrol free" className="max-w-xs mx-auto" />
-              ) : (
-                <CheckoutButton entityType="course" entityId={course.id} currency={defaultPrice?.currency}
-                  className="max-w-xs mx-auto" label={`Buy ${defaultPrice?.currency ?? 'USD'} ${Number(defaultPrice?.price ?? 0).toFixed(2)}`} />
-              )}
-            </div>
+      {!access.allowed ? (
+        <div className="rounded-[10px] border border-[#e6e6e6] bg-white p-6 text-center">
+          <h2 className="mb-2 text-[17px] font-bold text-[#111]">
+            {isFree ? 'Enrol to start learning' : 'This course is not in your library yet'}
+          </h2>
+          <p className="mb-5 text-[13px] text-[#6b7280]">
+            {isFree ? 'It is free — enrol and start the first lesson now.'
+              : `${defaultPrice?.currency ?? 'USD'} ${Number(defaultPrice?.price ?? 0).toFixed(2)} · ${all.length} lessons · ${curriculum.length} chapters`}
+          </p>
+          {isFree ? (
+            <EnrollFreeButton courseId={String(course.id)} label="Enrol free" className="max-w-xs mx-auto" />
           ) : (
-            <div className="grid gap-4 lg:grid-cols-12">
-              <div className="lg:col-span-8 space-y-4">
-                {nextLesson ? (
-                  <Link href={`/student/courses/${course.id}/watch/${nextLesson.id}`}
-                    className="no-underline block rounded-xl bg-[var(--color-cta)] px-5 py-4 text-center text-sm font-semibold text-[var(--color-cta-text)]">
-                    {percent > 0 ? 'Resume where you left off' : 'Start the first lesson'} →
-                  </Link>
-                ) : null}
-                {curriculum.map(({ chapter, lessons }, ci) => (
-                  <div key={chapter.id} className="rounded-xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-4">
-                    <h2 className="font-heading font-bold mb-3 text-base text-[var(--color-text-primary)]">{ci + 1}. {chapter.title}</h2>
-                    <div className="space-y-2">
-                      {lessons.map((lesson, i) => (
-                        <div key={lesson.id} className="flex items-center justify-between p-2 rounded-lg border border-[var(--color-border-card)] bg-[var(--color-bg-surface-elevated)]">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <span className="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs font-medium"
-                              style={{ background: done(lesson.id) ? 'var(--color-primary)' : 'var(--color-bg-surface)', color: done(lesson.id) ? '#fff' : 'var(--color-text-primary)' }}>
-                              {done(lesson.id) ? '✓' : i + 1}
-                            </span>
-                            <span className="text-sm truncate text-[var(--color-text-secondary)]">{lesson.title}</span>
-                            <span className="text-[10px] uppercase text-[var(--color-text-muted)] shrink-0">{TYPE_LABEL[lesson.lesson_type] ?? lesson.lesson_type}</span>
-                          </div>
-                          <Link href={`/student/courses/${course.id}/watch/${lesson.id}`}
-                            className="no-underline text-sm text-[var(--color-primary-text)] font-medium shrink-0">{done(lesson.id) ? 'Review' : 'Open'}</Link>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="lg:col-span-4 space-y-4">
-                <div className="rounded-xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-4">
-                  <h3 className="font-heading font-bold mb-3 text-base text-[var(--color-text-primary)]">Progress</h3>
-                  <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[var(--color-text-secondary)]">Overall</span>
-                    <span className="text-[var(--color-text-primary)]">{percent}%</span>
-                  </div>
-                  <div className="w-full rounded-full h-2 bg-[var(--color-bg-surface-elevated)]">
-                    <div className="bg-[var(--color-primary)] h-2 rounded-full" style={{ width: `${percent}%` }} />
-                  </div>
-                  <p className="text-xs mt-3 text-[var(--color-text-muted)]">{ids.filter(done).length} / {ids.length} lessons completed</p>
-                </div>
-                <div className="rounded-xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface-elevated)] p-4">
-                  <h3 className="font-heading font-bold mb-2 text-base text-[var(--color-text-primary)]">Certificate</h3>
-                  <p className="text-sm mb-3 text-[var(--color-text-muted)]">
-                    {percent === 100 ? 'Course complete — your certificate is ready.' : 'Complete every lesson to earn your certificate.'}
-                  </p>
-                  <Link href="/dashboard/certificates" className="no-underline text-sm text-[var(--color-primary-text)] font-medium">View certificates</Link>
-                </div>
-              </div>
-            </div>
+            <CheckoutButton entityType="course" entityId={course.id} currency={defaultPrice?.currency}
+              className="max-w-xs mx-auto" label={`Buy ${defaultPrice?.currency ?? 'USD'} ${Number(defaultPrice?.price ?? 0).toFixed(2)}`} />
           )}
         </div>
-      </main>
-    </AppSurface>
+      ) : (
+        <div className="grid gap-4 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-8">
+            {nextLesson ? (
+              <Link href={`/student/courses/${course.id}/watch/${nextLesson.id}`}
+                className="no-underline block rounded-[6px] bg-[#6662ff] px-5 py-4 text-center text-[14px] font-semibold text-white">
+                {percent > 0 ? 'Resume where you left off' : 'Start the first lesson'} →
+              </Link>
+            ) : null}
+            {curriculum.map(({ chapter, lessons }, ci) => (
+              <div key={chapter.id} className="rounded-[10px] border border-[#e6e6e6] bg-white p-4">
+                <h2 className="mb-3 text-[15px] font-bold text-[#111]">{ci + 1}. {chapter.title}</h2>
+                <div className="space-y-2">
+                  {lessons.map((lesson, i) => (
+                    <div key={lesson.id} className="flex items-center justify-between rounded-[6px] border border-[#e6e6e6] bg-[#fafafa] p-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px]"
+                          style={{ background: done(lesson.id) ? '#6662ff' : '#fff', color: done(lesson.id) ? '#fff' : '#212529' }}>
+                          {done(lesson.id) ? '✓' : i + 1}
+                        </span>
+                        <span className="truncate text-[13px] text-[#212529]">{lesson.title}</span>
+                        <span className="shrink-0 text-[10px] uppercase text-[#9ca3af]">{TYPE_LABEL[lesson.lesson_type] ?? lesson.lesson_type}</span>
+                      </div>
+                      <Link href={`/student/courses/${course.id}/watch/${lesson.id}`}
+                        className="no-underline shrink-0 text-[13px] font-medium text-[#6662ff]">{done(lesson.id) ? 'Review' : 'Open'}</Link>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-4 lg:col-span-4">
+            <div className="rounded-[10px] border border-[#e6e6e6] bg-white p-4">
+              <h3 className="mb-3 text-[15px] font-bold text-[#111]">Progress</h3>
+              <div className="mb-1 flex justify-between text-[12px]">
+                <span className="text-[#6b7280]">Overall</span>
+                <span className="text-[#212529]">{percent}%</span>
+              </div>
+              <div className="h-2 w-full rounded-full bg-[#e6e6e6]">
+                <div className="h-2 rounded-full bg-[#6662ff]" style={{ width: `${percent}%` }} />
+              </div>
+              <p className="mt-3 text-[11px] text-[#9ca3af]">{ids.filter(done).length} / {ids.length} lessons completed</p>
+            </div>
+            <div className="rounded-[10px] border border-[#e6e6e6] bg-[#fafafa] p-4">
+              <h3 className="mb-2 text-[15px] font-bold text-[#111]">Certificate</h3>
+              <p className="mb-3 text-[13px] text-[#6b7280]">
+                {percent === 100 ? 'Course complete — your certificate is ready.' : 'Complete every lesson to earn your certificate.'}
+              </p>
+              <Link href="/dashboard/certificates" className="no-underline text-[13px] font-medium text-[#6662ff]">View certificates</Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </DashboardShell>
   )
 }

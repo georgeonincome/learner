@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import { getCourse, getCurriculum, getPrices, parseJson } from '@/lib/content'
-import { CheckoutButton, EnrollFreeButton } from '@/components/commerce/CheckoutButton'
+import { AddToCartButton, CheckoutButton, EnrollFreeButton } from '@/components/commerce/CheckoutButton'
 import { AppSurface } from '@/components/layout/AppSurface'
 import { notFound } from 'next/navigation'
+import { CONTAINER } from '@/lib/layout'
 
 const TYPE_LABEL: Record<string, string> = {
   video: 'Video', text: 'Reading', audio: 'Audio', pdf: 'PDF',
@@ -36,7 +37,7 @@ export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
   return (
     <AppSurface>
       <main className="py-10 md:py-16 px-2 sm:px-4">
-        <div className="mx-auto max-w-[1264px]">
+        <div className={`${CONTAINER}`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-6 text-sm">
             <Link href="/courses" className="no-underline text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)]">All courses</Link>
             <span className="text-[var(--color-text-muted)]">/</span>
@@ -87,7 +88,7 @@ export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
 
               {includes.length ? (
                 <section className="mb-8">
-                  <h2 className="font-heading font-bold text-lg mb-3 text-[var(--color-text-primary)]">This course includes</h2>
+                  <h2 className="font-heading font-bold text-lg mb-3 text-[var(--color-text-primary)]">Course Includes</h2>
                   <ul className="grid gap-2 sm:grid-cols-2 list-none p-0 m-0">
                     {includes.map((item, i) => <li key={i} className="text-sm flex gap-2 text-[var(--color-text-secondary)]"><span className="text-[var(--color-primary-text)]">•</span>{item}</li>)}
                   </ul>
@@ -124,11 +125,12 @@ export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
                 )}
                 <p className="text-xs mb-5 text-[var(--color-text-secondary)]">{totalLessons} lessons · {curriculum.length} chapters · lifetime access</p>
                 {isFree ? (
-                  <EnrollFreeButton courseId={String(course.id)} label="Enrol now — free" />
+                  <EnrollFreeButton courseId={String(course.id)} label="Enroll now — free" />
                 ) : (
-                  <CheckoutButton entityType="course" entityId={course.id} currency={defaultPrice!.currency} label={`Enrol — ${defaultPrice!.currency} ${Number(defaultPrice!.price).toFixed(2)}`} />
+                  <CheckoutButton entityType="course" entityId={course.id} currency={defaultPrice!.currency} label={`Enroll — ${defaultPrice!.currency} ${Number(defaultPrice!.price).toFixed(2)}`} />
                 )}
-                {course.guarantee_text ? <p className="mt-3 text-xs text-center text-[var(--color-text-muted)]">{course.guarantee_text}</p> : <p className="mt-3 text-xs text-center text-[var(--color-text-muted)]">Secure payment by Stripe.</p>}
+                <AddToCartButton entityType="course" entityId={course.id} className="mt-2" />
+                {course.guarantee_text ? <p className="mt-3 text-xs text-center text-[var(--color-text-muted)]">{course.guarantee_text}</p> : <p className="mt-3 text-xs text-center text-[var(--color-text-muted)]">Secure payment by Flutterwave.</p>}
               </div>
             </aside>
           </div>

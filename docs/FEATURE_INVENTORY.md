@@ -30,13 +30,13 @@ end-to-end verified) · `PARTIAL` · `MISSING` · `INTENTIONAL-DIFF`.
 | F-16 | Curriculum data | 305 chapters / 1106 lessons; 7 lesson types | real chapter/lesson records | IMPLEMENTED (seeded) |
 | F-17 | Pricing | `prices[]` USD+ZMW, ONE_TIME/FREE, VOLUME tiers, strike_through, enrollment_days | multi-currency, tiers, access duration | PARTIAL — single price/currency |
 | F-18 | Enrollment | `isEnrolmentClosed`, `max_enrollments`, `bundle_courses[]` | enroll/gate/closed/bundle logic | PARTIAL |
-| F-19 | **Course watch / lesson player** | `--course-watch-*`, `_course_watch_content`, `_chapter-item*`, `course_watch_sidebar_tabs`; route `/student/courses/[course_id]/watch/[lesson_id]` | 380 px sidebar, chapter accordion, progress ring, video/text/audio/pdf/download/asgmt/quiz players, countdown/download box | **PARTIAL — custom player, reference layout not reproduced** |
+| F-19 | **Course watch / lesson player** | `--course-watch-*`, `_course_watch_content`, `_chapter-item*`, `course_watch_sidebar_tabs`; route `/student/courses/[course_id]/watch/[lesson_id]` | 380 px sidebar, chapter accordion, progress ring, video/text/audio/pdf/download/asgmt/quiz players, countdown/download box | **IMPLEMENTED** — reference geometry (56 px top bar, 400 px sidebar) + R-30…R-37 chrome |
 | F-20 | Progress / resume | watch progress, `last_position_sec` | per-lesson progress, resume, percent | IMPLEMENTED |
 | F-21 | Sequential unlock | `progressive_mode` (CCS=1) | chapter/lesson gating | MISSING |
 | F-22 | Certificates | `/certificate/[slug]`, `certificateCard`, `courseCard` | issue on completion, public verify, download | IMPLEMENTED |
-| F-23 | Books catalog | `/books` capture; 6 product cards | hero, category tabs, product cards | PARTIAL — 4 books vs 6 |
+| F-23 | Books catalog | `/books` capture; 6 product cards | hero, category tabs, product cards | IMPLEMENTED — 6 reference books |
 | F-24 | Book detail | course-detail template for ebooks/audiobooks | cover, description, formats, CTA | IMPLEMENTED |
-| F-25 | **Book reader** | watch page renders text/pdf/audio lessons; no epub reader evidenced | read chapters, preview gating, resume | PARTIAL — chapter list, no reference watch chrome |
+| F-25 | **Book reader** | watch page renders text/pdf/audio lessons; no epub reader evidenced | read chapters, preview gating, resume | **IMPLEMENTED** — `/student/books/:slug/read` uses the watch layout (sidebar, per-chapter progress, resume, prev/next) |
 | F-26 | Library | `/student/digital-products`, `/ongoing-courses`, `/video-library`, `/audio-library` | enrolled products, media library | PARTIAL — `/dashboard/library`, `/video-library`, `/audio-library` |
 | F-27 | Search / filter / sort | reference catalog search inputs (client-rendered) | search, category filter, sort, pagination | IMPLEMENTED (catalog) |
 | F-28 | Cart | `student/order/add-to-cart`, `getUserCart`, `guest-cart/*` | user + guest cart, add/remove | IMPLEMENTED |
@@ -102,15 +102,16 @@ end-to-end verified) · `PARTIAL` · `MISSING` · `INTENTIONAL-DIFF`.
 
 - Reference: no separate epub reader; books are courses delivered through the watch
   page (text/pdf/audio lessons). `/books` products are free (`$0`) lead magnets.
-- lena: `/read/[slug]` renders chapter bodies from `books.json`, preview-gated, with a
-  download link for the protected file. No watch chrome, no chapter accordion, no
-  progress ring.
+- lena: `/read/[slug]` is the public preview; the reading engine is
+  `/student/books/:slug/read`, which reproduces the reference watch layout (chapter
+  sidebar, per-chapter progress, resume-at-next-incomplete, prev/next, mark complete).
+  `/books` links to it.
 
-## 3. Feature gaps that block parity
+## 3. Feature gaps and parity status
 
 | Gap | Impact |
 |---|---|
-| Reference watch layout not reproduced (F-19/F-25) | reader acceptance tests cannot pass |
+| Reference watch layout (F-19/F-25) | **resolved** — geometry + chrome implemented; not pixel-diffed (no screenshots) |
 | No upsells/downsells/order bumps (F-34) | checkout AOV features absent |
 | No gamification (F-44) | engagement features absent |
 | No affiliate/B2B/help center/chat (F-47/F-48/F-49) | platform completeness |

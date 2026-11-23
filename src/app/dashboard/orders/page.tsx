@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getCurrentUserId } from '@/lib/session'
 import { query } from '@/lib/turso'
-import { AppSurface } from '@/components/layout/AppSurface'
+import { DashboardShell } from '../_components/DashboardShell'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'My orders — SavvyPro' }
@@ -19,38 +19,29 @@ export default async function OrdersPage() {
   )
 
   return (
-    <AppSurface>
-      <main className="py-10 md:py-16 px-2 sm:px-4">
-        <div className="mx-auto max-w-4xl">
-          <nav className="flex items-center gap-2 mb-6 text-sm">
-            <Link href="/dashboard" className="no-underline text-[var(--color-text-secondary)]">Dashboard</Link>
-            <span className="text-[var(--color-text-muted)]">/</span>
-            <span className="text-[var(--color-text-primary)] font-medium">Orders</span>
-          </nav>
-          <h1 className="font-heading font-bold text-2xl mb-6 text-[var(--color-text-primary)]">My orders</h1>
-          {orders.length === 0 ? (
-            <div className="rounded-xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-10 text-center">
-              <p className="text-sm text-[var(--color-text-muted)]">You have no orders yet.</p>
-              <Link href="/courses" className="no-underline inline-block mt-4 text-sm text-[var(--color-primary-text)]">Browse courses</Link>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {orders.map((o) => (
-                <div key={o.id} className="flex items-center justify-between rounded-xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-4">
-                  <div>
-                    <p className="text-sm font-medium text-[var(--color-text-primary)]">{o.entity_type} #{o.entity_id}</p>
-                    <p className="text-xs text-[var(--color-text-muted)]">{new Date(o.created_at).toLocaleString()} · {o.id}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-sm font-semibold text-[var(--color-text-primary)]">{o.currency.toUpperCase()} {(o.total / 100).toFixed(2)}</p>
-                    <p className="text-xs capitalize text-[var(--color-text-muted)]">{o.status}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+    <DashboardShell active={null} contentClassName="p-7">
+      <h1 className="mb-6 text-[22px] font-bold text-[#111]">My orders</h1>
+      {orders.length === 0 ? (
+        <div className="rounded-[10px] border border-[#e6e6e6] p-10 text-center">
+          <p className="text-[13px] text-[#6b7280]">You have no orders yet.</p>
+          <Link href="/courses" className="no-underline mt-4 inline-block text-[13px] text-[#6662ff]">Browse courses</Link>
         </div>
-      </main>
-    </AppSurface>
+      ) : (
+        <div className="space-y-3">
+          {orders.map((o) => (
+            <div key={o.id} className="flex items-center justify-between rounded-[10px] border border-[#e6e6e6] bg-white p-4">
+              <div>
+                <p className="text-[14px] font-medium text-[#212529]">{o.entity_type} #{o.entity_id}</p>
+                <p className="text-[12px] text-[#9ca3af]">{new Date(o.created_at).toLocaleString()} · {o.id}</p>
+              </div>
+              <div className="text-right">
+                <p className="text-[14px] font-semibold text-[#212529]">{o.currency.toUpperCase()} {(o.total / 100).toFixed(2)}</p>
+                <p className="text-[12px] capitalize text-[#9ca3af]">{o.status}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </DashboardShell>
   )
 }

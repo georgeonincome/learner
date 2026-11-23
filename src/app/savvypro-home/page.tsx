@@ -7,5 +7,5 @@ export async function generateMetadata() {
 }
 
 export default function Page() {
-  return <TemplatePage slug="savvypro-home" />
+  return <TemplatePage slug="savvypro-home"></TemplatePage>
 }

@@ -6,6 +6,9 @@ export const checkoutSchema = z.object({
   entityId: z.number().int().positive(),
   currency: z.string().length(3).optional(),
   couponCode: z.string().max(60).optional(),
+  name: z.string().max(120).optional(),
+  email: z.string().email().optional(),
+  phone: z.string().max(40).optional(),
   successUrl: z.string().url().optional(),
   cancelUrl: z.string().url().optional(),
 })

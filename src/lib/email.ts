@@ -8,6 +8,20 @@ import { query } from '@/lib/turso'
  */
 export interface MailInput { to: string; subject: string; html: string; template: string }
 
+/** True only when SMTP is fully configured (same condition used by sendEmail). */
+export function canDeliverEmail(): boolean {
+  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASSWORD)
+}
+
+/**
+ * One-time email tokens must never be returned to callers by default: doing so
+ * turns "request a password reset for <victim>" into an account takeover.
+ * Local development can opt in explicitly with ALLOW_DEV_MAIL_TOKENS=true.
+ */
+export function canExposeDevMailTokens(): boolean {
+  return process.env.NODE_ENV !== 'production' && process.env.ALLOW_DEV_MAIL_TOKENS === 'true'
+}
+
 export async function sendEmail(input: MailInput): Promise<{ delivered: boolean; id: string }> {
   const id = `mail_${crypto.randomUUID()}`
   let delivered = false

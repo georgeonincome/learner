@@ -1,24 +1,19 @@
 import { afterAll, describe, expect, it, vi } from 'vitest'
-import Stripe from 'stripe'
-import { POST as webhookPOST } from '../src/app/api/webhooks/stripe/route'
+import { POST as webhookPOST } from '../src/app/api/webhooks/flutterwave/route'
 import { GET as gateGET } from '../src/app/api/memberships/gate/route'
 import { POST as progressPOST } from '../src/app/api/progress/route'
 import { getClient, query } from '../src/lib/turso'
 
-// The libSQL client is a module-scoped singleton; close it so vitest can exit.
 afterAll(async () => {
   await (await getClient()).close()
 })
 
-// Session identity is mocked: route handlers run outside a Next request context.
-// Default: an authenticated integration user. Set mocks.uid = null to exercise
-// the fail-closed 401 path (audit B10/D8 — no demo-user fallback).
 const mocks = vi.hoisted(() => ({ uid: 'integration-user' as string | null }))
 vi.mock('@/lib/session', () => ({
   getCurrentUserId: async () => mocks.uid,
   getSessionUser: async () =>
     mocks.uid
-      ? { uid: mocks.uid, email: 'integration@lena.local', emailVerified: true, role: 'student' }
+      ? { uid: mocks.uid, email: 'integration@lena.local', emailVerified: true, role: 'student', name: 'Integration' }
       : null,
 }))
 
@@ -30,82 +25,85 @@ function jsonRequest(body: unknown, headers: Record<string, string> = {}) {
   })
 }
 
-describe('checkout webhook', () => {
-  it('rejects a missing signature', async () => {
-    const res = await webhookPOST(new Request('http://127.0.0.1:3000/api/webhooks/stripe', {
-      method: 'POST',
-      body: '{}',
-    }))
-    expect(res.status).toBe(400)
+const WEBHOOK_HASH = 'local-webhook-hash'
+
+function webhookRequest(payload: unknown, hash?: string) {
+  return new Request('http://127.0.0.1:3000/api/webhooks/flutterwave', {
+    method: 'POST',
+    headers: hash ? { 'verif-hash': hash } : {},
+    body: JSON.stringify(payload),
+  })
+}
+
+function mockFlutterwaveVerify(amount = 75, status = 'successful') {
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+    status: 'success',
+    data: { id: 12345, tx_ref: 'sp_order_integration_1', status, amount, currency: 'USD' },
+  }), { status: 200, headers: { 'Content-Type': 'application/json' } })))
+}
+
+describe('Flutterwave webhook', () => {
+  it('rejects a missing verif-hash', async () => {
+    const res = await webhookPOST(webhookRequest({ event: 'charge.completed', data: {} }))
+    expect(res.status).toBe(401)
   })
 
-  it('rejects an invalid signature', async () => {
-    const res = await webhookPOST(new Request('http://127.0.0.1:3000/api/webhooks/stripe', {
-      method: 'POST',
-      headers: { 'stripe-signature': 't=1,v1=deadbeef' },
-      body: '{}',
-    }))
-    expect(res.status).toBe(400)
+  it('rejects an invalid verif-hash', async () => {
+    const res = await webhookPOST(webhookRequest({ event: 'charge.completed', data: {} }, 'wrong'))
+    expect(res.status).toBe(401)
   })
 
-  it('verifies a valid signature, fulfils the pending order by id, and is idempotent', async () => {
-    const secret = process.env.STRIPE_WEBHOOK_SECRET!
-    // Server-authoritative flow (M7): checkout writes the pending order first and
-    // stamps its id on the session. The webhook never trusts a client amount/id.
+  it('re-verifies, fulfils the pending order and is idempotent', async () => {
     await query(
-      `INSERT INTO orders (id, auth_user_id, status, total, currency, entity_type, entity_id)
-       VALUES ('order_integration_1', 'integration-user', 'pending', 7500, 'usd', 'course', 1)`,
+      `INSERT OR REPLACE INTO orders (id, auth_user_id, status, total, currency, entity_type, entity_id, flutterwave_tx_ref)
+       VALUES ('order_integration_1', 'integration-user', 'pending', 7500, 'usd', 'course', 1, 'sp_order_integration_1')`,
     )
     await query(
-      `INSERT INTO order_items (id, order_id, product_type, product_id, price)
+      `INSERT OR REPLACE INTO order_items (id, order_id, product_type, product_id, price)
        VALUES ('item_integration_1', 'order_integration_1', 'course', '1', 7500)`,
     )
-    const payload = JSON.stringify({
-      id: 'evt_integration_1',
-      object: 'event',
-      type: 'checkout.session.completed',
-      data: {
-        object: {
-          id: 'cs_integration_1',
-          object: 'checkout.session',
-          amount_total: 7500,
-          currency: 'usd',
-          metadata: { orderId: 'order_integration_1', uid: 'integration-user', entityType: 'course', entityId: '1' },
-        },
-      },
-    })
-    const header = Stripe.webhooks.generateTestHeaderString({ payload, secret })
-    const req = () => new Request('http://127.0.0.1:3000/api/webhooks/stripe', {
-      method: 'POST',
-      headers: { 'stripe-signature': header },
-      body: payload,
-    })
-
-    const first = await webhookPOST(req())
+    mockFlutterwaveVerify()
+    const payload = {
+      event: 'charge.completed',
+      data: { id: 12345, tx_ref: 'sp_order_integration_1', status: 'successful', amount: 75, currency: 'USD' },
+    }
+    const first = await webhookPOST(webhookRequest(payload, WEBHOOK_HASH))
     expect(first.status).toBe(200)
-    const orders = await query<{ id: string; status: string }>(
-      "SELECT id, status FROM orders WHERE stripe_session_id = 'cs_integration_1'",
+    const orders = await query<{ id: string; status: string; flutterwave_transaction_id: string }>(
+      "SELECT id, status, flutterwave_transaction_id FROM orders WHERE id = 'order_integration_1'",
     )
-    expect(orders).toHaveLength(1)
     expect(orders[0]?.status).toBe('paid')
+    expect(orders[0]?.flutterwave_transaction_id).toBe('12345')
 
     const enrollments = await query<{ id: string }>(
       "SELECT id FROM enrollments WHERE auth_user_id = 'integration-user' AND course_id = '1'",
     )
     expect(enrollments).toHaveLength(1)
 
-    // Replaying the same event id must be a no-op (persisted idempotency).
-    const second = await webhookPOST(req())
+    const second = await webhookPOST(webhookRequest(payload, WEBHOOK_HASH))
     expect(second.status).toBe(200)
     expect((await second.json()).duplicate).toBe(true)
-    const ordersAfter = await query<{ id: string }>(
-      "SELECT id FROM orders WHERE stripe_session_id = 'cs_integration_1'",
-    )
-    expect(ordersAfter).toHaveLength(1)
-    const enrollmentsAfter = await query<{ id: string }>(
+    expect((await query<{ id: string }>(
       "SELECT id FROM enrollments WHERE auth_user_id = 'integration-user' AND course_id = '1'",
+    ))).toHaveLength(1)
+    vi.unstubAllGlobals()
+  })
+
+  it('rejects an amount mismatch', async () => {
+    await query(
+      `INSERT OR REPLACE INTO orders (id, auth_user_id, status, total, currency, entity_type, entity_id, flutterwave_tx_ref)
+       VALUES ('order_integration_2', 'integration-user', 'pending', 7500, 'usd', 'course', 2, 'sp_order_integration_2')`,
     )
-    expect(enrollmentsAfter).toHaveLength(1)
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+      status: 'success',
+      data: { id: 22222, tx_ref: 'sp_order_integration_2', status: 'successful', amount: 10 },
+    }), { status: 200 })))
+    const res = await webhookPOST(webhookRequest({
+      event: 'charge.completed',
+      data: { id: 22222, tx_ref: 'sp_order_integration_2', status: 'successful', amount: 10 },
+    }, WEBHOOK_HASH))
+    expect(res.status).toBe(400)
+    vi.unstubAllGlobals()
   })
 })
 
@@ -115,7 +113,6 @@ describe('enrollment / membership gating', () => {
     const pub = await gateGET(new Request(`${base}?resource=public`))
     expect(pub.status).toBe(200)
     expect((await pub.json()).allowed).toBe(true)
-
     const paid = await gateGET(new Request(`${base}?resource=paid&auth_user_id=integration-user`))
     expect(paid.status).toBe(200)
     expect((await paid.json()).allowed).toBe(false)
@@ -123,14 +120,11 @@ describe('enrollment / membership gating', () => {
 })
 
 describe('lesson progress', () => {
-  it('rejects unauthenticated writes with 401 (no demo fallback)', async () => {
+  it('rejects unauthenticated writes with 401', async () => {
     mocks.uid = null
     const res = await progressPOST(jsonRequest({ lessonId: 'anon-lesson', completed: true }))
     expect(res.status).toBe(401)
-    const rows = await query<{ id: string }>(
-      "SELECT id FROM lesson_progress WHERE lesson_id = 'anon-lesson'",
-    )
-    expect(rows).toHaveLength(0)
+    expect(await query<{ id: string }>("SELECT id FROM lesson_progress WHERE lesson_id = 'anon-lesson'")).toHaveLength(0)
     mocks.uid = 'integration-user'
   })
 
@@ -140,11 +134,7 @@ describe('lesson progress', () => {
   })
 
   it('upserts progress and returns it', async () => {
-    const res = await progressPOST(jsonRequest({
-      lessonId: 'integration-lesson',
-      completed: true,
-      percent: 100,
-    }))
+    const res = await progressPOST(jsonRequest({ lessonId: 'integration-lesson', completed: true, percent: 100 }))
     expect(res.status).toBe(200)
     const rows = await query<{ completed: number; percent: number }>(
       "SELECT completed, percent FROM lesson_progress WHERE lesson_id = 'integration-lesson'",

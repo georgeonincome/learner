@@ -30,14 +30,31 @@ export async function recordMedia(rec: Omit<MediaRecord, 'width' | 'height'> & {
   )
 }
 
-export async function listMedia() {
-  return query<MediaRecord>('SELECT * FROM media ORDER BY created_at DESC LIMIT 500')
+/** Paged media list. Returns the page slice plus the unpaged total for UI counters. */
+export async function listMedia(page = 1, pageSize = 20) {
+  const safePage = Math.max(1, Math.floor(page) || 1)
+  const safeSize = Math.max(1, Math.min(50, Math.floor(pageSize) || 20))
+  const countRows = await query<{ n: number }>('SELECT COUNT(*) AS n FROM media')
+  const total = Number(countRows[0]?.n ?? 0)
+  const items = await query<MediaRecord>(
+    'SELECT * FROM media ORDER BY created_at DESC LIMIT ? OFFSET ?',
+    [safeSize, (safePage - 1) * safeSize],
+  )
+  return { items, total, page: safePage, pageSize: safeSize }
+}
+
+/** Reject executable/document formats even when the client sends a benign MIME. */
+export function isSafeUploadName(filename: string): boolean {
+  const clean = [...filename.trim()].filter((ch) => ch.charCodeAt(0) > 31).join('')
+  return !/\.(svg|svgz|html?|xhtml|js|mjs|php|cgi|phtml|phar)\s*$/i.test(clean)
 }
 
 /** Store an uploaded buffer. Returns the media record. */
 export async function storeUpload(buf: Buffer, filename: string, mime: string, uploadedBy: string): Promise<MediaRecord> {
+  if (!isSafeUploadName(filename)) throw new Error('Unsafe file name')
+  const safeName = [...filename.trim()].filter((ch) => ch.charCodeAt(0) > 31).join('')
   const id = crypto.randomUUID()
-  const ext = (filename.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '')
+  const ext = (safeName.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin'
   if (mediaDriver() === 'cloudinary') {
     const cloud = process.env.CLOUDINARY_CLOUD_NAME
     const key = process.env.CLOUDINARY_API_KEY
@@ -47,7 +64,7 @@ export async function storeUpload(buf: Buffer, filename: string, mime: string, u
     const publicId = `lena/${id}`
     const signature = crypto.createHash('sha1').update(`public_id=${publicId}&timestamp=${timestamp}${secret}`).digest('hex')
     const form = new FormData()
-    form.append('file', new Blob([new Uint8Array(buf)], { type: mime }), filename)
+    form.append('file', new Blob([new Uint8Array(buf)], { type: mime }), safeName)
     form.append('api_key', key)
     form.append('timestamp', String(timestamp))
     form.append('public_id', publicId)
@@ -55,7 +72,7 @@ export async function storeUpload(buf: Buffer, filename: string, mime: string, u
     const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud}/auto/upload`, { method: 'POST', body: form })
     if (!res.ok) throw new Error(`Cloudinary upload failed: ${res.status}`)
     const json: any = await res.json()
-    const rec = { id, driver: 'cloudinary', url: json.secure_url, public_id: json.public_id, filename, mime, bytes: buf.length, width: json.width ?? null, height: json.height ?? null }
+    const rec = { id, driver: 'cloudinary', url: json.secure_url, public_id: json.public_id, filename: safeName, mime, bytes: buf.length, width: json.width ?? null, height: json.height ?? null }
     await recordMedia(rec, uploadedBy)
     return rec
   }
@@ -63,7 +80,7 @@ export async function storeUpload(buf: Buffer, filename: string, mime: string, u
   fs.mkdirSync(LOCAL_DIR, { recursive: true })
   const file = `${id}.${ext}`
   fs.writeFileSync(path.join(LOCAL_DIR, file), buf)
-  const rec = { id, driver: 'local', url: `/media/${file}`, public_id: null, filename, mime, bytes: buf.length, width: null, height: null }
+  const rec = { id, driver: 'local', url: `/media/${file}`, public_id: null, filename: safeName, mime, bytes: buf.length, width: null, height: null }
   await recordMedia(rec, uploadedBy)
   return rec
 }

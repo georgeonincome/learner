@@ -1,24 +1,25 @@
-import Link from 'next/link'
 import { CartPanel } from '@/components/commerce/CartPanel'
-import { AppSurface } from '@/components/layout/AppSurface'
+import { TemplatePage } from '@/components/templates/TemplatePage'
+import { CONTAINER } from '@/lib/layout'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Your cart — SavvyPro', description: 'Review the items in your cart.' }
 
 export default function CartPage() {
   return (
-    <AppSurface>
-      <main className="py-10 md:py-16 px-2 sm:px-4">
-        <div className="mx-auto max-w-3xl">
-          <nav className="flex items-center gap-2 mb-6 text-sm">
-            <Link href="/" className="no-underline text-[var(--color-text-secondary)]">Home</Link>
-            <span className="text-[var(--color-text-muted)]">/</span>
-            <span className="text-[var(--color-text-primary)] font-medium">Cart</span>
-          </nav>
-          <h1 className="font-heading font-bold text-2xl mb-6 text-[var(--color-text-primary)]">Your cart</h1>
+    <TemplatePage slug="cart">
+      <section className="min-h-[calc(100vh-72px)] bg-white py-8">
+        <div className={`${CONTAINER}`}>
+          <div className="mb-6 flex items-center gap-3 text-[#101b2f]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <h1 className="text-[15px] font-bold">Your Cart</h1>
+          </div>
           <CartPanel />
         </div>
-      </main>
-    </AppSurface>
+      </section>
+    </TemplatePage>
   )
 }

@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { getCurrentUserId } from '@/lib/session'
 import { query } from '@/lib/turso'
-import { getLesson } from '@/lib/content'
+import { getLesson, parseJson } from '@/lib/content'
 import { hasEntityAccess, hasBookAccess } from '@/lib/access'
 
 export const runtime = 'nodejs'
@@ -25,10 +25,25 @@ export async function GET(req: Request) {
   let allowed = false
   if (lessonId) {
     const lesson = await getLesson(Number(lessonId))
-    if (lesson) allowed = (await hasEntityAccess(uid, 'course', lesson.course_id)).allowed
+    if (!lesson) return NextResponse.json({ error: 'Lesson not found' }, { status: 404 })
+    // Bind the media id to this lesson. Without this check, any enrolled user
+    // could pass a free lesson id plus a paid book's media id and download it.
+    const content = parseJson<{ fileMediaId?: string }>(lesson.content, {})
+    if (!content.fileMediaId || content.fileMediaId !== mediaId) {
+      return NextResponse.json({ error: 'File does not belong to this lesson' }, { status: 403 })
+    }
+    allowed = (await hasEntityAccess(uid, 'course', lesson.course_id)).allowed
   } else if (bookId) {
-    const rows = await query<{ id: number; access: string }>('SELECT id, access FROM books WHERE id = ? LIMIT 1', [Number(bookId)])
-    if (rows[0]) allowed = (await hasBookAccess(uid, rows[0])).allowed
+    const rows = await query<{ id: number; access: string; file_media_id: string | null; cover_media_id: string | null }>(
+      'SELECT id, access, file_media_id, cover_media_id FROM books WHERE id = ? LIMIT 1', [Number(bookId)],
+    )
+    if (!rows[0]) return NextResponse.json({ error: 'Book not found' }, { status: 404 })
+    if (rows[0].file_media_id !== mediaId && rows[0].cover_media_id !== mediaId) {
+      return NextResponse.json({ error: 'File does not belong to this book' }, { status: 403 })
+    }
+    allowed = (await hasBookAccess(uid, rows[0])).allowed
+  } else {
+    return NextResponse.json({ error: 'lessonId or bookId required' }, { status: 400 })
   }
   if (!uid || !allowed) return NextResponse.json({ error: 'Purchase or enrolment required to download this file.' }, { status: 403 })
 

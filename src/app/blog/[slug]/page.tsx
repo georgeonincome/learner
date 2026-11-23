@@ -4,8 +4,10 @@ import type { Metadata } from 'next'
 import { getPost, listPosts, listCategories } from '@/lib/content'
 import { buildMetadata, blogPostingLd, breadcrumbLd } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { SiteHeader } from '@/components/layout/SiteHeader'
+import { SiteHeaderServer } from '@/components/layout/SiteHeaderServer'
 import { Footer } from '@/components/layout/Footer'
+import { CONTAINER } from '@/lib/layout'
+import { sanitizeChapterHtml } from '@/lib/markdown'
 
 export const revalidate = 3600
 export const dynamicParams = true
@@ -40,7 +42,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeaderServer />
       <main id="__next-content" className="bg-[var(--color-bg-hero)]">
         <article className="mx-auto max-w-[760px] px-4 py-12 md:py-16">
           <nav className="text-xs text-[var(--color-text-muted)] mb-6 flex gap-2 flex-wrap">
@@ -51,10 +53,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           {cat ? <p className="text-xs uppercase tracking-wide text-[var(--color-primary-text)] mb-3">{cat.name}</p> : null}
           <h1 className="font-heading font-bold text-[var(--color-text-primary)] text-3xl md:text-4xl leading-tight mb-4">{post.title}</h1>
           <p className="text-sm text-[var(--color-text-muted)] mb-8">By {post.author} · {new Date(post.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-          <div className="lena-prose text-[var(--color-text-secondary)] leading-relaxed text-base" dangerouslySetInnerHTML={{ __html: post.body }} />
+          <div className="lena-prose text-[var(--color-text-secondary)] leading-relaxed text-base" dangerouslySetInnerHTML={{ __html: sanitizeChapterHtml(post.body) }} />
         </article>
         {related.length ? (
-          <section className="mx-auto max-w-[1000px] px-4 pb-16">
+          <section className={`${CONTAINER} pb-16`}>
             <h2 className="font-heading font-bold text-xl text-[var(--color-text-primary)] mb-6">Keep reading</h2>
             <div className="grid gap-5 grid-cols-1 md:grid-cols-3">
               {related.map((p) => (

@@ -4,8 +4,9 @@ import type { Metadata } from 'next'
 import { getCategory, listPosts, listCategories } from '@/lib/content'
 import { buildMetadata, collectionPageLd, breadcrumbLd } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { SiteHeader } from '@/components/layout/SiteHeader'
+import { SiteHeaderServer } from '@/components/layout/SiteHeaderServer'
 import { Footer } from '@/components/layout/Footer'
+import { CONTAINER } from '@/lib/layout'
 
 export const revalidate = 3600
 export const dynamicParams = true
@@ -35,9 +36,9 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeaderServer />
       <main id="__next-content" className="bg-[var(--color-bg-hero)]">
-        <div className="mx-auto max-w-[1100px] px-4 py-12 md:py-16">
+        <div className={`${CONTAINER} py-12 md:py-16`}>
           <nav className="text-xs text-[var(--color-text-muted)] mb-6 flex gap-2 flex-wrap">
             <Link href="/" className="no-underline hover:text-[var(--color-primary-text)]">Home</Link><span>/</span>
             <Link href="/blog" className="no-underline hover:text-[var(--color-primary-text)]">Blog</Link><span>/</span>

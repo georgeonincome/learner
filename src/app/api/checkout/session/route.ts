@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic'
 /**
  * Server-priced checkout (M7, audit E1/E2). The client supplies only the item
  * identity; the amount is resolved from the `prices` table. A pending order is
- * persisted and linked via Stripe metadata so the webhook can fulfil it.
+ * persisted and linked by Flutterwave tx_ref so the webhook can fulfil it.
  */
 export async function POST(req: Request) {
   const uid = await getVerifiedUserId()

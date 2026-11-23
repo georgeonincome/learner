@@ -3,7 +3,10 @@ import { notFound } from 'next/navigation'
 import { getBook, getPrices, parseJson, type BookChapter } from '@/lib/content'
 import { getCurrentUserId } from '@/lib/session'
 import { hasBookAccess } from '@/lib/access'
-import { ClaimFreeButton } from '@/components/commerce/CheckoutButton'
+import { AddToCartButton, ClaimFreeButton } from '@/components/commerce/CheckoutButton'
+import { WatchSidebar } from '@/components/learning/WatchSidebar'
+import { ReaderTopBar } from '@/components/learning/ReaderChrome'
+import { safeChapterHtml } from '@/lib/markdown'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,56 +46,25 @@ export default async function ReadBookPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="min-h-screen bg-white text-[#212529]">
-      <header className="fixed left-0 top-0 z-30 flex h-[56px] w-full items-center justify-between bg-[#00192a] px-[25px]">
-        <div className="flex items-center gap-3">
-          <Link href="/" aria-label="Home" className="text-white no-underline">
-            <span className="block h-[33px] w-[170px] rounded bg-white/10 text-center text-xs font-semibold leading-[33px]">SavvyPro</span>
-          </Link>
-          <span className="hidden max-w-[500px] truncate text-sm font-medium text-white md:block">{book.title}</span>
-        </div>
-        <Link href="/books" aria-label="Close reader" className="flex h-8 w-8 items-center justify-center rounded-full text-white hover:text-[#c7c7c7]">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden>
-            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-        </Link>
-      </header>
+      <ReaderTopBar title={book.title} percent={0} closeHref="/books" />
 
-      <aside className="fixed left-0 top-[56px] z-20 hidden h-[calc(100vh-56px)] w-[400px] overflow-auto border-r border-[#d1d7dc] bg-white lg:block">
-        <nav aria-label="Table of contents" className="bg-white">
-          <div className="border-b border-[#d1d7dc] p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#5b6475]">{book.format} · {book.author}</p>
-            <p className="mt-1 text-sm font-semibold text-[#212529]">{book.title}</p>
-          </div>
-          <ul className="py-2">
-            {chapters.map((c, i) => {
-              const open = i < visible.length
-              return (
-                <a key={i} href={`#chapter-${i}`} aria-disabled={!open}
-                  className={`relative block rounded-md px-4 py-3 pl-[53px] text-[13px] leading-snug transition-colors ${open ? 'text-[#4c4c4b] hover:bg-black/5' : 'cursor-not-allowed text-[#94a3b8]'}`}>
-                  <span aria-hidden className={`absolute left-0 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[10px] font-semibold ring-1 ring-[#d1d7dc] ${open ? 'bg-[#f7f9fa] text-[#4c4c4b]' : 'bg-[#f7f9fa] text-[#94a3b8]'}`}>
-                    {open ? i + 1 : '🔒'}
-                  </span>
-                  <span className="block text-[15px] font-medium text-[#4c4c4b]">{c.title}</span>
-                </a>
-              )
-            })}
-          </ul>
-        </nav>
-      </aside>
+      <WatchSidebar
+        chapters={[{
+          id: 1,
+          title: 'START HERE',
+          lessons: chapters.map((c, i) => ({ id: i, title: c.title, lesson_type: 'text' })),
+        }]}
+        activeLessonId={-1}
+        completedIds={new Set<string>()}
+        percent={0}
+        courseId={book.id}
+        basePath="/read"
+        hrefTemplate="#chapter-{id}"
+      />
 
-      <main className="ml-0 mt-[56px] min-h-[calc(100vh-56px)] bg-white pb-[74px] lg:ml-[400px]">
-        <div className="mx-auto max-w-[900px] px-4 py-10">
-          <div className="mb-6 flex items-center gap-2 text-xs text-[#5b6475]">
-            <Link href="/books" className="text-[#5b6475] no-underline hover:text-[#6662ff]">Books</Link>
-            <span>/</span>
-            <span className="font-medium text-[#212529]">{book.title}</span>
-          </div>
-
-          <header className="mb-8 border-b border-[#d4d4d4] pb-4">
-            <p className="mb-1 text-xs uppercase tracking-wide text-[#5b6475]">{book.format} · {book.author}</p>
-            <h1 className="text-[28px] font-bold leading-tight text-[#212529]">{book.title}</h1>
-            {book.description ? <p className="mt-2 text-sm leading-6 text-[#5b6475]">{book.description}</p> : null}
-          </header>
+      <main className="ml-0 min-h-screen bg-white pb-[74px] pt-[72px] xl:ml-[400px]">
+        <div className="mx-auto max-w-[900px] px-[22px]">
+          <h1 className="inline-block bg-[#f0f0f0] px-5 py-[18px] text-[13px] font-semibold text-[#212529]">{book.title}</h1>
 
           {access.allowed && book.file_media_id ? (
             <div className="mb-8 rounded-lg border border-[#d1d7dc] bg-[#f7f9fa] p-5">
@@ -108,23 +80,34 @@ export default async function ReadBookPage({ params }: { params: Promise<{ slug:
             <div className="mb-8 rounded-lg border border-[#d1d7dc] bg-[#f7f9fa] p-5 text-center">
               <p className="mb-4 text-sm text-[#4c4c4b]">{locked} more chapters are in the full book.</p>
               <ClaimFreeButton entityType="book" entityId={book.id} label="Add to my library — free" className="max-w-xs mx-auto" />
+              <AddToCartButton entityType="book" entityId={book.id} className="max-w-xs mx-auto mt-2" />
               {!uid ? <p className="mt-3 text-xs text-[#94a3b8]">Sign in and verify your email to add it to your library.</p> : null}
             </div>
           ) : null}
 
           <div className="space-y-8">
-            {visible.map((chapter, i) => (
-              <section key={i} id={`chapter-${i}`} className="scroll-mt-24">
-                <h2 className="mb-3 text-xl font-bold text-[#212529]">Chapter {i + 1}: {chapter.title}</h2>
-                <p className="whitespace-pre-line text-base leading-8 text-[#333]">{chapter.body}</p>
-              </section>
-            ))}
+            {visible.map((chapter, i) => {
+              const html = safeChapterHtml(chapter)
+              return (
+                <section key={i} id={`chapter-${i}`} className="scroll-mt-24">
+                  <h2 className="mb-[10px] border-b border-[#d4d4d4] pb-2 text-[20px] font-semibold text-[#212529]">Chapter {i + 1}: {chapter.title}</h2>
+                  {html ? (
+                    <div className="lena-prose reader-prose" dangerouslySetInnerHTML={{ __html: html }} />
+                  ) : (
+                    <p className="whitespace-pre-line text-[15px] leading-[32px] text-[#212529]">{chapter.body}</p>
+                  )}
+                </section>
+              )
+            })}
             {!visible.length ? <p className="text-sm text-[#94a3b8]">Preview chapters are being prepared.</p> : null}
           </div>
 
           <div className="mt-10 flex items-center justify-between border-t border-[#d1d7dc] pt-5 text-sm">
             <Link href="/books" className="text-[#5b6475] no-underline hover:text-[#6662ff]">← All books</Link>
-            <span className="text-[#94a3b8]">{visible.length} of {chapters.length} chapters</span>
+            <Link href={`/student/books/${book.slug}/read`} className="text-[#5b6475] no-underline hover:text-[#6662ff]">Open the reading engine →</Link>
+          </div>
+          <div className="mt-4 flex items-center justify-between border-t border-[#d1d7dc] pt-2 text-xs text-[#94a3b8]">
+            <span>{visible.length} of {chapters.length} chapters</span>
           </div>
         </div>
       </main>

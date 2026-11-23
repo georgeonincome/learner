@@ -1,12 +1,12 @@
 import Link from 'next/link'
-import { SiteHeader } from '@/components/layout/SiteHeader'
+import { SiteHeaderServer } from '@/components/layout/SiteHeaderServer'
 import { Footer } from '@/components/layout/Footer'
 import { BRAND_NAME } from '@/lib/brand'
 
 export default function NotFound() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeaderServer />
       <main id="__next-content" className="bg-[var(--color-bg-hero)] min-h-[60vh] flex items-center justify-center px-4 py-20">
         <div className="text-center max-w-md">
           <p className="font-heading font-bold text-[var(--color-primary-text)] text-6xl mb-4">404</p>

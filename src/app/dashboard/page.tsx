@@ -1,125 +1,55 @@
-import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { getCurrentUserId } from '@/lib/session'
-import { listEnrollments, listProgress } from '@/lib/learning'
+import { redirect } from 'next/navigation'
+import { getCurrentUserId, getSessionUser } from '@/lib/session'
+import { listEnrollments } from '@/lib/learning'
 import { query } from '@/lib/turso'
-import { getCourse, getCurriculum, listBooks } from '@/lib/content'
-import { AppSurface } from '@/components/layout/AppSurface'
+import { Library, Users, UsersRound } from 'lucide-react'
+import { DashboardShell } from './_components/DashboardShell'
 
 export const dynamic = 'force-dynamic'
 
-/** Student dashboard — only this user's enrollments, progress and owned books. */
+/** Student dashboard home — the three summary tiles from the reference capture. */
 export default async function DashboardPage() {
   const uid = await getCurrentUserId()
   if (!uid) redirect('/signin?callbackUrl=/dashboard')
-  const [enrollments, progress] = await Promise.all([listEnrollments(uid), listProgress(uid)])
 
-  const cards = []
-  for (const e of enrollments) {
-    const course = await getCourse(e.course_id)
-    if (!course) continue
-    const curriculum = await getCurriculum(course.id)
-    const lessons = curriculum.flatMap((c) => c.lessons)
-    const ids = lessons.map((l) => String(l.id))
-    const isDone = (id: string) => progress.some((p) => p.lesson_id === id && p.completed === 1)
-    const done = ids.filter(isDone).length
-    cards.push({
-      id: e.id,
-      course,
-      total: ids.length,
-      done,
-      percent: ids.length ? Math.round((done / ids.length) * 100) : 0,
-      continueId: lessons.find((l) => !isDone(String(l.id)))?.id ?? lessons[0]?.id,
-    })
-  }
-
-  const [books, grants] = await Promise.all([
-    listBooks(),
-    query<{ entity_id: number }>("SELECT entity_id FROM access_grants WHERE auth_user_id = ? AND entity_type = 'book'", [uid]),
+  const session = await getSessionUser()
+  const [enrollments, memberships, groups] = await Promise.all([
+    listEnrollments(uid),
+    query<{ id: string }>('SELECT id FROM memberships WHERE auth_user_id = ? AND status = ?', [uid, 'active']).catch(() => []),
+    query<{ id: string }>('SELECT id FROM community_posts WHERE author_name = ?', [session?.name ?? '']).catch(() => []),
   ])
-  const ownedIds = new Set(grants.map((g) => Number(g.entity_id)))
-  const ownedBooks = []
-  for (const book of books) {
-    if (ownedIds.has(book.id) || book.access === 'free') ownedBooks.push(book)
-  }
 
-  const links = [
-    { href: '/dashboard/certificates', label: 'Certificates' },
-    { href: '/dashboard/orders', label: 'Orders' },
-    { href: '/dashboard/memberships', label: 'Memberships' },
-    { href: '/dashboard/library', label: 'My library' },
-    { href: '/dashboard/community', label: 'Community' },
-    { href: '/dashboard/ai', label: 'AI assistant' },
-    { href: '/dashboard/appointments', label: 'Book a session' },
-    { href: '/dashboard/webinars', label: 'Webinars' },
+  // Each tile is a real link to an existing route. Counts come from the DB; a
+  // zero count still opens the destination.
+  const stats = [
+    { label: 'Courses', value: enrollments.length, href: '/dashboard/courses', icon: Library, iconBg: '#e7f1e8', iconColor: '#c46b74' },
+    { label: 'Communities', value: memberships.length, href: '/dashboard/community', icon: UsersRound, iconBg: '#e7f1e8', iconColor: '#6662ff' },
+    { label: 'Group', value: groups.length, href: '/community', icon: Users, iconBg: '#e4f3e6', iconColor: '#3cb733' },
   ]
 
   return (
-    <AppSurface>
-      <main className="py-10 md:py-16 px-2 sm:px-4">
-        <div className="mx-auto max-w-[1264px]">
-          <div className="flex flex-wrap gap-4 justify-between items-center mb-8">
-            <h1 className="font-heading font-bold text-2xl text-[var(--color-text-primary)]">My Dashboard</h1>
-            <nav className="flex flex-wrap gap-3" aria-label="Account areas">
-              {links.map((l) => (
-                <Link key={l.href} href={l.href} className="no-underline text-sm text-[var(--color-primary-text)] hover:underline">{l.label}</Link>
-              ))}
-            </nav>
-          </div>
-
-          {cards.length === 0 ? (
-            <div className="text-center py-12 rounded-xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface)]">
-              <p className="text-sm text-[var(--color-text-secondary)]">You have not enrolled in any courses yet.</p>
-              <div className="mt-4 flex gap-3 justify-center">
-                <Link href="/courses" className="no-underline text-sm text-[var(--color-primary-text)]">Browse courses</Link>
-                <Link href="/books" className="no-underline text-sm text-[var(--color-primary-text)]">Browse books</Link>
-              </div>
-            </div>
-          ) : (
-            <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {cards.map((c) => (
-                <div key={c.id} className="flex flex-col h-full border rounded-xl p-4 border-[var(--color-border-card)] bg-[var(--color-bg-surface)]">
-                  <h3 className="font-heading font-bold mb-1 text-base text-[var(--color-text-primary)]">{c.course.title}</h3>
-                  <p className="text-[var(--color-text-muted)] text-sm mb-3">{c.course.category}</p>
-                  <div className="mb-4">
-                    <div className="flex justify-between text-xs mb-1">
-                      <span className="text-[var(--color-text-secondary)]">Progress</span>
-                      <span className="text-[var(--color-text-primary)]">{c.percent}%</span>
-                    </div>
-                    <div className="w-full rounded-full h-2 bg-[var(--color-bg-surface-elevated)]">
-                      <div className="bg-[var(--color-primary)] h-2 rounded-full" style={{ width: `${c.percent}%` }} />
-                    </div>
-                  </div>
-                  <div className="mt-auto pt-3 border-t border-[var(--color-border-card)] flex items-center justify-between">
-                    <Link href={c.continueId ? `/student/courses/${c.course.id}/watch/${c.continueId}` : `/dashboard/course/${c.course.id}`}
-                      className="no-underline text-sm text-[var(--color-primary-text)] font-medium">
-                      {c.percent > 0 ? 'Resume learning' : 'Start learning'}
-                    </Link>
-                    <span className="text-xs text-[var(--color-text-muted)]">{c.done} / {c.total}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          <section className="mt-12">
-            <h2 className="font-heading font-bold mb-4 text-lg text-[var(--color-text-primary)]">My books</h2>
-            {ownedBooks.length === 0 ? (
-              <p className="text-sm text-[var(--color-text-muted)]">No books yet. Claim a free one from the <Link href="/books" className="text-[var(--color-primary-text)] no-underline">books page</Link>.</p>
-            ) : (
-              <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-                {ownedBooks.map((b) => (
-                  <div key={b.id} className="border rounded-xl p-4 border-[var(--color-border-card)] bg-[var(--color-bg-surface)]">
-                    <h3 className="font-heading font-bold text-sm mb-1 text-[var(--color-text-primary)]">{b.title}</h3>
-                    <p className="text-xs mb-3 text-[var(--color-text-muted)]">{b.format} · {b.pages} pages</p>
-                    <Link href={`/read/${b.slug}`} className="no-underline text-sm text-[var(--color-primary-text)]">Read →</Link>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
-        </div>
-      </main>
-    </AppSurface>
+    <DashboardShell active="Dashboard" contentClassName="p-7">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+        {stats.map(({ label, value, href, icon: Icon, iconBg, iconColor }) => (
+          <Link
+            key={label}
+            href={href}
+            aria-label={`${label}: ${value}. Open ${label}`}
+            className="ui-focus flex h-[250px] cursor-pointer flex-col items-center justify-center rounded-[10px] border border-[#e4e4ef] bg-[#f6f6ff] px-4 text-center no-underline shadow-[0_1px_2px_rgba(16,24,40,.06)] transition-all hover:-translate-y-0.5 hover:border-[#6662ff] hover:shadow-md focus-visible:border-[#6662ff]"
+          >
+            <span
+              aria-hidden="true"
+              className="flex h-[78px] w-[78px] items-center justify-center rounded-full"
+              style={{ background: iconBg, color: iconColor }}
+            >
+              <Icon size={34} strokeWidth={1.6} />
+            </span>
+            <span className="mt-6 text-[28px] font-bold leading-none text-[#111]">{value}</span>
+            <span className="mt-5 text-[16px] text-[#212529]">{label}</span>
+          </Link>
+        ))}
+      </div>
+    </DashboardShell>
   )
 }

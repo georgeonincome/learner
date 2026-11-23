@@ -31,7 +31,15 @@ export interface CourseRow {
   seo_description: string | null; og_image: string | null; canonical: string | null; no_index: number
 }
 export interface ChapterRow { id: number; course_id: number; position: number; title: string; content: string; is_published: number }
-export type BookChapter = { title: string; body: string }
+export type BookChapter = {
+  title: string
+  body: string
+  /** Markdown source uploaded by an administrator (source of truth when present). */
+  markdown?: string
+  /** Sanitised HTML preview stored alongside the source. */
+  html?: string
+  format?: 'plain' | 'markdown' | 'html'
+}
 export interface LessonRow {
   id: number; chapter_id: number; course_id: number; position: number; title: string
   lesson_type: string; is_free: number; content: string; duration_sec: number
@@ -41,7 +49,7 @@ export interface PriceRow {
   id: number; entity_type: string; entity_id: number; currency: string; price: number
   strike_through: number | null; price_type: string; interval: string | null
   interval_count: number | null; trial_days: number; enrollment_days: number | null
-  tier_type: string | null; tiers: string; is_default: number; stripe_price_id: string | null
+  tier_type: string | null; tiers: string; is_default: number; gateway_price_id: string | null
 }
 export interface BookRow {
   id: number; slug: string; title: string; author: string; category: string; description: string
@@ -110,7 +118,7 @@ export async function getLesson(lessonId: number): Promise<LessonRow | null> {
 
 export async function getPrices(entityType: string, entityId: number): Promise<PriceRow[]> {
   return query<PriceRow>(
-    'SELECT id, entity_type, entity_id, currency, price, strike_through, price_type, interval, interval_count, trial_days, enrollment_days, tier_type, tiers, is_default, stripe_price_id FROM prices WHERE entity_type = ? AND entity_id = ? ORDER BY is_default DESC, currency',
+    'SELECT id, entity_type, entity_id, currency, price, strike_through, price_type, interval, interval_count, trial_days, enrollment_days, tier_type, tiers, is_default, gateway_price_id FROM prices WHERE entity_type = ? AND entity_id = ? ORDER BY is_default DESC, currency',
     [entityType, entityId],
   )
 }
@@ -119,6 +127,21 @@ export async function listBooks(includeDrafts = false): Promise<BookRow[]> {
   const w = includeDrafts ? '' : "WHERE status = 'published' AND deleted_at IS NULL"
   return query<BookRow>(`SELECT * FROM books ${w} ORDER BY id`)
 }
+/** Paged public catalogue query — avoid loading every book into the page. */
+export async function listBooksPaged(opts: { search?: string; page?: number; pageSize?: number } = {}) {
+  const { search = '', page = 1, pageSize = 12 } = opts
+  const where = ["status = 'published'", 'deleted_at IS NULL']
+  const args: any[] = []
+  if (search.trim()) { where.push('(title LIKE ? OR author LIKE ?)'); args.push(`%${search.trim()}%`, `%${search.trim()}%`) }
+  const w = `WHERE ${where.join(' AND ')}`
+  const total = Number((await query<{ c: number }>(`SELECT COUNT(*) c FROM books ${w}`, args))[0]?.c ?? 0)
+  const rows = await query<BookRow>(
+    `SELECT * FROM books ${w} ORDER BY id DESC LIMIT ? OFFSET ?`,
+    [...args, pageSize, (page - 1) * pageSize],
+  )
+  return { books: rows, total, page, pageSize, pages: Math.max(1, Math.ceil(total / pageSize)) }
+}
+
 export async function getBook(slugOrId: string | number): Promise<BookRow | null> {
   const key = String(slugOrId)
   const rows = await query<BookRow>('SELECT * FROM books WHERE (slug = ? OR CAST(id AS TEXT) = ?) AND deleted_at IS NULL LIMIT 1', [key, key])

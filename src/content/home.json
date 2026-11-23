@@ -28,8 +28,7 @@
     { "label": "Books", "href": "/books" },
     { "label": "CMO Services", "href": "/business-solutions" },
     { "label": "Contact Us", "href": "/contact-us" },
-    { "label": "STUDENT LOGIN", "href": "/signin" },
-    { "label": "Sign up", "href": "/signup" }
+    { "label": "STUDENT LOGIN", "href": "/signin" }
   ],
   "hero": {
     "eyebrow": "SavvyPro",
@@ -83,9 +82,9 @@
     "eyebrow": "MORE THAN COURSES",
     "sub": "Practical ways to build your digital capacity",
     "items": [
-      { "title": "LEARNING", "sub": "Learn to do it yourself. Courses, programs and practical resources to build the skills and knowledge you need." },
-      { "title": "COACHING", "sub": "Get expert guidance. Coaching, feedback and strategic support to help you make better decisions and move forward." },
-      { "title": "HIRE HANDS-ON HELP", "sub": "Bring in an expert. Hands-on consulting and implementation support for bigger problems, bigger businesses and bigger moves." }
+      { "title": "LEARNING", "sub": "Learn to do it yourself.", "desc": "Courses, programs and practical resources to build the skills and knowledge you need." },
+      { "title": "COACHING", "sub": "Get expert guidance.", "desc": "Coaching, feedback and strategic support to help you make better decisions and move forward." },
+      { "title": "HIRE HANDS-ON HELP", "sub": "Bring in an expert.", "desc": "Hands-on consulting and implementation support for bigger problems, bigger businesses and bigger moves." }
     ],
     "cta": { "label": "Find My Path", "href": "/choose-your-path" }
   },

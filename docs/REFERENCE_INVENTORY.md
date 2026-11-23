@@ -522,3 +522,28 @@ an account? … Login Here" (`/signin/`) and "Something else … Chat with us"
 SPECIFICATION.md, absent). Client-rendered forms/controls are not present in the SSR
 captures, so their exact markup and validation are inferred from the JS chunks and
 Redux state shapes, not directly observed.
+
+## Theme-demo captures (material caveat)
+
+All 193 HTML captures live under `_reference/site/www.savvypro.org/`. A subset of them
+are the **EzyCourse theme's own demo pages**, captured under the SavvyPro domain but
+carrying the theme's placeholder content and footer (`Psycare`, `info@psycare.com`,
+`+1 921 124 9220`, `Copyright © 2022`):
+
+| Capture | Evidence it is a theme demo | Recoverable SavvyPro content |
+|---|---|---|
+| `about-us.html` | empty content section; Psycare footer | none |
+| `courses.html` | Psycare footer; theme `AllProductsV2` block | none |
+| `blog.html` | "Our Blog / Resources for makers and creatives" (theme copy) | none (post detail route not captured) |
+| `books.html` | pricing table "Basic / Pro", "37% off", "Buy Now" | none |
+| `signin.html` | Psycare footer | geometry only (500px card, "Welcome Back") |
+| `signup.html` | theme signup block | geometry only ("Signup to Get Started !") |
+| `testimonials.html`, `for-businesses.html`, `contact-us.html` | Psycare footer | geometry only |
+
+Pages with **real SavvyPro content**: `home.html` / `savvypro-home.html`,
+`course-detail-*.html` (32), `blog-*.html` (22), `zero-to-hero-social-media-manager-book.html`,
+`infopreneur-roadmap-book.html`, `start-where-you-are-book.html`,
+`social-media-content-creation-book.html`, `social-media-strategy-book.html`,
+plus the site config in `home.html` `__NEXT_DATA__` (`settingsData`). Per Rule 3 and
+Rule 9, the theme-demo pages are not imitated; they are recorded here as captures with
+no recoverable SavvyPro content.

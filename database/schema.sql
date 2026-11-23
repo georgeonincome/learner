@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS profiles (
 CREATE TABLE IF NOT EXISTS orders (
   id TEXT PRIMARY KEY,
   auth_user_id TEXT NOT NULL,
-  stripe_session_id TEXT UNIQUE,
+  legacy_payment_session_id TEXT UNIQUE,
   status TEXT NOT NULL DEFAULT 'pending', -- pending | paid | failed | refunded
   total INTEGER NOT NULL DEFAULT 0, -- cents
   currency TEXT NOT NULL DEFAULT 'usd',

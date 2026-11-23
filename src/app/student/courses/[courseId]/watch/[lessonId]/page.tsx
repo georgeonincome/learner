@@ -6,6 +6,9 @@ import { listProgress } from '@/lib/learning'
 import { hasEntityAccess } from '@/lib/access'
 import { LessonPlayer, type LessonContent } from '@/components/learning/LessonPlayer'
 import { WatchSidebar } from '@/components/learning/WatchSidebar'
+import { AccessCountdown, DownloadBox, ReaderBottomBar, ReaderTopBar } from '@/components/learning/ReaderChrome'
+import { CopyLinkButton } from '@/components/learning/CopyLinkButton'
+import { sanitizeChapterHtml } from '@/lib/markdown'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,6 +46,12 @@ export default async function WatchPage({
   const allIds = flat.map((x) => String(x.lesson.id))
   const percent = allIds.length ? Math.round((allIds.filter((id) => completedIds.has(id)).length / allIds.length) * 100) : 0
 
+  const enrollmentRows = await (await import('@/lib/turso')).query<{ created_at: string }>(
+    'SELECT created_at FROM enrollments WHERE auth_user_id = ? AND course_id = ? LIMIT 1', [uid, String(course.id)],
+  )
+  const enrollmentStart = enrollmentRows[0]?.created_at ?? null
+  const accessDays = course.enrollment_days ?? null
+
   let lockedReason: string | null = null
   if (!access.allowed) {
     lockedReason = 'This lesson is part of a paid course. Enrol to unlock it.'
@@ -52,52 +61,31 @@ export default async function WatchPage({
     lockedReason = 'Complete the previous lesson to unlock this one.'
   }
 
-  const content = parseJson<LessonContent>(lesson.content, {})
+  // Never serialise locked lesson media/HTML into the browser. The UI-only
+  // lock in LessonPlayer previously shipped video URLs and prose to users who
+  // had no entitlement to the course.
+  const parsedContent = lockedReason ? ({} as LessonContent) : parseJson<LessonContent>(lesson.content, {})
+  // Sanitise at render too: legacy CMS rows may predate write-time sanitisation.
+  const content: LessonContent = {
+    ...parsedContent,
+    ...(typeof parsedContent.html === 'string' ? { html: sanitizeChapterHtml(parsedContent.html) } : {}),
+    ...(parsedContent.multi ? {
+      multi: parsedContent.multi.map((m) => ({
+        ...m,
+        content: { ...m.content, ...(m.content.html ? { html: sanitizeChapterHtml(m.content.html) } : {}) },
+      })),
+    } : {}),
+  }
+  const safeFallback = lockedReason ? undefined : chapterContent || undefined
   const prev = index > 0 ? flat[index - 1] : null
   const next = index < flat.length - 1 ? flat[index + 1] : null
   const watchBase = `/student/courses/${course.id}`
 
+  const nextHref = next ? `${watchBase}/watch/${next.lesson.id}` : undefined
+
   return (
     <div className="min-h-screen bg-white text-[#212529]">
-      {/* Top menu — reference _criClmMnu: 56px, #00192a, fixed */}
-      <header className="fixed left-0 top-0 z-30 flex h-[56px] w-full items-center justify-between bg-[#00192a] px-[25px]">
-        <div className="flex items-center gap-3">
-          <Link href="/" aria-label="Home" className="text-white no-underline">
-            <span className="block h-[33px] w-[170px] rounded bg-white/10 text-center text-xs font-semibold leading-[33px]">SavvyPro</span>
-          </Link>
-          <span className="hidden max-w-[500px] truncate text-sm font-medium text-white md:block">
-            {course.title}
-          </span>
-        </div>
-        <div className="flex items-center gap-3">
-          <span
-            role="progressbar"
-            aria-valuenow={percent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label="Course progress"
-            className="relative block h-[35px] w-[35px] rounded-full bg-white/10"
-          >
-            <span
-              aria-hidden
-              className="absolute inset-0 rounded-full bg-[#6662ff]"
-              style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}
-            />
-            <span className="absolute inset-[3px] rounded-full bg-[#00192a] text-center text-[10px] font-semibold leading-[29px] text-white">
-              {percent}
-            </span>
-          </span>
-          <Link
-            href={`/dashboard/course/${course.id}`}
-            aria-label="Close reader"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-white hover:text-[#c7c7c7]"
-          >
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </Link>
-        </div>
-      </header>
+      <ReaderTopBar title={course.title} percent={percent} closeHref={`/dashboard/course/${course.id}`} />
 
       <WatchSidebar
         chapters={curriculum.map((c) => ({
@@ -110,41 +98,56 @@ export default async function WatchPage({
         percent={percent}
         courseId={course.id}
         basePath="/student/courses"
+        description={course.short_description || course.description}
       />
 
-      {/* Content — reference _criClm_content: margin-left 400px, white, pb 74px, mt 72px */}
-      <main className="ml-0 mt-[72px] min-h-[calc(100vh-72px)] bg-white pb-[74px] lg:ml-[400px]">
-        <div className="mx-auto max-w-[1000px] px-4 py-8">
-          <nav className="mb-4 flex items-center gap-2 text-xs text-[#5b6475]" aria-label="Breadcrumb">
-            <Link href="/dashboard" className="no-underline text-[#5b6475] hover:text-[#6662ff]">Dashboard</Link>
-            <span>/</span>
-            <Link href={`/dashboard/course/${course.id}`} className="no-underline text-[#5b6475] hover:text-[#6662ff]">
-              {course.title}
-            </Link>
-            <span>/</span>
-            <span className="font-medium text-[#212529]">{lesson.title}</span>
-          </nav>
+      <main className="ml-0 min-h-screen bg-white pb-[74px] pt-[72px] xl:ml-[400px]">
+        <div className="relative mx-auto max-w-[980px] px-[22px]">
+          <Link
+            href={`/dashboard/course/${course.id}`}
+            className="absolute -top-[64px] left-[22px] inline-flex h-[20px] items-center rounded-full bg-[#6662ff] px-2.5 text-[12px] font-medium text-white no-underline"
+          >
+            Close
+          </Link>
+          <CopyLinkButton />
 
-          <h1 className="mb-3 border-b border-[#d4d4d4] pb-2 text-xl font-semibold text-[#212529]">{lesson.title}</h1>
+          {access.allowed && accessDays && enrollmentStart ? (
+            <AccessCountdown startsAt={enrollmentStart} days={accessDays} />
+          ) : null}
+
+          {access.allowed && lesson.lesson_type === 'download' && content.fileMediaId ? (
+            <DownloadBox
+              href={`/api/media/file?mediaId=${encodeURIComponent(content.fileMediaId)}&lessonId=${encodeURIComponent(lesson.id)}&download=1`}
+              label={`Download ${content.fileName || 'lesson file'}`}
+            />
+          ) : null}
 
           <LessonPlayer
             lessonId={String(lesson.id)}
             title={lesson.title}
             lessonType={lesson.lesson_type}
             content={content}
-            fallbackText={chapterContent || undefined}
+            fallbackText={safeFallback}
             durationSec={lesson.duration_sec}
             completed={!!own?.completed}
             lastPositionSec={own?.last_position_sec ?? 0}
             courseTitle={course.title}
             courseId={course.id}
-            nextHref={next ? `${watchBase}/watch/${next.lesson.id}` : undefined}
+            nextHref={nextHref}
             prevHref={prev ? `${watchBase}/watch/${prev.lesson.id}` : undefined}
             percent={percent}
             lockedReason={lockedReason}
+            readerMode
           />
         </div>
       </main>
+
+      <ReaderBottomBar
+        lessonId={String(lesson.id)}
+        courseId={course.id}
+        nextHref={nextHref}
+        completed={!!own?.completed && percent === 100}
+      />
     </div>
   )
 }

@@ -16,12 +16,15 @@ export interface SeoInput {
   canonical?: string | null
   noIndex?: boolean
   type?: 'website' | 'article'
+  /** Append " — {brand}" to the title. Set false to keep a captured reference title verbatim. */
+  suffixBrand?: boolean
 }
 
 export function buildMetadata(input: SeoInput): Metadata {
   const url = input.canonical || `${BRAND_URL}${input.path.startsWith('/') ? input.path : `/${input.path}`}`
   const image = input.ogImage || `${BRAND_URL}${BRAND_LOGO}`
-  const title = input.title.includes(BRAND_NAME) ? input.title : `${input.title} — ${BRAND_NAME}`
+  const suffix = input.suffixBrand === false ? '' : ` — ${BRAND_NAME}`
+  const title = input.title.includes(BRAND_NAME) && suffix ? input.title : `${input.title}${suffix}`
   return {
     title,
     description: input.description || BRAND_DESCRIPTION,

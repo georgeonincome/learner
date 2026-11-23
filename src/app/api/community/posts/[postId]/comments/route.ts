@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import crypto from 'node:crypto'
 import { query } from '@/lib/turso'
-import { getCurrentUserId } from '@/lib/session'
+import { getCurrentUserId, getSessionUser } from '@/lib/session'
 import { rateLimit } from '@/lib/rate-limit'
 import { commentSchema, safeParse } from '@/lib/validation'
 
@@ -21,7 +21,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ postId:
   const id = `comment_${crypto.randomUUID()}`
   await query(
     `INSERT INTO community_comments (id, post_id, author_uid, author_name, body) VALUES (?,?,?,?,?)`,
-    [id, postId, uid, 'Learner', parsed.data.body],
+    [id, postId, uid, (await getSessionUser())?.name ?? 'Learner', parsed.data.body],
   )
   return NextResponse.json({ ok: true, id }, { status: 201 })
 }

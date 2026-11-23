@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAdminIdentity } from '@/lib/admin-guard'
+import { getAdminIdentity, requireAdminPermission, permissionForEntity } from '@/lib/admin-guard'
+import { PERMISSIONS } from '@/lib/rbac'
 import { ENTITIES, getEntity, createEntity, updateEntity, type Entity } from '@/lib/cms/store'
 import { rateLimit } from '@/lib/rate-limit'
 
@@ -18,9 +19,15 @@ export async function POST(req: NextRequest) {
   const summary: Record<string, { created: number; updated: number; skipped: number }> = {}
   for (const [name, rows] of Object.entries(entities)) {
     if (!(Object.keys(ENTITIES) as string[]).includes(name) || !Array.isArray(rows)) continue
+    // Bulk import must not let an instructor overwrite membership tiers,
+    // navigation or users by naming a different entity in the payload.
+    const mayImport = (await requireAdminPermission(PERMISSIONS.PLATFORM_MANAGE))
+      || (await requireAdminPermission(permissionForEntity(name)))
+    if (!mayImport) continue
     const e = name as Entity
     const s = { created: 0, updated: 0, skipped: 0 }
     for (const row of rows as any[]) {
+      if (!row || typeof row !== 'object') { s.skipped++; continue }
       try {
         const { id, created_at, updated_at, deleted_at, ...data } = row
         if (id != null && (await getEntity(e, id))) { await updateEntity(e, id, data, admin.uid); s.updated++ }

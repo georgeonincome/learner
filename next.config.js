@@ -2,9 +2,8 @@
 const isProd = process.env.NODE_ENV === 'production'
 
 /**
- * CSP: lena serves its own assets + Cloudinary + Stripe + local emulators.
- * Reference CDN hosts remain ONLY until the last spec-replay routes are
- * migrated (M5/M8) and are removed in M9 with the DOM-replay layer.
+ * CSP: SavvyPro serves its own assets plus Cloudinary, Google Fonts and the
+ * Flutterwave checkout hosts. No third-party identity or payment SDK hosts.
  */
 const list = (v) => v.split(' ').map((s) => s.trim()).filter(Boolean).join(' ')
 
@@ -41,8 +40,8 @@ const csp = [
   `style-src 'self' 'unsafe-inline' data: ${styleHosts}`,
   `img-src 'self' data: blob: ${mediaHosts}`,
   `font-src 'self' data: ${fontHosts}`,
-  "connect-src 'self' http://127.0.0.1:9099 http://127.0.0.1:8080 http://127.0.0.1:12111 https://api.stripe.com https://api.cloudinary.com ws:",
-  `frame-src 'self' ${frameHosts}`,
+  "connect-src 'self' http://127.0.0.1:* https://api.flutterwave.com https://api.cloudinary.com ws:",
+  `frame-src 'self' https://checkout.flutterwave.com https://flutterwave.com ${frameHosts}`,
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -85,7 +84,6 @@ const redirects = [
   { source: '/payments', destination: '/signin?ref=payments&callbackUrl=/checkout', permanent: true },
   { source: '/testkcpayment', destination: '/signin?ref=testkcpayment&callbackUrl=/checkout', permanent: true },
   { source: '/payforcontentcreationschool', destination: '/signin?ref=payforcontentcreationschool&callbackUrl=/checkout', permanent: true },
-  { source: '/books-stripe-payment', destination: '/books?ref=stripe-payment', permanent: true },
 ]
 
 const nextConfig = {

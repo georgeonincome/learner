@@ -1,5 +1,22 @@
 # PROGRESS — SavvyPro-equivalent rebuild (lena/)
 
+## Stack migration (2026-11-22) — CURRENT
+
+The platform now runs on **Turso only**: Firebase Auth and Firestore have been
+removed entirely; identity, sessions, tokens, content and commerce are all in
+the relational database. Payments use **Flutterwave v3** instead of Stripe.
+
+- Added migrations `0009_turso_auth`, `0010_flutterwave`, `0011_legacy_column_names`.
+- New `src/lib/auth.ts` (scrypt, sessions, verification/reset), API routes and
+  auth UI rewired; Firebase files/deps/config removed.
+- New `src/lib/flutterwave.ts`, webhook + callback routes; `commerce.ts`
+  rewritten; Stripe files/deps/config removed.
+- UI continues to follow `public/screenshots/` and the captured savvypro.org
+  pages (header, auth card, checkout, dashboard, profile).
+- Verification: tsc 0 errors, `npm test` 30/30 pass, build passes.
+
+The milestone notes below are historical context for the earlier stack.
+
 Target: rebuild the SavvyPro-equivalent platform from scratch at
 `web/clone/savvypro/lena/`, with functional parity + structural fidelity to the
 reference at `web/clone/savvypro/_reference/`. Brand identity stays original
@@ -28,6 +45,18 @@ Cloudinary, Nodemailer + React Email, Stripe test mode.
 - [x] M9 Hardening — zod validation on all mutating APIs, in-memory rate limiting (session/checkout/progress/community/appointments/webinars/leads/forms/AI), security headers, SECURITY.md, GAPS.md updated — build passes
 - [x] Phase 4 Verification — tsc, ESLint, 11 Vitest tests, production build, brand scan PASS, route coverage 181/181 — all green
 - [x] Phase 5 Deliver — README with feature table, PRODUCTION-CHECKLIST.md, BRAND-AUDIT.md, GAPS.md, SECURITY.md
+
+## Full-stack completion pass (2026-11-21)
+
+Implemented and verified in this pass:
+
+- **M11 Platform subsystems** — migrations `0006_platform`, `0007_rbac_scope_fix`, `0008_account_status`; RBAC service + guard; analytics service; notifications service; unified entitlement engine; reading persistence; security/login history; DB-backed settings; support requests.
+- **M12 Admin expansion** — live DB dashboard, `/admin/roles`, `/admin/notifications`, `/admin/audit`, `/admin/support`, improved `/admin/users` (search, role, suspend/reactivate/delete, CSV import); permission checks on all mutating admin/CMS routes.
+- **M13 Student expansion** — `/dashboard/notifications`, reading tools (preferences, bookmarks, highlights, notes, sessions) in the book reader, chapter prev/next navigation.
+- **M14 Documentation** — `SYSTEM_ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_SPECIFICATION.md`, `SECURITY_SPECIFICATION.md`, five test reports.
+- **Verification** — `npx tsc --noEmit` 0 errors; `npm run build` exit 0 (219 static pages); `npm test` 28/28 tests pass; migrations apply cleanly to a fresh DB.
+
+Remaining environment-dependent work: live Firebase/Stripe E2E journeys, distributed rate limiting, and production credential configuration. See the test reports for honest status.
 
 ## Verification-gap closure (user request, 2026-11-19)
 

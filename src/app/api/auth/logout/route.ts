@@ -1,18 +1,15 @@
 import { NextResponse } from 'next/server'
-import { SESSION_COOKIE_NAME } from '@/lib/firebase-admin'
 import { cookies } from 'next/headers'
+import { deleteSession } from '@/lib/auth'
+import { SESSION_COOKIE_NAME } from '@/lib/auth-constants'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 export async function POST() {
-  const cookieStore = await cookies()
-  cookieStore.set(SESSION_COOKIE_NAME, '', {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
-    maxAge: 0,
-  })
-  return NextResponse.json({ ok: true })
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value
+  await deleteSession(token)
+  const res = NextResponse.json({ ok: true })
+  res.cookies.set(SESSION_COOKIE_NAME, '', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 0 })
+  return res
 }

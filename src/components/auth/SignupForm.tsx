@@ -3,11 +3,11 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Input } from '@/components/ui/Input'
-import { Alert } from '@/components/ui/Alert'
-import { signUp, getIdToken } from '@/lib/auth-client'
+import { signUp } from '@/lib/auth-client'
+
+const inputCls =
+  'h-[50px] w-full rounded-[5px] border border-[#e8e8e8] bg-white px-4 text-[14px] text-[#323362] placeholder:text-[#9a9aa5] focus:border-[#6662ff] focus:outline-none focus:ring-1 focus:ring-[#6662ff]'
+const labelCls = 'mb-2 block text-[14px] font-medium text-[#323362]'
 
 export default function Form() {
   const router = useRouter()
@@ -22,16 +22,7 @@ export default function Form() {
     setLoading(true)
     try {
       await signUp(email, password)
-      // Exchange ID token for httpOnly session cookie
-      const idToken = await getIdToken()
-      if (idToken) {
-        await fetch('/api/auth/session', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ idToken }),
-        })
-      }
-      router.push('/')
+      router.push('/verify')
       router.refresh()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Signup failed')
@@ -41,42 +32,54 @@ export default function Form() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-hero px-4 py-10">
-      <Card className="w-full max-w-sm bg-surface border border-card rounded-xl shadow-sm p-6">
-        <h1 className="font-heading font-bold text-2xl mb-1 text-text-primary">Create account</h1>
-        <p className="text-sm text-gray-text mb-6">Join thousands of students building digital businesses.</p>
-
-        {error && <Alert variant="error" title="Error">{error}</Alert>}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Input
-            label="Email"
-            type="email"
-            placeholder="you@example.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <Input
-            label="Password"
-            type="password"
-            placeholder="••••••••"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-          <Button type="submit" variant="primary" size="md" className="w-full" disabled={loading}>
-            {loading ? 'Creating account...' : 'Sign up'}
-          </Button>
-        </form>
-
-        <p className="mt-4 text-sm text-center text-text-secondary">
-          Already have an account?{' '}
-          <Link href="/login" className="text-primary hover:text-primary-hover font-medium">
-            Sign in
-          </Link>
+    <form onSubmit={handleSubmit} noValidate>
+      {error ? (
+        <p role="alert" className="mb-4 rounded-[5px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">
+          {error}
         </p>
-      </Card>
-    </div>
+      ) : null}
+
+      <div className="mb-5">
+        <label htmlFor="signup-email" className={labelCls}>Email</label>
+        <input
+          id="signup-email"
+          type="email"
+          placeholder="Email"
+          autoComplete="email"
+          aria-required="true"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className={inputCls}
+        />
+      </div>
+
+      <div className="mb-6">
+        <label htmlFor="signup-password" className={labelCls}>Password</label>
+        <input
+          id="signup-password"
+          type="password"
+          placeholder="Password"
+          autoComplete="new-password"
+          aria-required="true"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className={inputCls}
+        />
+      </div>
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="h-[49px] w-full rounded-[5px] bg-[#6662ff] text-[15px] font-semibold text-white transition-colors hover:bg-[#5753f0] disabled:opacity-60"
+      >
+        {loading ? 'Signing up…' : 'Signup'}
+      </button>
+
+      <p className="mt-5 text-center text-[13px]">
+        <Link href="/login" className="text-[#0d6efd] hover:underline">
+          Already have an account ?
+        </Link>
+      </p>
+    </form>
   )
 }

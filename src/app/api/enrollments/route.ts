@@ -19,7 +19,7 @@ export async function GET() {
 /**
  * Self-enrollment (M3/M5, closes audit C6 open-enrollment). Requires an
  * authenticated, email-verified user AND only permits FREE products. Paid
- * courses/books are enrolled by the Stripe webhook after a confirmed order
+ * courses/books are enrolled by the Flutterwave webhook after a confirmed order
  * (M7) — never by this endpoint.
  */
 export async function POST(req: Request) {
@@ -52,6 +52,10 @@ export async function POST(req: Request) {
             ON CONFLICT(auth_user_id, course_id) DO NOTHING`,
       args: [id, user.uid, String(course.id)],
     })
+    try {
+      const { notifyFromTemplate } = await import('@/lib/notifications')
+      await notifyFromTemplate('enrollment', user.uid, { course: course.title ?? String(course.id) })
+    } catch { /* non-fatal */ }
     return NextResponse.json({ ok: true, enrollmentId: id })
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : 'Failed to enroll' }, { status: 500 })

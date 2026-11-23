@@ -12,8 +12,10 @@ const PROTECTED_PREFIXES = [
   // Community and appointment pages are public to read; write APIs enforce auth.
 ]
 
-// Auth routes that should redirect to / when a session already exists.
-const AUTH_PREFIXES = ['/login', '/signup', '/signin', '/reset-password', '/verify']
+// Auth routes stay reachable even with a session cookie. Cookie presence is not
+// proof of a valid session, and bouncing a signed-in visitor to "/" broke the
+// navbar's auth links. Pages/APIs perform the real server-side verification.
+const AUTH_PREFIXES: string[] = []
 
 const PUBLIC_PREFIXES = [
   '/',
@@ -57,11 +59,6 @@ export function middleware(request: NextRequest) {
     const signinUrl = new URL('/signin', request.url)
     signinUrl.searchParams.set('callbackUrl', pathname)
     return NextResponse.redirect(signinUrl)
-  }
-
-  // If accessing an auth route with a session, redirect to home
-  if (isAuth(pathname) && sessionCookie) {
-    return NextResponse.redirect(new URL('/', request.url))
   }
 
   // Public routes: allow

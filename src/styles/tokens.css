@@ -118,6 +118,9 @@
   --color-bg-surface: var(--brand-surface);
   --color-bg-surface-elevated: var(--brand-surface-elevated);
   --color-text-primary: var(--color-off-white);
+  /* Text on light/reference surfaces (public pages, reader, blog prose). */
+  --color-text-on-light: #212529;
+  --color-text-secondary-on-light: #5b6475;
   --color-text-secondary: #d1d5db;
   --color-border-card: var(--color-border);
   --color-text-dark-on-light: var(--brand-surface-elevated);
@@ -126,6 +129,11 @@
   --color-surface: var(--brand-surface);
   --color-surface-elevated: var(--brand-surface-elevated);
 
+  /* Semantic aliases used by Tailwind utilities across the app. */
+  --color-hero: var(--brand-ink);
+  --color-text-on-light: #212529;
+  --color-text-secondary-on-light: #5b6475;
+
   --color-success: #3cb733;
   --color-danger: #e93136;
   --color-warning: #ffc107;
@@ -133,7 +141,7 @@
 
   --font-family-heading: Poppins, Verdana, 'Lucida Sans Unicode', Arial, sans-serif;
   --font-family-body: Figtree, 'Lucida Sans Unicode', 'Twemoji Country Flags', sans-serif;
-  --font-family-hero: Verdana, 'Lucida Sans Unicode', Arial, sans-serif;
+  --font-family-hero: Figtree, 'Lucida Sans Unicode', 'Twemoji Country Flags', sans-serif;
 
   --radius-button: 5px;
   --radius-card: 10px;

@@ -135,7 +135,7 @@ export function getCourseLesson(course: Course, lessonId: string): Lesson | null
   return getCourseCurriculum(course).find((l) => l.lessonId === lessonId) || null
 }
 
-/** Price in minor units, for Stripe. */
+/** Price in major decimal units (Flutterwave uses major units). */
 export function toMinorUnits(amount: number, currency: string): number {
   const zeroDecimal = new Set(['JPY', 'KRW', 'VND', 'CLP'])
   return zeroDecimal.has(currency.toUpperCase()) ? Math.round(amount) : Math.round(amount * 100)

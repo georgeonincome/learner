@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import crypto from 'node:crypto'
 import { query } from '@/lib/turso'
-import { getCurrentUserId } from '@/lib/session'
+import { getCurrentUserId, getSessionUser } from '@/lib/session'
 import { rateLimit } from '@/lib/rate-limit'
 import { postSchema, safeParse } from '@/lib/validation'
 import { getSpaceById, listPosts, type SpaceRow } from '@/lib/community'
@@ -16,7 +16,7 @@ async function requireAccess(space: SpaceRow) {
   if (space.access === 'free') return true
   const uid = await getCurrentUserId()
   if (!uid) return false
-  return (await hasEntityAccess(uid, 'product', space.id)).allowed
+  return (await hasEntityAccess(uid, 'community', space.id)).allowed
 }
 
 export async function GET(_req: Request, { params }: Ctx) {
@@ -45,7 +45,7 @@ export async function POST(req: Request, { params }: Ctx) {
   await query(
     `INSERT INTO community_posts (id, space_id, channel, author_uid, author_name, title, body)
      VALUES (?,?,?,?,?,?,?)`,
-    [id, space.id, channel || 'General', uid, 'Learner', title, body],
+    [id, space.id, channel || 'General', uid, (await getSessionUser())?.name ?? 'Learner', title, body],
   )
   return NextResponse.json({ ok: true, id }, { status: 201 })
 }

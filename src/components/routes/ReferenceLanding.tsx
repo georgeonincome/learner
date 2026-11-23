@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
+import { CONTAINER } from '@/lib/layout'
 
 /**
  * Shared landing shell for the reference sitemap routes whose detailed
@@ -19,7 +20,7 @@ export function ReferenceLanding({
   return (
     <div className="px-2 sm:px-2 pb-16">
       <section className="bg-hero py-16">
-        <div className="mx-auto max-w-[1000px]">
+        <div className={`${CONTAINER}`}>
           <h1 className="font-heading font-bold text-3xl md:text-5xl text-text-primary mb-4">
             {title}
           </h1>
@@ -42,7 +43,7 @@ export function ReferenceLanding({
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1000px] pt-14">
+      <div className={`${CONTAINER} pt-14`}>
         <Card className="p-6">
           <h2 className="font-heading font-bold text-2xl text-text-primary mb-3">
             {sectionTitle}

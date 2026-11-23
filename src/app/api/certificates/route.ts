@@ -9,7 +9,13 @@ import { z } from 'zod'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const issueSchema = z.object({ courseId: z.number().int().positive(), name: z.string().min(1).max(120) })
+// `name` is optional: the learner's profile name is used when it is omitted.
+// Requiring a client-supplied name made automatic issuance on completion fail
+// (the client has no reliable display-name prop), so the server resolves it.
+const issueSchema = z.object({
+  courseId: z.number().int().positive(),
+  name: z.string().trim().min(1).max(120).optional(),
+})
 
 export async function GET() {
   const uid = await getVerifiedUserId()
@@ -26,11 +32,16 @@ export async function POST(req: Request) {
   const parsed = safeParse(issueSchema, await req.json().catch(() => ({})))
   if (!parsed.success) return NextResponse.json({ error: parsed.error }, { status: 400 })
 
-  const profileName = (await getSessionUser())?.email?.split('@')[0] ?? 'Learner'
+  const sessionUser = await getSessionUser()
+  const profileName = sessionUser?.name?.trim() || sessionUser?.email?.split('@')[0] || 'Learner'
   const result = await issueCertificate(uid, parsed.data.courseId, parsed.data.name || profileName)
   if (!result.certificate) {
     const status = result.reason === 'not-enrolled' ? 403 : result.reason === 'incomplete' ? 409 : 404
     return NextResponse.json({ error: result.reason, percent: result.percent }, { status })
   }
+  try {
+    const { notifyFromTemplate } = await import('@/lib/notifications')
+    await notifyFromTemplate('certificate', uid, { course: String(parsed.data.courseId) })
+  } catch { /* non-fatal */ }
   return NextResponse.json({ certificate: result.certificate })
 }

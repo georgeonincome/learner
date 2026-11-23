@@ -23,20 +23,26 @@ interface Order {
 }
 
 /** Real post-payment summary: never trusts query params for ownership. */
-export default async function ThankYouPage({ searchParams }: { searchParams: Promise<{ session_id?: string; ref?: string }> }) {
+export default async function ThankYouPage({ searchParams }: { searchParams: Promise<{ order?: string; tx_ref?: string; session_id?: string; ref?: string; status?: string }> }) {
   const sp = await searchParams
-  const { session_id } = sp
+  const orderRef = sp.order ?? sp.tx_ref ?? sp.session_id ?? ''
   const uid = await getCurrentUserId()
   if (!uid) {
-    const suffix = sp.ref ? `?ref=${encodeURIComponent(sp.ref)}` : ''
-    redirect(`/signin?callbackUrl=/you-have-paid${encodeURIComponent(suffix)}`)
+    // Build the callback as a single URL so the nested query string is encoded
+    // exactly once (manual double-encoding produced /you-have-paid%3Fref%3D…).
+    const callback = new URL('/you-have-paid', 'http://localhost')
+    if (sp.ref) callback.searchParams.set('ref', sp.ref)
+    const signin = new URL('/signin', 'http://localhost')
+    signin.searchParams.set('callbackUrl', `${callback.pathname}${callback.search}`)
+    redirect(`${signin.pathname}${signin.search}`)
   }
 
   let order: Order | null = null
-  if (session_id) {
+  if (orderRef) {
     const rows = await query<Order>(
       `SELECT id, status, total, currency, entity_type, entity_id, created_at
-         FROM orders WHERE stripe_session_id = ? AND auth_user_id = ? LIMIT 1`, [session_id, uid],
+         FROM orders WHERE (id = ? OR flutterwave_tx_ref = ? OR flutterwave_transaction_id = ?)
+         AND auth_user_id = ? LIMIT 1`, [orderRef, orderRef, orderRef, uid],
     )
     order = rows[0] ?? null
   }

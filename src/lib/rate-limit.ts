@@ -21,6 +21,11 @@ export function rateLimit(
   { limit, windowMs }: { limit: number; windowMs: number },
 ): RateLimitResult {
   const now = Date.now()
+  // Bound memory: stale buckets and excess keys are pruned on every call.
+  if (buckets.size > 5000) {
+    for (const [k, b] of buckets) if (now > b.resetAt) buckets.delete(k)
+    if (buckets.size > 5000) buckets.clear()
+  }
   const bucket = buckets.get(key)
   if (!bucket || now > bucket.resetAt) {
     buckets.set(key, { count: 1, resetAt: now + windowMs })
@@ -46,8 +51,10 @@ export function rateLimit(
 }
 
 export async function clientKey(req: Request) {
-  // Prefer a real client IP header when behind a trusted proxy.
+  // NEVER trust a client-supplied X-Forwarded-For unless the deployment
+  // explicitly declares a trusted proxy. Otherwise an attacker rotates the
+  // header and bypasses every login/reset/checkout limit.
+  if (process.env.TRUST_PROXY_HEADERS !== 'true') return 'untrusted-client'
   const forwarded = req.headers.get('x-forwarded-for')
-  const ip = forwarded?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'local'
-  return ip
+  return forwarded?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown'
 }

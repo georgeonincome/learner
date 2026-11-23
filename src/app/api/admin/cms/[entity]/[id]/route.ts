@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAdminIdentity } from '@/lib/admin-guard'
+import { getAdminIdentity, requireAdminPermission, permissionForEntity } from '@/lib/admin-guard'
 import { ENTITIES, getEntity, updateEntity, deleteEntity, duplicateEntity, restoreRevision, listRevisions, reorder, revalidateEntity, type Entity } from '@/lib/cms/store'
 import { rateLimit } from '@/lib/rate-limit'
 
@@ -23,13 +23,13 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ ent
 }
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ entity: string; id: string }> }) {
-  const admin = await getAdminIdentity()
-  if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
-  const limit = rateLimit(`cms:${admin.uid}`, { limit: 60, windowMs: 60_000 })
-  if (!limit.allowed) return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
   const { entity, id } = await params
   const e = entityOf(entity)
   if (!e) return NextResponse.json({ error: 'Unknown entity' }, { status: 404 })
+  const admin = await requireAdminPermission(permissionForEntity(entity))
+  if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  const limit = rateLimit(`cms:${admin.uid}`, { limit: 60, windowMs: 60_000 })
+  if (!limit.allowed) return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
   try {
     const row = await updateEntity(e, id, await req.json(), admin.uid)
     return NextResponse.json({ item: row })
@@ -39,22 +39,22 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ en
 }
 
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ entity: string; id: string }> }) {
-  const admin = await getAdminIdentity()
-  if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   const { entity, id } = await params
   const e = entityOf(entity)
   if (!e) return NextResponse.json({ error: 'Unknown entity' }, { status: 404 })
+  const admin = await requireAdminPermission(permissionForEntity(entity))
+  if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   await deleteEntity(e, id, admin.uid)
   return NextResponse.json({ ok: true })
 }
 
 /** Actions: duplicate | restore | publish | schedule | reorder | revisions. */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ entity: string; id: string }> }) {
-  const admin = await getAdminIdentity()
-  if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   const { entity, id } = await params
   const e = entityOf(entity)
   if (!e) return NextResponse.json({ error: 'Unknown entity' }, { status: 404 })
+  const admin = await requireAdminPermission(permissionForEntity(entity))
+  if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   const body = await req.json().catch(() => ({}))
   try {
     switch (body.action) {
@@ -72,6 +72,14 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ent
         return NextResponse.json({ item: row })
       }
       case 'unpublish': {
+        const row = await updateEntity(e, id, { status: 'draft' }, admin.uid)
+        return NextResponse.json({ item: row })
+      }
+      case 'archive': {
+        const row = await updateEntity(e, id, { status: 'archived' }, admin.uid)
+        return NextResponse.json({ item: row })
+      }
+      case 'restore-from-archive': {
         const row = await updateEntity(e, id, { status: 'draft' }, admin.uid)
         return NextResponse.json({ item: row })
       }

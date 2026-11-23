@@ -22,7 +22,7 @@ export default function ResetPasswordPage() {
 
 function ResetPasswordPageInner() {
   const searchParams = useSearchParams()
-  const oobCode = searchParams.get('oobCode')
+  const oobCode = searchParams.get('token') ?? searchParams.get('oobCode')
   const [mode, setMode] = useState<'request' | 'confirm' | 'success' | 'error'>(
     oobCode ? 'confirm' : 'request',
   )

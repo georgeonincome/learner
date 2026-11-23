@@ -1,7 +1,7 @@
 /**
- * In-memory admin content store seeded from src/content/*.json.
- * In production, courses/lessons/books/posts are written to Firestore and
- * orders/memberships/users are read from Turso/Firebase Admin.
+ * Legacy in-memory admin content store seeded from src/content/*.json.
+ * Authoritative content, users and orders are stored in Turso; this module
+ * is retained only for the few legacy screens that still read local defaults.
  */
 import coursesData from '@/content/courses.json'
 import blogData from '@/content/blog.json'

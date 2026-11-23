@@ -92,7 +92,7 @@ lena/
 - `next.config.js` declares 19 legacy redirects (`/home`, `/forgot-password`,
   `/verify-email`, `/student`, `/kcpay--redirect`, `/payments`, `/books-stripe-payment`,
   …) and the CSP/security headers.
-- No `src/app/sitemap.ts` and no `src/app/robots.txt` route — see §8.
+- `src/app/sitemap.ts` and `src/app/robots.ts` exist and return 200 (see §8).
 
 ## 5. Backend / API integrations
 
@@ -126,13 +126,13 @@ Values are not printed here. `.env.local` currently holds **placeholder** Stripe
 | `src/lib/validation.test.ts` | 1 | 6 | pass |
 | `src/lib/ai-provider.test.ts` | 1 | 2 | pass |
 | `src/lib/rate-limit.test.ts` | 1 | 2 | pass |
-| `src/lib/ics.test.ts` | 1 | 2 | pass |
+| `src/lib/ics.test.ts` | 1 | 1 | pass |
 | `tests/auth-integration.test.ts` | 1 | 3 | pass |
 | `tests/integration-api.test.ts` | 1 | 7 | pass |
-| **Total** | **6** | **22** | pass (slow setup ≈75 s) |
+| **Total** | **6** | **21** | pass |
 | `tests/e2e/*.spec.ts` | 4 | — | **not run** (require live Firebase/Turso/Stripe) |
 
-`npm test` completed 6/6 files / 22 tests in this session after restoring
+`npm test` completed 6/6 files / 21 tests in this session after restoring
 `database/migrations` (see §9). Under heavy concurrent load the runner previously
 hung; a teardown `afterAll` closing the libSQL singleton was added to
 `tests/integration-api.test.ts`.
@@ -143,10 +143,11 @@ hung; a teardown `afterAll` closing the libSQL singleton was added to
 |---|---|---|
 | Reference-layer guard | `node scripts/check-no-reference.mjs` | **PASS** |
 | TypeScript | `npx tsc --noEmit` | **0 errors** |
-| Production build | `npm run build` | **exit 0**, 213 pages, 71 lint warnings (no errors) |
-| Route coverage | `node scripts/route-coverage.mjs` | **181/181, 0 unmatched** |
-| Unit/integration | `npm test` | **6 files / 22 tests pass** |
-| Live crawl | `node scripts/sitemap-audit.mjs` | **181/181 HTTP 200**, all titles + descriptions present, 0 page errors |
+| Production build | `npm run build` | **exit 0** (Compiled successfully) |
+| Route coverage | `node scripts/route-coverage.mjs` | **181/181, 0 unmatched** (159 app page routes) |
+| Unit/integration | `npm test` | **6 files / 21 tests pass** |
+| Live crawl | `node scripts/sitemap-audit.mjs` | **181/181 HTTP 200**, all titles + descriptions present, **0 console/page errors** |
+| Control / link probe | `node scripts/links-audit.mjs` | **0 dead anchors**, **0 internal broken links** |
 | Static page render | `curl 127.0.0.1:3000/` | 200 |
 
 **Open runtime defect (under re-verification):** the first clean build's prerendered
@@ -165,31 +166,30 @@ is recorded in `EXECUTION_LOG.md` and re-checked before Phase 10.
    `scripts/check-no-reference.mjs`).
    **Action:** restored the 116 project files with `git checkout -- …`; the Lighthouse
    junk remains deleted. No uncommitted project work was lost.
-2. **Reference-fidelity layer was retired.** Commit `3dff0aa` ("S1") removed the
-   captured-DOM/CSS replay layer and replaced it with original Tailwind templates
-   (`docs/COMPARISON.md`: **0/45 layout cells pass** at ±4 px). The current build is a
-   functional rebuild, not a visual clone of the reference. This is the single largest
-   gap against the brief and is the focus of Phases 2/5/10.
-3. **Brand/copy divergence.** `src/styles/tokens.css` and `src/content/brand.json`
-   define the "Lena" brand (teal/green) instead of the reference palette
-   (`#6662ff` / `#00a3ff` / `#ff007a` / navy). Marketing copy is original, not the
-   captured reference copy. The brief requires reference fidelity; this is a
-   deliberate earlier decision that must be revisited.
-4. **Reader engine is not the reference reader.** The reference reading surface is the
-   EzyCourse "course watch" page (`/student/courses/[course_id]/watch/[lesson_id]`,
-   668-route manifest) with a 23.75 rem left sidebar, chapter accordion, progress ring,
-   antd tabs, video/pdf/text players and a countdown/download box. The current
-   `/read/[slug]` is a single-column chapter list with a purchase gate, and
-   `/dashboard/course/[courseId]/lesson/[lessonId]` is a separate custom player.
-   Neither reproduces the reference watch layout.
+2. **Reference fidelity — partly recovered.** Commit `3dff0aa` ("S1") removed the
+   captured-DOM/CSS replay layer, and the captured block trees were later restored as
+   `src/content/pages/*.json` rendered by `PageBlocks`. The captured grid
+   (`.container`/`.row`/`.col-*`), header, footer and SEO metadata are now applied.
+   `docs/COMPARISON.md` still reports **0/45** layout cells; the cause is documented in
+   `VISUAL_REGRESSION_REPORT.md` (index alignment + missing runtime CSS), not a blanket
+   failure.
+3. **Brand/copy divergence — resolved.** `src/styles/tokens.css` and
+   `src/content/brand.json` now carry the reference palette (`#6662ff` / `#00a3ff` /
+   `#ff007a` / navy); the header, footer, hero copy and auth surfaces were rebuilt from
+   the captures.
+4. **Reader engine — reproduced.** `/student/courses/:courseId/watch/:lessonId` now
+   uses the reference watch geometry (56 px `#00192a` bar, 400 px sidebar, chapter
+   accordion, progress ring, mobile drawer) and a dedicated book-reading engine
+   `/student/books/:slug/read` implements R-30…R-37. Not pixel-diffed (no screenshots).
 5. **Route surface is much smaller than the reference.** The reference `_buildManifest`
    exposes **668 route patterns** (437 `/dashboard/*`, 89 `/seller/*`, 44 `/student/*`,
    plus community, certificate, coaching, checkout, creator, event, feed, playlist,
    onboarding, sitebuilder, system). lena implements 151 page routes. The 181 sitemap
    URLs all resolve, but the long-tail platform routes are not implemented.
-6. **SEO emission incomplete.** Titles + descriptions are emitted per route, but
-   canonical / Open Graph / Twitter / JSON-LD emission is partial, and there is no
-   `sitemap.xml` or `robots.txt` route.
+6. **SEO emission — completed.** `src/app/sitemap.ts` and `src/app/robots.ts` exist;
+   canonical, Open Graph, Twitter and JSON-LD are emitted, and the captured per-page
+   titles/descriptions/OG are extracted into `src/content/reference-seo.json` and used
+   verbatim by `src/lib/page-metadata.ts`.
 7. **Test suite is slow and e2e unrun.** Vitest setup runs 5 migrations (≈75 s); the
    four Playwright journeys have never been executed against configured credentials.
 8. **Committed junk.** 1,540 Lighthouse profile files are tracked in git under

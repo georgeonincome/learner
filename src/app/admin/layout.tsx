@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { getAdminIdentity } from '@/lib/admin-guard'
+import { CONTAINER } from '@/lib/layout'
 
 export const dynamic = 'force-dynamic'
 
@@ -7,14 +8,20 @@ const navItems = [
   { label: 'Overview', href: '/admin' },
   { label: 'Courses', href: '/admin/courses' },
   { label: 'Lessons', href: '/admin/lessons' },
+  { label: 'Assignments', href: '/admin/assignments' },
   { label: 'Blog posts', href: '/admin/posts' },
   { label: 'Books', href: '/admin/books' },
+  { label: 'Communities', href: '/admin/community' },
   { label: 'Pages', href: '/admin/pages' },
   { label: 'Testimonials', href: '/admin/testimonials' },
   { label: 'Media', href: '/admin/media' },
   { label: 'Users', href: '/admin/users' },
+  { label: 'Roles & permissions', href: '/admin/roles' },
   { label: 'Orders', href: '/admin/orders' },
   { label: 'Memberships', href: '/admin/memberships' },
+  { label: 'Notifications', href: '/admin/notifications' },
+  { label: 'Audit log', href: '/admin/audit' },
+  { label: 'Support', href: '/admin/support' },
   { label: 'Settings', href: '/admin/settings' },
 ]
 
@@ -46,7 +53,7 @@ export default async function AdminLayout({
   return (
     <div className="min-h-screen">
       <div className="bg-hero border-b border-border-card">
-        <div className="mx-auto max-w-[1264px] px-2 sm:px-2 py-4 flex items-center justify-between">
+        <div className={`${CONTAINER} py-4 flex items-center justify-between`}>
           <div>
             <h1 className="font-heading font-bold text-xl text-text-primary">
               SavvyPro Admin
@@ -62,21 +69,21 @@ export default async function AdminLayout({
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1264px] px-2 sm:px-2 py-8 grid gap-8 lg:grid-cols-12">
-        <aside className="lg:col-span-3">
+      <div className={`${CONTAINER} py-8 grid gap-8 lg:grid-cols-12`}>
+        <aside className="min-w-0 lg:col-span-3">
           <nav className="flex flex-wrap lg:flex-col gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="no-underline px-3 py-2 rounded-lg text-sm text-text-secondary hover:bg-surface hover:text-primary"
+                className="no-underline px-3 py-2 rounded-lg text-sm text-text-secondary-on-light hover:bg-surface hover:text-primary"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
         </aside>
-        <main className="lg:col-span-9">{children}</main>
+        <main className="min-w-0 lg:col-span-9">{children}</main>
       </div>
     </div>
   )

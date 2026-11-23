@@ -1,106 +1,97 @@
 'use client'
 
-import {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  applyActionCode,
-  confirmPasswordReset,
-  type Auth,
-} from 'firebase/auth'
-import { getFirebaseAuth } from '@/lib/firebase'
+/**
+ * Browser-side authentication client. All identity operations call our own
+ * Turso-backed API; no third-party auth SDK is used.
+ */
 
-let auth: Auth | null = null
-export function getClientAuth(): Auth {
-  if (!auth) {
-    auth = getFirebaseAuth()
+export interface AuthUser {
+  id: string
+  email: string
+  name: string
+  emailVerified: boolean
+  role: string
+  status: string
+}
+
+/**
+ * Only allow same-origin, path-style redirect targets. Without this, a
+ * `?callbackUrl=//evil.example` query parameter turns login into an open redirect.
+ */
+export function safeCallbackUrl(value: string | null | undefined, fallback = '/'): string {
+  if (!value) return fallback
+  try {
+    const url = new URL(value, window.location.origin)
+    if (url.origin !== window.location.origin) return fallback
+    // Reject protocol-relative and encoded variants that resolve off-origin.
+    if (!value.startsWith('/') || value.startsWith('//') || value.startsWith('/%')) return fallback
+    return `${url.pathname}${url.search}${url.hash}` || fallback
+  } catch {
+    return fallback
   }
-  return auth
 }
 
-export async function signUp(email: string, password: string) {
-  const a = getClientAuth()
-  const cred = await createUserWithEmailAndPassword(a, email, password)
-  await sendEmailVerification(cred.user)
-  return cred.user
-}
-
-export async function signIn(email: string, password: string) {
-  const a = getClientAuth()
-  const cred = await signInWithEmailAndPassword(a, email, password)
-  return cred.user
-}
-
-export async function requestEmailVerification() {
-  const a = getClientAuth()
-  const user = a.currentUser
-  if (!user) throw new Error('Not signed in')
-  await sendEmailVerification(user)
-}
-
-export async function requestPasswordReset(email: string) {
-  const a = getClientAuth()
-  await sendPasswordResetEmail(a, email, {
-    url: `${typeof window !== 'undefined' ? window.location.origin : ''}/verify`,
-    handleCodeInApp: false,
+async function call<T>(path: string, body?: unknown, method = 'POST'): Promise<T> {
+  const res = await fetch(path, {
+    method,
+    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    credentials: 'same-origin',
   })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data.error ?? `Request failed (${res.status})`)
+  return data as T
 }
 
-export async function verifyEmailCode(oobCode: string) {
-  const a = getClientAuth()
-  await applyActionCode(a, oobCode)
+export async function signUp(email: string, password: string, extra: { firstName?: string; lastName?: string; phone?: string } = {}): Promise<AuthUser> {
+  const data = await call<{ user: AuthUser; devVerificationToken?: string }>('/api/auth/register', { email, password, ...extra })
+  // Local/dev transports have no email provider: auto-verify when the server
+  // returns the one-time token. In production the token is emailed instead.
+  if (data.devVerificationToken) {
+    await verifyEmailCode(data.devVerificationToken)
+    data.user.emailVerified = true
+  }
+  return data.user
 }
 
-export async function resetPasswordConfirm(oobCode: string, newPassword: string) {
-  const a = getClientAuth()
-  await confirmPasswordReset(a, oobCode, newPassword)
+export async function signIn(email: string, password: string, remember = false): Promise<AuthUser> {
+  const data = await call<{ user: AuthUser }>('/api/auth/login', { email, password, remember })
+  return data.user
 }
 
+export async function requestEmailVerification(): Promise<{ devVerificationToken?: string }> {
+  return call<{ ok: boolean; devVerificationToken?: string }>('/api/auth/resend-verification', {})
+}
+
+export async function requestPasswordReset(email: string): Promise<{ devResetToken?: string }> {
+  return call<{ ok: boolean; devResetToken?: string }>('/api/auth/request-reset', { email })
+}
+
+export async function verifyEmailCode(token: string): Promise<void> {
+  await call('/api/auth/verify-email', { token })
+}
+
+export async function resetPasswordConfirm(token: string, newPassword: string): Promise<void> {
+  await call('/api/auth/reset-password', { token, password: newPassword })
+}
+
+export async function changePassword(currentPassword: string, newPassword: string): Promise<void> {
+  await call('/api/auth/change-password', { currentPassword, newPassword })
+}
+
+export async function changeEmail(newEmail: string): Promise<void> {
+  await call('/api/auth/profile', { email: newEmail }, 'PATCH')
+}
+
+export async function updateDisplayName(firstName: string, lastName: string): Promise<void> {
+  await call('/api/auth/profile', { firstName, lastName }, 'PATCH')
+}
+
+export async function signOut(): Promise<void> {
+  await call('/api/auth/logout', {})
+}
+
+/** Deprecated no-op kept for older callers; the session cookie is set by /api/auth/login. */
 export async function getIdToken(): Promise<string | null> {
-  const a = getClientAuth()
-  const user = a.currentUser
-  if (!user) return null
-  return user.getIdToken()
-}
-
-export async function signOut() {
-  const a = getClientAuth()
-  await a.signOut()
-}
-
-// ---- Account settings (M3) ----
-import {
-  updateProfile,
-  updateEmail,
-  updatePassword,
-  reauthenticateWithCredential,
-  EmailAuthProvider,
-} from 'firebase/auth'
-
-export async function updateDisplayName(firstName: string, lastName: string) {
-  const a = getClientAuth()
-  const user = a.currentUser
-  if (!user) throw new Error('Not signed in')
-  await updateProfile(user, { displayName: `${firstName} ${lastName}`.trim() })
-}
-
-async function reauth(currentPassword: string) {
-  const a = getClientAuth()
-  const user = a.currentUser
-  if (!user || !user.email) throw new Error('Not signed in')
-  const cred = EmailAuthProvider.credential(user.email, currentPassword)
-  await reauthenticateWithCredential(user, cred)
-  return user
-}
-
-export async function changeEmail(currentPassword: string, newEmail: string) {
-  const user = await reauth(currentPassword)
-  await updateEmail(user, newEmail)
-  await sendEmailVerification(user)
-}
-
-export async function changePassword(currentPassword: string, newPassword: string) {
-  const user = await reauth(currentPassword)
-  await updatePassword(user, newPassword)
+  return null
 }

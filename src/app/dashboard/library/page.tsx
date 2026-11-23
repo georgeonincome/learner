@@ -4,7 +4,8 @@ import { getCurrentUserId } from '@/lib/session'
 import { query } from '@/lib/turso'
 import { listBooks, parseJson } from '@/lib/content'
 import { hasBookAccess } from '@/lib/access'
-import { AppSurface } from '@/components/layout/AppSurface'
+import { listBookProgress, bookPercent } from '@/lib/books'
+import { DashboardShell } from '../_components/DashboardShell'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'My Library — SavvyPro', description: 'Books and digital products you own.' }
@@ -26,39 +27,39 @@ export default async function LibraryPage() {
     }
   }
 
-  return (
-    <AppSurface>
-      <main className="py-10 md:py-16 px-2 sm:px-4">
-        <div className="mx-auto max-w-[1264px]">
-          <nav className="flex items-center gap-2 mb-6 text-sm">
-            <Link href="/dashboard" className="no-underline text-[var(--color-text-secondary)]">Dashboard</Link>
-            <span className="text-[var(--color-text-muted)]">/</span>
-            <span className="text-[var(--color-text-primary)] font-medium">My library</span>
-          </nav>
-          <h1 className="font-heading font-bold text-2xl mb-2 text-[var(--color-text-primary)]">My Library</h1>
-          <p className="text-sm mb-8 text-[var(--color-text-secondary)]">Every book and digital product you have access to.</p>
+  const ownedRows = await Promise.all(
+    owned.map(async (book) => ({ book, progress: await listBookProgress(uid, book.id) })),
+  )
 
-          {owned.length === 0 ? (
-            <div className="text-center py-20 rounded-xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface)]">
-              <p className="text-sm text-[var(--color-text-muted)] mb-4">Your library is empty. Claim a free book to get started.</p>
-              <Link href="/books" className="no-underline inline-block rounded-[10px] bg-[var(--color-cta)] px-5 py-2.5 text-sm font-semibold text-[var(--color-cta-text)]">Browse books</Link>
-            </div>
-          ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {owned.map((book) => {
-                const chapters = parseJson<{ title: string }[]>(book.chapters, [])
-                return (
-                  <Link key={book.id} href={`/read/${book.slug}`} className="no-underline block rounded-xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-5 hover:border-[var(--color-primary)] transition-colors">
-                    <p className="text-xs uppercase tracking-wide text-[var(--color-text-muted)] mb-1">{book.format}</p>
-                    <h2 className="font-heading font-bold text-base mb-1 text-[var(--color-text-primary)]">{book.title}</h2>
-                    <p className="text-xs text-[var(--color-text-secondary)]">{book.author} · {chapters.length} chapters</p>
-                  </Link>
-                )
-              })}
-            </div>
-          )}
+  return (
+    <DashboardShell active={null} contentClassName="p-7">
+      <h1 className="mb-2 text-[22px] font-bold text-[#111]">My Library</h1>
+      <p className="mb-7 text-[13px] text-[#6b7280]">Every book and digital product you have access to.</p>
+
+      {owned.length === 0 ? (
+        <div className="rounded-[10px] border border-[#e6e6e6] py-16 text-center">
+          <p className="mb-4 text-[13px] text-[#6b7280]">Your library is empty. Claim a free book to get started.</p>
+          <Link href="/books" className="no-underline inline-block rounded-[6px] bg-[#6662ff] px-5 py-2.5 text-[13px] font-medium text-white">Browse books</Link>
         </div>
-      </main>
-    </AppSurface>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {ownedRows.map(({ book, progress }) => {
+            const chapters = parseJson<{ title: string }[]>(book.chapters, [])
+            const percent = bookPercent(progress, chapters.length)
+            return (
+              <Link key={book.id} href={`/student/books/${book.slug}/read`} className="no-underline block rounded-[10px] border border-[#e6e6e6] bg-white p-5 transition-colors hover:border-[#6662ff]">
+                <p className="mb-1 text-[11px] uppercase tracking-wide text-[#9ca3af]">{book.format}</p>
+                <h2 className="mb-1 text-[15px] font-bold text-[#111]">{book.title}</h2>
+                <p className="text-[12px] text-[#6b7280]">{book.author} · {chapters.length} chapters</p>
+                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#e6e6e6]">
+                  <div className="h-full bg-[#6662ff]" style={{ width: `${percent}%` }} />
+                </div>
+                <p className="mt-1.5 text-[11px] text-[#6b7280]">{percent}% read · Continue reading →</p>
+              </Link>
+            )
+          })}
+        </div>
+      )}
+    </DashboardShell>
   )
 }
