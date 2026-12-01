@@ -32,7 +32,7 @@ export function CoursesGrid({ cards }: { cards: MyCourseCard[] }) {
             value={query}
             onChange={(e) => { setQuery(e.target.value); setPage(1) }}
             placeholder="Search Course"
-            className="h-[45px] w-full rounded-[8px] border border-[#d9d9e0] bg-[#fafafa] px-4 text-[14px] text-[#212529] outline-none placeholder:text-[#9ca3af] focus:border-[#6662ff]"
+            className="h-[45px] w-full rounded-[8px] border border-[#d9d9e0] bg-[#fafafa] px-4 text-[14px] text-[var(--color-text-on-light)] outline-none placeholder:text-[#9ca3af] focus:border-[#6662ff]"
           />
         </label>
       </div>
@@ -58,7 +58,7 @@ export function CoursesGrid({ cards }: { cards: MyCourseCard[] }) {
               <div className="border-t border-[#e8e8eb] px-4 py-4 text-center">
                 <Link
                   href={course.watchHref}
-                  className="inline-flex h-[38px] min-w-[102px] items-center justify-center rounded-[6px] border border-[#212529] px-4 text-[14px] text-[#212529] no-underline transition-colors hover:bg-[#f5f5f5]"
+                  className="inline-flex h-[38px] min-w-[102px] items-center justify-center rounded-[6px] border border-[var(--color-text-on-light)] px-4 text-[14px] text-[var(--color-text-on-light)] no-underline transition-colors hover:bg-[#f5f5f5]"
                 >
                   Watch
                 </Link>

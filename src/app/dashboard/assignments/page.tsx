@@ -61,7 +61,7 @@ export default async function AssignmentsPage() {
               <article key={s.id} className="rounded-[10px] border border-[#e6e6e6] bg-white p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-[15px] font-semibold text-[#212529]">{lesson?.title || `Lesson #${s.lesson_id}`}</h2>
+                    <h2 className="text-[15px] font-semibold text-[var(--color-text-on-light)]">{lesson?.title || `Lesson #${s.lesson_id}`}</h2>
                     <p className="text-[12px] text-[#6b7280]">
                       {course?.title || (lesson ? `Course #${lesson.course_id}` : 'Course unavailable')}
                       {' · '}Attempt #{s.attempt}
@@ -76,18 +76,18 @@ export default async function AssignmentsPage() {
                   </div>
                 </div>
 
-                <p className="mt-3 whitespace-pre-line text-[13px] leading-6 text-[#212529]">{s.text || '—'}</p>
+                <p className="mt-3 whitespace-pre-line text-[13px] leading-6 text-[var(--color-text-on-light)]">{s.text || '—'}</p>
 
                 <div className="mt-4 grid gap-3 border-t border-[#ececef] pt-4 sm:grid-cols-2">
                   <div>
                     <p className="text-[12px] font-semibold text-[#4b5563]">Grade</p>
-                    <p className="text-[14px] text-[#212529]">
+                    <p className="text-[14px] text-[var(--color-text-on-light)]">
                       {released ? (s.grade == null ? 'Not graded' : s.grade) : 'Pending release'}
                     </p>
                   </div>
                   <div>
                     <p className="text-[12px] font-semibold text-[#4b5563]">Feedback</p>
-                    <p className="whitespace-pre-line text-[13px] text-[#212529]">
+                    <p className="whitespace-pre-line text-[13px] text-[var(--color-text-on-light)]">
                       {released ? (s.feedback || 'No feedback provided') : 'Pending release'}
                     </p>
                   </div>

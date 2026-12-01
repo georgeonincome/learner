@@ -20,7 +20,7 @@ export default async function CertificatesPage() {
 
       <div className="overflow-hidden rounded-[6px] border border-[#ececef]">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] border-collapse text-left text-[14px] text-[#212529]">
+          <table className="w-full min-w-[720px] border-collapse text-left text-[14px] text-[var(--color-text-on-light)]">
             <thead className="bg-[#f8f8fa] text-[#4b5563]">
               <tr>
                 {['ID', 'Course', 'Enrolled Date', 'Completion Date', 'Action', 'Social Share'].map((h) => (
@@ -61,7 +61,7 @@ export default async function CertificatesPage() {
         <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#ececef] bg-[#f8f8fa] px-5 py-4">
           <span className="text-[12px] text-[#4b5563]">0-{certificates.length} of {certificates.length} table</span>
           <button type="button" disabled aria-label="Previous page" className="flex h-[32px] w-[32px] items-center justify-center rounded-[5px] border border-[#d9d9e0] bg-white text-[#9ca3af]">‹</button>
-          <button type="button" aria-current="page" className="h-[32px] w-[32px] rounded-[5px] border border-[#d9d9e0] bg-white text-[13px] text-[#212529]">1</button>
+          <button type="button" aria-current="page" className="h-[32px] w-[32px] rounded-[5px] border border-[#d9d9e0] bg-white text-[13px] text-[var(--color-text-on-light)]">1</button>
           <button type="button" disabled aria-label="Next page" className="flex h-[32px] w-[32px] items-center justify-center rounded-[5px] border border-[#d9d9e0] bg-white text-[#9ca3af]">›</button>
         </div>
       </div>

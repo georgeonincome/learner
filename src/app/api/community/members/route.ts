@@ -25,7 +25,9 @@ function joinErrorResponse(result: Extract<JoinResult, { ok: false }>) {
 /** Session-scoped membership list (optionally scoped to one space for join UI). */
 export async function GET(req: Request) {
   const user = await getSessionUser()
-  if (!user) return NextResponse.json({ error: 'Sign in required' }, { status: 401 })
+  // Anonymous visitors have no membership data; a neutral payload avoids
+  // expected 401 console errors on public community pages.
+  if (!user) return NextResponse.json({ signedIn: false, memberships: [] })
 
   const raw = new URL(req.url).searchParams.get('spaceId')
   const parsedSpaceId = raw === null ? null : spaceIdSchema.safeParse(raw)

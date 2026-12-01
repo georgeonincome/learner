@@ -1,4 +1,4 @@
-import { TemplatePage } from '@/components/templates/TemplatePage'
+import { PublicShell } from '@/components/site/PublicShell'
 import { AuthShell } from '@/components/auth/AuthShell'
 import LoginForm from '@/components/auth/LoginForm'
 import { buildMetadata } from '@/lib/seo'
@@ -33,10 +33,10 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 
 export default function Page() {
   return (
-    <TemplatePage slug="signin">
+    <PublicShell page="signin">
       <AuthShell title="Welcome Back">
         <LoginForm />
       </AuthShell>
-    </TemplatePage>
+    </PublicShell>
   )
 }

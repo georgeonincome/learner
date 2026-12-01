@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import brand from '@/content/brand.json'
 import { buildMetadata } from '@/lib/seo'
-import { loadPageBlocks } from '@/lib/pageblocks/load'
 import referenceSeo from '@/content/reference-seo.json'
 
 /**
@@ -29,10 +28,9 @@ export function pageMeta(slug: string, fallback?: string): Metadata {
     .replace(/[-_]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-  const record = loadPageBlocks(slug)
   const seo = (referenceSeo as Record<string, ReferenceSeo>)[slug]
 
-  const referenceTitle = seo?.title || seo?.ogTitle || record?.title || ''
+  const referenceTitle = seo?.title || seo?.ogTitle || ''
   const title = referenceTitle || human.charAt(0).toUpperCase() + human.slice(1)
   const description =
     seo?.description ||
@@ -42,7 +40,7 @@ export function pageMeta(slug: string, fallback?: string): Metadata {
   return buildMetadata({
     title,
     description,
-    path: `/${slug}`,
+    path: slug === 'home' ? '/' : `/${slug}`,
     ogImage: seo?.ogImage || undefined,
     canonical: seo?.canonical || undefined,
     noIndex: /noindex/i.test(seo?.robots || ''),

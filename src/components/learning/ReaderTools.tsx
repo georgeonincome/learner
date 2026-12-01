@@ -115,12 +115,12 @@ export function ReaderTools({
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center gap-2 rounded-md border border-[#d1d7dc] bg-[#f7f9fa] p-2 text-[12px]">
-        <button type="button" onClick={bookmark} className="rounded border border-[#caccd6] bg-white px-2 py-1 text-[#212529] hover:border-[#6662ff]">☆ Bookmark</button>
-        <button type="button" onClick={() => setPanel(panel === 'bookmarks' ? null : 'bookmarks')} className="rounded border border-[#caccd6] bg-white px-2 py-1 text-[#212529] hover:border-[#6662ff]">Bookmarks ({bookmarks.length})</button>
-        <button type="button" onClick={() => setPanel(panel === 'highlights' ? null : 'highlights')} className="rounded border border-[#caccd6] bg-white px-2 py-1 text-[#212529] hover:border-[#6662ff]">Highlights ({highlights.length})</button>
-        <button type="button" onClick={() => setPanel(panel === 'notes' ? null : 'notes')} className="rounded border border-[#caccd6] bg-white px-2 py-1 text-[#212529] hover:border-[#6662ff]">Notes ({notes.length})</button>
-        <span className="mx-1 h-4 w-px bg-[#caccd6]" />
+      <div className="mb-4 flex flex-wrap items-center gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-light-gray)] p-2 text-[12px]">
+        <button type="button" onClick={bookmark} className="rounded border border-[var(--color-border)] bg-white px-2 py-1 text-[var(--color-text-on-light)] hover:border-[var(--color-primary)]">☆ Bookmark</button>
+        <button type="button" onClick={() => setPanel(panel === 'bookmarks' ? null : 'bookmarks')} className="rounded border border-[var(--color-border)] bg-white px-2 py-1 text-[var(--color-text-on-light)] hover:border-[var(--color-primary)]">Bookmarks ({bookmarks.length})</button>
+        <button type="button" onClick={() => setPanel(panel === 'highlights' ? null : 'highlights')} className="rounded border border-[var(--color-border)] bg-white px-2 py-1 text-[var(--color-text-on-light)] hover:border-[var(--color-primary)]">Highlights ({highlights.length})</button>
+        <button type="button" onClick={() => setPanel(panel === 'notes' ? null : 'notes')} className="rounded border border-[var(--color-border)] bg-white px-2 py-1 text-[var(--color-text-on-light)] hover:border-[var(--color-primary)]">Notes ({notes.length})</button>
+        <span className="mx-1 h-4 w-px bg-[var(--color-border)]" />
         <label className="flex items-center gap-1 text-[#5b6475]">A
           <input type="range" min={12} max={28} value={prefs.font_size} onChange={(e) => updatePrefs({ font_size: Number(e.target.value) })} className="w-20" />
         </label>
@@ -130,7 +130,7 @@ export function ReaderTools({
         <label className="flex items-center gap-1 text-[#5b6475]">Spacing
           <input type="range" min={1.3} max={2.6} step={0.1} value={prefs.line_height} onChange={(e) => updatePrefs({ line_height: Number(e.target.value) })} className="w-20" />
         </label>
-        <button type="button" onClick={() => updatePrefs({ theme: dark ? 'light' : 'dark' })} className="rounded border border-[#caccd6] bg-white px-2 py-1 text-[#212529] hover:border-[#6662ff]">{dark ? '☀ Light' : '☾ Dark'}</button>
+        <button type="button" onClick={() => updatePrefs({ theme: dark ? 'light' : 'dark' })} className="rounded border border-[var(--color-border)] bg-white px-2 py-1 text-[var(--color-text-on-light)] hover:border-[var(--color-primary)]">{dark ? '☀ Light' : '☾ Dark'}</button>
         {message ? <span className="text-[#0a7a42]" role="status">{message}</span> : null}
       </div>
 
@@ -139,12 +139,12 @@ export function ReaderTools({
       ) : null}
 
       {panel ? (
-        <aside className="mb-5 rounded-md border border-[#d1d7dc] bg-[#f7f9fa] p-3 text-[13px]">
+        <aside className="mb-5 rounded-md border border-[var(--color-border)] bg-[var(--color-light-gray)] p-3 text-[13px]">
           {panel === 'bookmarks' ? (
             <>
-              <h3 className="font-semibold text-[#212529] mb-2">Your bookmarks</h3>
+              <h3 className="font-semibold text-[var(--color-text-on-light)] mb-2">Your bookmarks</h3>
               {bookmarks.length ? bookmarks.map((b) => (
-                <div key={b.id} className="flex items-center justify-between border-t border-[#d1d7dc] py-1.5">
+                <div key={b.id} className="flex items-center justify-between border-t border-[var(--color-border)] py-1.5">
                   <span>{b.label || `Chapter ${b.chapter_index + 1}`}</span>
                   <button type="button" onClick={async () => { await fetch(`/api/reading/bookmarks?id=${b.id}`, { method: 'DELETE' }); await load() }} className="text-[#e93136]">Remove</button>
                 </div>
@@ -152,9 +152,9 @@ export function ReaderTools({
             </>
           ) : panel === 'highlights' ? (
             <>
-              <h3 className="font-semibold text-[#212529] mb-2">Your highlights</h3>
+              <h3 className="font-semibold text-[var(--color-text-on-light)] mb-2">Your highlights</h3>
               {highlights.length ? highlights.map((h) => (
-                <div key={h.id} className="border-t border-[#d1d7dc] py-1.5">
+                <div key={h.id} className="border-t border-[var(--color-border)] py-1.5">
                   <p className="bg-[#fff2a8] px-2 py-1 text-[#5b4b00]">“{h.text}”</p>
                   <p className="mt-1 text-[11px] text-[#6b7280]">Chapter {h.chapter_index + 1}</p>
                   <button type="button" onClick={async () => { await fetch(`/api/reading/highlights?id=${h.id}`, { method: 'DELETE' }); await load() }} className="text-[11px] text-[#e93136]">Remove</button>
@@ -163,12 +163,12 @@ export function ReaderTools({
             </>
           ) : (
             <>
-              <h3 className="font-semibold text-[#212529] mb-2">Your notes</h3>
-              <textarea value={noteText} onChange={(e) => setNoteText(e.target.value)} rows={2} placeholder="Write a note about this chapter…" className="mb-2 w-full rounded border border-[#caccd6] px-2 py-1.5 text-[#212529]" />
-              <button type="button" onClick={saveNote} className="rounded bg-[#6662ff] px-3 py-1 text-[12px] font-semibold text-white">Save note</button>
+              <h3 className="font-semibold text-[var(--color-text-on-light)] mb-2">Your notes</h3>
+              <textarea value={noteText} onChange={(e) => setNoteText(e.target.value)} rows={2} placeholder="Write a note about this chapter…" className="mb-2 w-full rounded border border-[var(--color-border)] px-2 py-1.5 text-[var(--color-text-on-light)]" />
+              <button type="button" onClick={saveNote} className="rounded bg-[var(--color-primary)] px-3 py-1 text-[12px] font-semibold text-white">Save note</button>
               {notes.map((n) => (
-                <div key={n.id} className="mt-2 border-t border-[#d1d7dc] py-1.5">
-                  <p className="text-[#212529]">{n.content}</p>
+                <div key={n.id} className="mt-2 border-t border-[var(--color-border)] py-1.5">
+                  <p className="text-[var(--color-text-on-light)]">{n.content}</p>
                   <button type="button" onClick={async () => { await fetch(`/api/reading/notes?id=${n.id}`, { method: 'DELETE' }); await load() }} className="text-[11px] text-[#e93136]">Delete</button>
                 </div>
               ))}
@@ -185,7 +185,7 @@ export function ReaderTools({
           // Never force a 760px column inside a 344px mobile content area.
           maxWidth: `min(${prefs.reading_width}px, 100%)`,
           backgroundColor: dark ? '#0e1320' : undefined,
-          color: dark ? '#e5e7eb' : undefined,
+          color: dark ? 'var(--color-border)' : undefined,
           padding: dark ? 16 : undefined,
           borderRadius: dark ? 8 : undefined,
         }}

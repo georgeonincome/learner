@@ -1,5 +1,5 @@
 import { pageMeta } from '@/lib/page-metadata'
-import { TemplatePage } from '@/components/templates/TemplatePage'
+import { PublicShell } from '@/components/site/PublicShell'
 export const revalidate = 3600
 
 export async function generateMetadata() {
@@ -7,5 +7,5 @@ export async function generateMetadata() {
 }
 
 export default function Page() {
-  return <TemplatePage slug="savvypro-home"></TemplatePage>
+  return <PublicShell page="savvypro-home"></PublicShell>
 }

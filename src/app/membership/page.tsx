@@ -1,9 +1,19 @@
+import type { Metadata } from 'next'
+import { InfoPage } from '@/components/site/InfoPage'
 import { pageMeta } from '@/lib/page-metadata'
-import { TemplatePage } from '@/components/templates/TemplatePage'
-// Interim: real captured membership content (removes the ReferenceLanding stub).
-// M7 replaces this with the CMS-driven tiers + purchase flow.
-export const metadata = pageMeta('membership', 'Membership')
+
+export const revalidate = 3600
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMeta("membership")
+}
 
 export default function Page() {
-  return <TemplatePage slug="membership" />
+  return (
+    <InfoPage
+      slug="membership"
+      title={"Membership Plans"}
+      description={"Membership plans unlock the full SavvyPro library, coaching and hands-on support. Browse the plans and choose the right level for you."}
+      action={{ label: "See courses", href: "/courses" }}
+    />
+  )
 }

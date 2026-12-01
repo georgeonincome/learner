@@ -1,5 +1,5 @@
 import { CartPanel } from '@/components/commerce/CartPanel'
-import { TemplatePage } from '@/components/templates/TemplatePage'
+import { PublicShell } from '@/components/site/PublicShell'
 import { CONTAINER } from '@/lib/layout'
 
 export const dynamic = 'force-dynamic'
@@ -7,8 +7,8 @@ export const metadata = { title: 'Your cart — SavvyPro', description: 'Review 
 
 export default function CartPage() {
   return (
-    <TemplatePage slug="cart">
-      <section className="min-h-[calc(100vh-72px)] bg-white py-8">
+    <PublicShell page="cart">
+      <section className="min-h-[calc(100vh-75px)] bg-white py-8">
         <div className={`${CONTAINER}`}>
           <div className="mb-6 flex items-center gap-3 text-[#101b2f]">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -20,6 +20,6 @@ export default function CartPage() {
           <CartPanel />
         </div>
       </section>
-    </TemplatePage>
+    </PublicShell>
   )
 }

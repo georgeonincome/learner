@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getCourse, getBook, getProgram, getPrices } from '@/lib/content'
 import { CheckoutPanel } from '@/components/commerce/CheckoutPanel'
-import { TemplatePage } from '@/components/templates/TemplatePage'
+import { PublicShell } from '@/components/site/PublicShell'
 
 export const dynamic = 'force-dynamic'
 
@@ -53,10 +53,10 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
 
   if (!item) {
     return (
-      <TemplatePage slug="checkout">
-        <div className="flex min-h-[calc(100vh-72px)] items-center justify-center bg-[#f8f8f8] px-4">
+      <PublicShell page="checkout">
+        <div className="flex min-h-[calc(100vh-75px)] items-center justify-center bg-[#f8f8f8] px-4">
           <div className="mx-auto max-w-lg text-center">
-            <h1 className="font-heading text-2xl font-bold text-[#212529]">We couldn&apos;t find that item</h1>
+            <h1 className="font-heading text-2xl font-bold text-[var(--color-text-on-light)]">We couldn&apos;t find that item</h1>
             <p className="mt-3 text-sm text-[#5b6475]">
               {ref
                 ? <>Product <span className="font-mono font-semibold text-[#323362]">{ref}</span> is not in the catalogue yet. Choose another item below.</>
@@ -68,7 +68,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             </div>
           </div>
         </div>
-      </TemplatePage>
+      </PublicShell>
     )
   }
 
@@ -83,7 +83,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
   const free = !defaultPrice || amount <= 0 || defaultPrice.priceType === 'FREE'
 
   return (
-    <TemplatePage slug="checkout">
+    <PublicShell page="checkout">
       <CheckoutPanel
         entityType={item.entityType}
         entityId={item.id}
@@ -92,6 +92,6 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
         description={item.description}
         free={free}
       />
-    </TemplatePage>
+    </PublicShell>
   )
 }

@@ -41,7 +41,7 @@ export default async function ReadingProgressPage() {
       <p className="mb-7 text-[13px] text-[#6b7280]">Resume a book, or revisit your bookmarks, highlights and notes.</p>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-[16px] font-semibold text-[#212529]">My books</h2>
+        <h2 className="mb-3 text-[16px] font-semibold text-[var(--color-text-on-light)]">My books</h2>
         {active.length === 0 ? (
           <p className="text-[13px] text-[#6b7280]">You have not started a book yet. <Link className="text-[#6662ff] no-underline" href="/dashboard/library">Open your library →</Link></p>
         ) : (
@@ -80,7 +80,7 @@ export default async function ReadingProgressPage() {
 
       {history.length ? (
         <section className="mt-8">
-          <h2 className="mb-3 text-[16px] font-semibold text-[#212529]">Recent reading</h2>
+          <h2 className="mb-3 text-[16px] font-semibold text-[var(--color-text-on-light)]">Recent reading</h2>
           <div className="rounded-[10px] border border-[#e6e6e6] bg-white p-4 text-[12px] text-[#4b5563]">
             {history.map((h: any, i: number) => <p key={i} className="border-b border-[#eee] py-1.5">Book #{h.book_id} · chapter {(h.chapter_index ?? 0) + 1} · {h.created_at}</p>)}
           </div>

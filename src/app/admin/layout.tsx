@@ -1,48 +1,23 @@
 import Link from 'next/link'
 import { getAdminIdentity } from '@/lib/admin-guard'
-import { CONTAINER } from '@/lib/layout'
+import { getSessionUser } from '@/lib/session'
+import { AdminShell } from '@/components/admin/AdminShell'
 
 export const dynamic = 'force-dynamic'
 
-const navItems = [
-  { label: 'Overview', href: '/admin' },
-  { label: 'Courses', href: '/admin/courses' },
-  { label: 'Lessons', href: '/admin/lessons' },
-  { label: 'Assignments', href: '/admin/assignments' },
-  { label: 'Blog posts', href: '/admin/posts' },
-  { label: 'Books', href: '/admin/books' },
-  { label: 'Communities', href: '/admin/community' },
-  { label: 'Pages', href: '/admin/pages' },
-  { label: 'Testimonials', href: '/admin/testimonials' },
-  { label: 'Media', href: '/admin/media' },
-  { label: 'Users', href: '/admin/users' },
-  { label: 'Roles & permissions', href: '/admin/roles' },
-  { label: 'Orders', href: '/admin/orders' },
-  { label: 'Memberships', href: '/admin/memberships' },
-  { label: 'Notifications', href: '/admin/notifications' },
-  { label: 'Audit log', href: '/admin/audit' },
-  { label: 'Support', href: '/admin/support' },
-  { label: 'Settings', href: '/admin/settings' },
-]
-
-export default async function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const identity = await getAdminIdentity()
 
   if (!identity) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="text-center">
-          <h1 className="font-heading font-bold text-2xl text-text-primary mb-2">
-            Access denied
-          </h1>
-          <p className="text-text-secondary mb-4">
-            You need an admin or teacher account to view this area.
+      <div className="flex min-h-screen items-center justify-center bg-[#f5f6fa] px-4">
+        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">🔒</div>
+          <h1 className="mt-4 font-heading text-xl font-bold text-slate-900">Access denied</h1>
+          <p className="mt-2 text-sm leading-6 text-slate-500">
+            You need an administrator or instructor account to open the console.
           </p>
-          <Link href="/login" className="no-underline text-primary font-medium">
+          <Link href="/login" className="mt-6 inline-flex rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white no-underline hover:bg-slate-700">
             Sign in →
           </Link>
         </div>
@@ -50,41 +25,10 @@ export default async function AdminLayout({
     )
   }
 
+  const session = await getSessionUser()
   return (
-    <div className="min-h-screen">
-      <div className="bg-hero border-b border-border-card">
-        <div className={`${CONTAINER} py-4 flex items-center justify-between`}>
-          <div>
-            <h1 className="font-heading font-bold text-xl text-text-primary">
-              SavvyPro Admin
-            </h1>
-            <p className="text-xs text-text-muted">
-              Signed in as {identity.uid} ({identity.role})
-              {identity.demo ? ' — demo mode' : ''}
-            </p>
-          </div>
-          <Link href="/dashboard" className="no-underline text-primary text-sm font-medium">
-            Back to site →
-          </Link>
-        </div>
-      </div>
-
-      <div className={`${CONTAINER} py-8 grid gap-8 lg:grid-cols-12`}>
-        <aside className="min-w-0 lg:col-span-3">
-          <nav className="flex flex-wrap lg:flex-col gap-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="no-underline px-3 py-2 rounded-lg text-sm text-text-secondary-on-light hover:bg-surface hover:text-primary"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </aside>
-        <main className="min-w-0 lg:col-span-9">{children}</main>
-      </div>
-    </div>
+    <AdminShell identity={{ uid: identity.uid, role: identity.role, email: session?.email || undefined }}>
+      {children}
+    </AdminShell>
   )
 }

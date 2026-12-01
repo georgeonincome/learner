@@ -51,7 +51,7 @@ export function LessonDiscussion({ lessonId }: { lessonId: string }) {
   return (
     <div className="p-4">
       <form onSubmit={post} className="mb-5">
-        <textarea rows={3} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Ask a question or share a thought about this lesson…" className="w-full rounded-lg border border-[#d1d7dc] bg-white px-3 py-2 text-[13px] text-[#212529]" />
+        <textarea rows={3} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Ask a question or share a thought about this lesson…" className="w-full rounded-lg border border-[var(--color-border)] bg-white px-3 py-2 text-[13px] text-[var(--color-text-on-light)]" />
         <button type="submit" className="mt-2 rounded-[10px] bg-[#6662ff] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#3a34df]">Post comment</button>
       </form>
       {error ? <p role="alert" className="mb-3 text-[12px] text-[#e93136]">{error}</p> : null}
@@ -62,7 +62,7 @@ export function LessonDiscussion({ lessonId }: { lessonId: string }) {
           {items.map((item) => (
             <li key={item.id} className="rounded-[8px] border border-[#e6e6e6] bg-white p-3">
               <p className="text-[11px] text-[#6b7280]">{item.author_name} · {new Date(item.created_at).toLocaleString()}</p>
-              <p className="mt-1 whitespace-pre-line text-[13px] text-[#212529]">{item.body}</p>
+              <p className="mt-1 whitespace-pre-line text-[13px] text-[var(--color-text-on-light)]">{item.body}</p>
               {item.auth_user_id === currentUid ? (
                 <button type="button" onClick={() => remove(item.id)} className="mt-2 text-[12px] text-[#e93136]">Delete</button>
               ) : null}

@@ -139,9 +139,11 @@ async function audit(actor: string, action: string, entity: Entity, id: string |
 export function revalidateEntity(entity: Entity, row: any) {
   const cfg = ENTITIES[entity]
   try {
-    for (const t of cfg.tag(row)) revalidateTag(t)
+    // Next.js 16 requires an explicit cache-life profile for tag revalidation.
+    // `{ expire: 0 }` invalidates immediately (equivalent to the old one-arg API).
+    for (const t of cfg.tag(row)) revalidateTag(t, { expire: 0 })
     for (const p of cfg.paths(row)) revalidatePath(p)
-    revalidateTag('sitemap')
+    revalidateTag('sitemap', { expire: 0 })
   } catch { /* revalidation is best-effort outside a request context */ }
 }
 

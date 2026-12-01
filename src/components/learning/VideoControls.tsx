@@ -37,7 +37,7 @@ export function VideoControls({
   const seekBy = (delta: number) => onSeek(Math.max(0, Math.min(max || currentTime + delta, currentTime + delta)))
 
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-b-lg border-t border-[#d1d7dc] bg-[#f7f9fa] px-3 py-2 text-[#212529]" aria-label="Media controls">
+    <div className="flex flex-wrap items-center gap-2 rounded-b-lg border-t border-[var(--color-border)] bg-[var(--color-light-gray)] px-3 py-2 text-[var(--color-text-on-light)]" aria-label="Media controls">
       <button type="button" onClick={onTogglePlay} aria-label={playing ? 'Pause' : 'Play'} className="rounded bg-[#6662ff] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#3a34df]">
         {playing ? '❚❚ Pause' : '▶ Play'}
       </button>

@@ -71,10 +71,10 @@ export default async function DashboardCoursePage({ params }: { params: Promise<
                     <div key={lesson.id} className="flex items-center justify-between rounded-[6px] border border-[#e6e6e6] bg-[#fafafa] p-2">
                       <div className="flex min-w-0 items-center gap-2">
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px]"
-                          style={{ background: done(lesson.id) ? '#6662ff' : '#fff', color: done(lesson.id) ? '#fff' : '#212529' }}>
+                          style={{ background: done(lesson.id) ? '#6662ff' : '#fff', color: done(lesson.id) ? '#fff' : 'var(--color-text-on-light)' }}>
                           {done(lesson.id) ? '✓' : i + 1}
                         </span>
-                        <span className="truncate text-[13px] text-[#212529]">{lesson.title}</span>
+                        <span className="truncate text-[13px] text-[var(--color-text-on-light)]">{lesson.title}</span>
                         <span className="shrink-0 text-[10px] uppercase text-[#9ca3af]">{TYPE_LABEL[lesson.lesson_type] ?? lesson.lesson_type}</span>
                       </div>
                       <Link href={`/student/courses/${course.id}/watch/${lesson.id}`}
@@ -91,7 +91,7 @@ export default async function DashboardCoursePage({ params }: { params: Promise<
               <h3 className="mb-3 text-[15px] font-bold text-[#111]">Progress</h3>
               <div className="mb-1 flex justify-between text-[12px]">
                 <span className="text-[#6b7280]">Overall</span>
-                <span className="text-[#212529]">{percent}%</span>
+                <span className="text-[var(--color-text-on-light)]">{percent}%</span>
               </div>
               <div className="h-2 w-full rounded-full bg-[#e6e6e6]">
                 <div className="h-2 rounded-full bg-[#6662ff]" style={{ width: `${percent}%` }} />

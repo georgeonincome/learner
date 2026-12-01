@@ -76,11 +76,11 @@ export default async function MarksheetPage() {
             </thead>
             <tbody>
               {rows.map((r, i) => (
-                <tr key={i} className="border-b border-[#f1f1f1]">
+                <tr key={i} className="border-b border-[var(--color-border)]">
                   <td className="p-3 text-[#4b5563]">{r.course}</td>
-                  <td className="p-3 text-[#212529]">{r.lesson}</td>
+                  <td className="p-3 text-[var(--color-text-on-light)]">{r.lesson}</td>
                   <td className="p-3 text-[#6b7280]">{r.type}</td>
-                  <td className="p-3 text-[#212529]">{r.result}</td>
+                  <td className="p-3 text-[var(--color-text-on-light)]">{r.result}</td>
                   <td className="p-3 text-[#4b5563]">{r.feedback || '—'}</td>
                 </tr>
               ))}

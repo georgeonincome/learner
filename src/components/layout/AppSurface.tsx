@@ -16,7 +16,7 @@ export function AppSurface({ children }: { children: React.ReactNode }) {
       style={{
         minHeight: '100vh',
         background: '#fafafa',
-        color: '#212529',
+        color: 'var(--color-text-on-light)',
       }}
     >
       <SiteHeaderServer />

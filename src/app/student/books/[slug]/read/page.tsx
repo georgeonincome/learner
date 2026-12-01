@@ -51,7 +51,7 @@ async function readableChapters(book: { slug: string; chapters: string }): Promi
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const book = await getBook(slug)
-  if (!book) return { title: 'Book not found' }
+  if (!book || book.status !== 'published') return { title: 'Book not found' }
   return { title: book.seo_title || `${book.title} — ${book.author}`, description: book.seo_description || book.description }
 }
 
@@ -66,7 +66,7 @@ export default async function BookWatchPage({
   const { slug } = await params
   const { chapter } = await searchParams
   const book = await getBook(slug)
-  if (!book) notFound()
+  if (!book || book.status !== 'published') notFound()
 
   const uid = await getCurrentUserId()
   if (!uid) redirect(`/signin?callbackUrl=/student/books/${book.slug}/read`)
@@ -90,7 +90,7 @@ export default async function BookWatchPage({
   const done = new Set(progress.filter((p) => p.completed === 1).map((p) => String(p.chapter_index)))
 
   return (
-    <div className="min-h-screen bg-white text-[#212529]">
+    <div className="min-h-screen bg-white text-[var(--color-text-on-light)]">
       <ReaderTopBar title={book.title} percent={percent} closeHref="/books" />
 
       <WatchSidebar
@@ -111,7 +111,7 @@ export default async function BookWatchPage({
       <main className="ml-0 min-h-screen bg-white pb-[74px] pt-[72px] xl:ml-[400px]">
         <div className="relative mx-auto max-w-[980px] px-[22px]">
           {/* Reference lesson title: bottom border, no grey chip. */}
-          <h1 className="mb-[10px] border-b border-[#d4d4d4] pb-2 text-[20px] font-semibold text-[#212529]">
+          <h1 className="mb-[10px] border-b border-[#d4d4d4] pb-2 text-[20px] font-semibold text-[var(--color-text-on-light)]">
             Chapter {current + 1}: {chapterRow.title}
           </h1>
           <ReaderTools bookId={book.id} chapterIndex={current}>
@@ -119,7 +119,7 @@ export default async function BookWatchPage({
               {chapterHtml ? (
                 <div className="lena-prose reader-prose" dangerouslySetInnerHTML={{ __html: chapterHtml }} />
               ) : chapterRow.body ? (
-                <p className="whitespace-pre-line text-[#212529]">{chapterRow.body}</p>
+                <p className="whitespace-pre-line text-[var(--color-text-on-light)]">{chapterRow.body}</p>
               ) : (
                 <p className="text-[#6b7280]">
                   This chapter has no text in the captured reference archive — only its title
@@ -138,15 +138,15 @@ export default async function BookWatchPage({
               <Link href={`/student/books/${book.slug}/read?chapter=${current + 1}`} className="text-[#6662ff] no-underline">Next chapter →</Link>
             ) : <span className="text-[#9ca3af]">End of book</span>}
           </nav>
-          <section className="mt-10 border-t border-[#d1d7dc] pt-6">
-            <h2 className="mb-2 text-[16px] font-semibold text-[#212529]">About this book</h2>
+          <section className="mt-10 border-t border-[var(--color-border)] pt-6">
+            <h2 className="mb-2 text-[16px] font-semibold text-[var(--color-text-on-light)]">About this book</h2>
             <p className="mb-6 text-[13px] leading-6 text-[#4b5563]">{book.description || 'No description has been provided.'}</p>
-            <h2 className="mb-2 text-[16px] font-semibold text-[#212529]">Discussion</h2>
+            <h2 className="mb-2 text-[16px] font-semibold text-[var(--color-text-on-light)]">Discussion</h2>
             <LessonDiscussion lessonId={`book-${book.id}-${current}`} />
           </section>
 
           {!access.allowed && lockedCount > 0 ? (
-            <div className="mt-8 rounded-lg border border-[#d1d7dc] bg-[#f7f9fa] p-5 text-center">
+            <div className="mt-8 rounded-lg border border-[var(--color-border)] bg-[var(--color-light-gray)] p-5 text-center">
               <p className="mb-4 text-sm text-[#4c4c4b]">{lockedCount} more chapters are in the full book.</p>
               <AddToCartButton entityType="book" entityId={book.id} className="mx-auto max-w-xs" />
             </div>

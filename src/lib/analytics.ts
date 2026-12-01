@@ -159,3 +159,38 @@ export async function getRevenueSeries(days = 14): Promise<RevenuePoint[]> {
     return []
   }
 }
+
+export interface RecentRegistration {
+  id: string
+  full_name: string | null
+  email: string | null
+  created_at: string
+}
+
+export async function getRecentRegistrations(limit = 6): Promise<RecentRegistration[]> {
+  try {
+    return await query<RecentRegistration>(
+      'SELECT id, full_name, email, created_at FROM users ORDER BY created_at DESC LIMIT ?',
+      [limit],
+    )
+  } catch {
+    return []
+  }
+}
+
+export interface ActivityPoint { day: string; enrollments: number; completions: number }
+
+export async function getLearningActivity(days = 14): Promise<ActivityPoint[]> {
+  const since = new Date(Date.now() - days * 86_400_000).toISOString()
+  try {
+    const rows = await query<{ day: string; enrollments: number; completions: number }>(
+      `SELECT substr(e.created_at,1,10) day, COUNT(DISTINCT e.id) enrollments,
+              (SELECT COUNT(*) FROM lesson_progress p WHERE p.completed = 1 AND substr(p.updated_at,1,10) = substr(e.created_at,1,10)) completions
+       FROM enrollments e WHERE e.created_at >= ? GROUP BY day ORDER BY day`,
+      [since],
+    )
+    return rows
+  } catch {
+    return []
+  }
+}

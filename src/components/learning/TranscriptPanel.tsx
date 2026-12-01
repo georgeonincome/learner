@@ -40,7 +40,7 @@ export function TranscriptPanel({
         <input
           type="search" value={query} onChange={(e) => setQuery(e.target.value)}
           placeholder="Search transcript" aria-label="Transcript search"
-          className="h-[41px] w-full rounded-[6px] border border-[#caccd6] bg-transparent px-3 text-[14px] text-[#212529] outline-none focus:border-[#6662ff]"
+          className="h-[41px] w-full rounded-[6px] border border-[#caccd6] bg-transparent px-3 text-[14px] text-[var(--color-text-on-light)] outline-none focus:border-[#6662ff]"
         />
         <label className="mt-2 flex items-center gap-2 text-[12px] text-[#5b6475]">
           <input type="checkbox" checked={autoScroll} onChange={(e) => setAutoScroll(e.target.checked)} /> Auto scroll
@@ -58,7 +58,7 @@ export function TranscriptPanel({
                 ref={active ? activeRef : undefined}
                 disabled={!canSeek}
                 onClick={() => onSeek(cue.start)}
-                className={`w-full rounded-[6px] px-2 py-1.5 text-left text-[13px] leading-snug ${active ? 'bg-[#e0dfff] text-[#212529]' : 'text-[#4b5563] hover:bg-[#f7f9fa]'} disabled:cursor-not-allowed disabled:opacity-60`}
+                className={`w-full rounded-[6px] px-2 py-1.5 text-left text-[13px] leading-snug ${active ? 'bg-[#e0dfff] text-[var(--color-text-on-light)]' : 'text-[#4b5563] hover:bg-[var(--color-light-gray)]'} disabled:cursor-not-allowed disabled:opacity-60`}
               >
                 <span className="mr-2 font-mono text-[11px] text-[#6662ff]">{formatTime(cue.start)}</span>
                 <span>{cue.text}</span>

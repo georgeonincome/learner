@@ -46,7 +46,7 @@ export function SearchCard({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={placeholder}
-            className="h-[45px] w-full rounded-[8px] border border-[#d9d9e0] bg-[#fafafa] px-4 text-[14px] text-[#212529] outline-none placeholder:text-[#9ca3af] focus:border-[#6662ff]"
+            className="h-[45px] w-full rounded-[8px] border border-[#d9d9e0] bg-[#fafafa] px-4 text-[14px] text-[var(--color-text-on-light)] outline-none placeholder:text-[#9ca3af] focus:border-[#6662ff]"
           />
         </label>
       </div>
@@ -57,11 +57,11 @@ export function SearchCard({
             <li key={row.id} className="flex items-center justify-between gap-4 py-4">
               <div>
                 {row.href ? (
-                  <Link href={row.href} className="text-[14px] font-medium text-[#212529] no-underline hover:text-[#6662ff]">
+                  <Link href={row.href} className="text-[14px] font-medium text-[var(--color-text-on-light)] no-underline hover:text-[#6662ff]">
                     {row.title}
                   </Link>
                 ) : (
-                  <p className="text-[14px] font-medium text-[#212529]">{row.title}</p>
+                  <p className="text-[14px] font-medium text-[var(--color-text-on-light)]">{row.title}</p>
                 )}
                 {row.subtitle ? <p className="mt-1 text-[12px] text-[#6b7280]">{row.subtitle}</p> : null}
               </div>
@@ -72,7 +72,7 @@ export function SearchCard({
           ))}
         </ul>
       ) : (
-        <p className="py-6 text-[14px] text-[#212529]">{empty}</p>
+        <p className="py-6 text-[14px] text-[var(--color-text-on-light)]">{empty}</p>
       )}
 
       {action ? (

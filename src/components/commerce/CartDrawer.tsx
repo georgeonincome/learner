@@ -148,7 +148,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
         tabIndex={-1}
         className="absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col bg-white shadow-2xl outline-none"
       >
-        <div className="flex h-[60px] shrink-0 items-center gap-3 border-b border-[#e5e7eb] px-5 text-[#101b2f]">
+        <div className="flex h-[60px] shrink-0 items-center gap-3 border-b border-[var(--color-border)] px-5 text-[#101b2f]">
           <button type="button" onClick={onClose} aria-label="Close cart" className="text-2xl font-normal leading-none">×</button>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
@@ -175,7 +175,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                   <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
                 </svg>
               </div>
-              <p className="text-[15px] font-bold text-[#212529]">Your cart is empty</p>
+              <p className="text-[15px] font-bold text-[var(--color-text-on-light)]">Your cart is empty</p>
               <p className="mt-2 text-[13px] text-[#8b8b93]">Add courses and books to get started.</p>
               <Link href="/courses" onClick={onClose} className="mt-8 inline-flex items-center justify-center rounded-[5px] border border-[#6662ff] bg-white px-6 py-2.5 text-[13px] font-medium text-[#6662ff] no-underline hover:bg-[#f5f5ff]">
                 Continue Browsing
@@ -193,7 +193,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                     )}
                   </Link>
                   <div className="min-w-0 flex-1">
-                    <Link href={item.href} onClick={onClose} className="line-clamp-2 text-[13px] font-semibold text-[#212529] no-underline hover:text-[#6662ff]">
+                    <Link href={item.href} onClick={onClose} className="line-clamp-2 text-[13px] font-semibold text-[var(--color-text-on-light)] no-underline hover:text-[#6662ff]">
                       {item.title}
                     </Link>
                     <p className="mt-0.5 text-[11px] capitalize text-[#8b8b93]">{item.productType}</p>
@@ -203,7 +203,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                     <div className="mt-2 flex items-center gap-2">
                       <div className="flex items-center rounded border border-[#d1d5db]">
                         <button type="button" aria-label="Decrease quantity" disabled={busyId !== null} onClick={() => changeQuantity(item, item.quantity - 1)} className="px-2 py-1 text-[13px] text-[#5b6475] hover:text-[#6662ff] disabled:opacity-50">−</button>
-                        <span className="min-w-5 text-center text-[12px] text-[#212529]">{item.quantity}</span>
+                        <span className="min-w-5 text-center text-[12px] text-[var(--color-text-on-light)]">{item.quantity}</span>
                         <button type="button" aria-label="Increase quantity" disabled={busyId !== null} onClick={() => changeQuantity(item, item.quantity + 1)} className="px-2 py-1 text-[13px] text-[#5b6475] hover:text-[#6662ff] disabled:opacity-50">+</button>
                       </div>
                       <button type="button" disabled={busyId !== null} onClick={() => remove(item)} className="ml-auto text-[11px] text-[#9ca3af] hover:text-red-600 disabled:opacity-50">Remove</button>
@@ -216,10 +216,10 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
         </div>
 
         {cart.items.length > 0 ? (
-          <div className="shrink-0 border-t border-[#e5e7eb] bg-white px-5 py-4">
+          <div className="shrink-0 border-t border-[var(--color-border)] bg-white px-5 py-4">
             <div className="mb-1 flex items-center justify-between text-[13px] text-[#5b6475]">
               <span>Subtotal ({cart.count} {cart.count === 1 ? 'item' : 'items'})</span>
-              <span className="font-semibold text-[#212529]">
+              <span className="font-semibold text-[var(--color-text-on-light)]">
                 {paidItems.length ? money(cart.subtotal, cart.currency) : 'FREE'}
               </span>
             </div>

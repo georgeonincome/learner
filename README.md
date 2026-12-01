@@ -4,9 +4,16 @@ A database-driven reconstruction of `savvypro.org`, built from the captured
 references in `web/clone/savvypro/_reference/` and the UI screenshots in
 `public/screenshots/`.
 
-**Stack:** Next.js 15 App Router · TypeScript · Tailwind CSS v4 · **Turso/libSQL
-as the only datastore** · first-party session auth · **Flutterwave payments**.
-No Firebase, Firestore, Material UI or Stripe.
+**Stack:** Next.js 16 App Router · React 19 · TypeScript · Tailwind CSS v4 ·
+**Turso/libSQL as the only datastore** · first-party session auth ·
+**Flutterwave payments**. No Firebase, Firestore, Material UI or Stripe.
+
+The public website is implemented as native Next.js pages with reusable React
+components in `src/components/site/*`. The earlier captured page-tree renderer
+(PageBlocks/TemplatePage) and its JSON trees have been removed; a one-time
+migration generator (`scripts/generate-native-pages.mts`) emitted checked-in
+JSX pages and a static stylesheet from the reference. `npm run build` fails if
+any retired reference-layer import reappears (`scripts/check-no-reference.mjs`).
 
 ## Quick start
 

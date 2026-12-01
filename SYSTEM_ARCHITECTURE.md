@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-SavvyPro is a **modular monolith**: one Next.js 15 App Router application serves
+SavvyPro is a **modular monolith**: one Next.js 16 App Router application serves
 the public website, admin panel, student portal, LMS, book reader, membership
 engine and blog CMS. All modules share **one Turso database** and **one
 first-party identity system**. There are no external identity or database
@@ -16,7 +16,7 @@ captured pages and `public/screenshots/` define the visual design.
 
 | Layer | Choice |
 |---|---|
-| Framework | Next.js 15 App Router + React 18 |
+| Framework | Next.js 16 App Router + React 19 |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 only (ESLint bans `@mui/*` / `@emotion/*`) |
 | Database | **Turso / libSQL (SQLite-compatible) — the sole datastore** |
@@ -26,6 +26,19 @@ captured pages and `public/screenshots/` define the visual design.
 | Media | Local driver / Cloudinary (optional) |
 | Email | Nodemailer + `email_log` outbox |
 | Tests | Vitest + Playwright |
+
+## 2.1 Public rendering architecture
+
+Every public route is a real `src/app/**/page.tsx` composing native components.
+`PublicShell` supplies the single reference header/footer; `src/components/site/*`
+holds the reusable primitives, marketing sections and DB-backed catalog grids.
+Captured reference page trees are **not** read at runtime: they were converted
+once into checked-in JSX by `scripts/generate-native-pages.mts`, with their
+per-device geometry emitted to the static `src/styles/generated-site.css`.
+The migration source lives in `scripts/migration-source/pages/` purely as
+provenance. The build guard `scripts/check-no-reference.mjs` rejects any
+reintroduction of `PageBlocks`, `TemplatePage`, captured JSON imports or legacy
+reference CSS.
 
 ## 3. Request lifecycle
 

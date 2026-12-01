@@ -64,9 +64,9 @@ export function VideoNotesPanel({
   return (
     <div className="flex h-full flex-col p-3">
       {canSeek ? (
-        <div className="mb-3 rounded-[6px] border border-[#e6e6e6] bg-[#f7f9fa] p-2">
+        <div className="mb-3 rounded-[6px] border border-[#e6e6e6] bg-[var(--color-light-gray)] p-2">
           <p className="mb-2 text-[11px] text-[#6b7280]">New note at {formatTime(currentTime)}</p>
-          <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a note at this moment…" className="w-full rounded border border-[#caccd6] bg-white px-2 py-1.5 text-[13px] text-[#212529]" />
+          <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a note at this moment…" className="w-full rounded border border-[#caccd6] bg-white px-2 py-1.5 text-[13px] text-[var(--color-text-on-light)]" />
           <button type="button" onClick={save} className="mt-2 rounded-[8px] bg-[#6662ff] px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-[#3a34df]">Save note</button>
         </div>
       ) : (
@@ -81,7 +81,7 @@ export function VideoNotesPanel({
             <li key={note.id} className="rounded-[6px] border border-[#e6e6e6] p-2">
               {editing === note.id ? (
                 <>
-                  <textarea rows={2} value={editText} onChange={(e) => setEditText(e.target.value)} className="w-full rounded border border-[#caccd6] px-2 py-1 text-[13px] text-[#212529]" />
+                  <textarea rows={2} value={editText} onChange={(e) => setEditText(e.target.value)} className="w-full rounded border border-[#caccd6] px-2 py-1 text-[13px] text-[var(--color-text-on-light)]" />
                   <div className="mt-1 flex gap-3 text-[12px]">
                     <button type="button" onClick={() => update(note.id)} className="text-[#6662ff]">Save</button>
                     <button type="button" onClick={() => setEditing(null)} className="text-[#6b7280]">Cancel</button>
@@ -89,7 +89,7 @@ export function VideoNotesPanel({
                 </>
               ) : (
                 <>
-                  <button type="button" disabled={!canSeek} onClick={() => onSeek(note.time_sec)} className="text-left text-[13px] text-[#212529] disabled:cursor-not-allowed">
+                  <button type="button" disabled={!canSeek} onClick={() => onSeek(note.time_sec)} className="text-left text-[13px] text-[var(--color-text-on-light)] disabled:cursor-not-allowed">
                     <span className="mr-2 font-mono text-[11px] text-[#6662ff]">{formatTime(note.time_sec)}</span>{note.text}
                   </button>
                   <div className="mt-1 flex gap-3 text-[12px]">

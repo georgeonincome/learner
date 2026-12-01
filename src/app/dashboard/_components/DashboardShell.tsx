@@ -114,7 +114,7 @@ export async function DashboardShell({
                     href={item.href}
                     aria-current={current ? 'page' : undefined}
                     className={`flex h-[44px] items-center px-5 text-[14px] no-underline transition-colors ${
-                      current ? 'bg-[#6662ff] font-semibold text-white' : 'text-[#212529] hover:bg-[#eceef5]'
+                      current ? 'bg-[#6662ff] font-semibold text-white' : 'text-[var(--color-text-on-light)] hover:bg-[#eceef5]'
                     }`}
                   >
                     {item.label}

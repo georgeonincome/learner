@@ -30,7 +30,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const n = await params
   const course = (await getCourse(n.slug)) ?? (await getCourse(n.id))
-  if (!course) return { title: 'Course not found' }
+  if (!course || course.status !== 'published') return { title: 'Course not found' }
   return buildMetadata({
     title: course.seo_title || course.title,
     description: course.seo_description || course.short_description || course.description.slice(0, 155),

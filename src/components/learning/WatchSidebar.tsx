@@ -30,7 +30,7 @@ interface Props {
 
 /**
  * Reference reader sidebar, transcribed from the captured watch stylesheet:
- * antd-style tabs, light chapter headers (#f7f9fa, 16px), timeline lesson rows
+ * antd-style tabs, light chapter headers (var(--color-light-gray), 16px), timeline lesson rows
  * (padding 12px 7px 12px 53px), green completion checks and a green progress
  * ring. Below 1280px the same panel becomes an off-canvas drawer.
  */
@@ -88,7 +88,7 @@ export function WatchSidebar({
           {notes.length === 0 ? <p>Your notes for this book will appear here.</p> : (
             <ul className="m-0 list-none space-y-2 p-0">
               {notes.map((n) => (
-                <li key={n.id} className="rounded-md border border-[#e5e7eb] p-2">
+                <li key={n.id} className="rounded-md border border-[var(--color-border)] p-2">
                   <p className="text-[11px] text-[#9ca3af]">Chapter {n.chapter_index + 1}</p>
                   <p>{n.content}</p>
                 </li>
@@ -106,7 +106,7 @@ export function WatchSidebar({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search lessons"
               aria-label="Search lessons"
-              className="h-[41px] w-full rounded-[6px] border border-[#caccd6] bg-transparent px-3 text-[15px] text-[#212529] outline-none focus:border-[#6662ff]"
+              className="h-[41px] w-full rounded-[6px] border border-[#caccd6] bg-transparent px-3 text-[15px] text-[var(--color-text-on-light)] outline-none focus:border-[#6662ff]"
             />
           </div>
 
@@ -121,7 +121,7 @@ export function WatchSidebar({
                   type="button"
                   onClick={() => setOpen((o) => ({ ...o, [chapter.id]: !expanded }))}
                   aria-expanded={expanded}
-                  className="flex min-h-[56px] w-full items-center gap-3 border-b border-[#d1d7dc] bg-[#f7f9fa] p-[16px] text-left text-[#212529] cursor-pointer"
+                  className="flex min-h-[56px] w-full items-center gap-3 border-b border-[var(--color-border)] bg-[var(--color-light-gray)] p-[16px] text-left text-[var(--color-text-on-light)] cursor-pointer"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4c4c4b" strokeWidth="1.6" aria-hidden>
                     <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z" />
@@ -130,9 +130,9 @@ export function WatchSidebar({
                   <span
                     aria-hidden
                     className="flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-white"
-                    style={{ background: `conic-gradient(#7ed321 ${chapter.lessons.length ? chapterDone / chapter.lessons.length * 360 : 0}deg, #d1d7dc 0deg)` }}
+                    style={{ background: `conic-gradient(#7ed321 ${chapter.lessons.length ? chapterDone / chapter.lessons.length * 360 : 0}deg, var(--color-border) 0deg)` }}
                   >
-                    <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#f7f9fa] text-[#4c4c4b]">
+                    <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[var(--color-light-gray)] text-[#4c4c4b]">
                       {chapterDone}/{chapter.lessons.length}
                     </span>
                   </span>
@@ -154,7 +154,7 @@ export function WatchSidebar({
                             href={hrefTemplate ? hrefTemplate.replace('{id}', String(lesson.id)) : `${basePath}/${courseId}/watch/${lesson.id}`}
                             onClick={() => setDrawer(false)}
                             aria-current={active ? 'page' : undefined}
-                            className={`relative flex min-h-[64px] items-start rounded-[6px] py-[12px] pl-[53px] pr-[7px] text-[13px] leading-snug no-underline transition-colors hover:bg-[#f7f9fa] ${active ? 'bg-[#d1d7dc]' : ''}`}
+                            className={`relative flex min-h-[64px] items-start rounded-[6px] py-[12px] pl-[53px] pr-[7px] text-[13px] leading-snug no-underline transition-colors hover:bg-[var(--color-light-gray)] ${active ? 'bg-[var(--color-border)]' : ''}`}
                           >
                             <span className={`absolute left-[20px] top-[22px] flex h-[20px] w-[20px] items-center justify-center rounded-full ${complete ? 'bg-green-600 text-white' : 'border-2 border-[#c9cdd6] bg-white'}`}>
                               {complete ? (
@@ -162,7 +162,7 @@ export function WatchSidebar({
                               ) : null}
                             </span>
                             <span className="min-w-0">
-                              <span className="block text-[14px] leading-[1.4] text-[#212529]">{lesson.title}</span>
+                              <span className="block text-[14px] leading-[1.4] text-[var(--color-text-on-light)]">{lesson.title}</span>
                               <span className="mt-1 block text-[12px] font-medium text-[#6b7280]">
                                 {lesson.lesson_type === 'asgmt' ? 'Assignment' : lesson.lesson_type === 'text' ? 'Text' : lesson.lesson_type}
                               </span>

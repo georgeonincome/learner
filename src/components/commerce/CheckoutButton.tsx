@@ -74,7 +74,7 @@ export function AddToCartButton({
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
   const cls = compact
-    ? 'rounded-[5px] border border-[#d1d5db] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#212529] transition-colors hover:border-[#6662ff] hover:text-[#6662ff] disabled:opacity-60 cursor-pointer'
+    ? 'rounded-[5px] border border-[#d1d5db] bg-white px-4 py-2.5 text-[13px] font-semibold text-[var(--color-text-on-light)] transition-colors hover:border-[#6662ff] hover:text-[#6662ff] disabled:opacity-60 cursor-pointer'
     : 'w-full rounded-[10px] border border-[#6662ff] bg-white px-5 py-3 text-[14px] font-semibold text-[#6662ff] transition-colors hover:bg-[#f4f4ff] disabled:opacity-60 cursor-pointer'
 
   async function add() {

@@ -31,11 +31,11 @@ export default async function OrdersPage() {
           {orders.map((o) => (
             <div key={o.id} className="flex items-center justify-between rounded-[10px] border border-[#e6e6e6] bg-white p-4">
               <div>
-                <p className="text-[14px] font-medium text-[#212529]">{o.entity_type} #{o.entity_id}</p>
+                <p className="text-[14px] font-medium text-[var(--color-text-on-light)]">{o.entity_type} #{o.entity_id}</p>
                 <p className="text-[12px] text-[#9ca3af]">{new Date(o.created_at).toLocaleString()} · {o.id}</p>
               </div>
               <div className="text-right">
-                <p className="text-[14px] font-semibold text-[#212529]">{o.currency.toUpperCase()} {(o.total / 100).toFixed(2)}</p>
+                <p className="text-[14px] font-semibold text-[var(--color-text-on-light)]">{o.currency.toUpperCase()} {(o.total / 100).toFixed(2)}</p>
                 <p className="text-[12px] capitalize text-[#9ca3af]">{o.status}</p>
               </div>
             </div>

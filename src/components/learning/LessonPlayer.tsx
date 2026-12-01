@@ -230,12 +230,12 @@ export function LessonPlayer(props: LessonPlayerProps) {
   if (readerMode && lessonType === 'text') {
     return (
       <article className="pb-6">
-        <h1 className="inline-block bg-[#f0f0f0] px-5 py-[18px] text-[13px] font-semibold text-[#212529]">{title}</h1>
+        <h1 className="inline-block bg-[#f0f0f0] px-5 py-[18px] text-[13px] font-semibold text-[var(--color-text-on-light)]">{title}</h1>
         <div className="mt-[72px]">
           {content.html ? (
-            <div className="reader-prose text-[15px] leading-[32px] text-[#212529]" dangerouslySetInnerHTML={{ __html: safeHtml(content.html) }} />
+            <div className="reader-prose text-[15px] leading-[32px] text-[var(--color-text-on-light)]" dangerouslySetInnerHTML={{ __html: safeHtml(content.html) }} />
           ) : fallbackText ? (
-            <p className="whitespace-pre-line text-[15px] leading-[32px] text-[#212529]">{fallbackText}</p>
+            <p className="whitespace-pre-line text-[15px] leading-[32px] text-[var(--color-text-on-light)]">{fallbackText}</p>
           ) : (
             <Pending note={content.note} />
           )}
@@ -293,7 +293,7 @@ export function LessonPlayer(props: LessonPlayerProps) {
             <div className="_course_watch_multi space-y-6">
               {content.multi.map((m, i) => (
                 <div key={i} className="rounded-xl bg-[var(--color-bg-surface)] p-6">
-                  <h3 className="mb-2 text-base font-bold text-[#212529]">{m.title}</h3>
+                  <h3 className="mb-2 text-base font-bold text-[var(--color-text-on-light)]">{m.title}</h3>
                   {m.content.html ? (
                     <div className="text-sm leading-7 text-[#5b6475]" dangerouslySetInnerHTML={{ __html: safeHtml(m.content.html) }} />
                   ) : m.content.videoUrl ? (
@@ -337,12 +337,12 @@ export function LessonPlayer(props: LessonPlayerProps) {
 
           {lessonType === 'asgmt' ? (
             <div className="_criClm_box1_asgmnt_titl_crd bg-[#f2f3f5] p-5">
-              <p className="_criClm_box1_asgmnt_txt mb-4 text-[15px] text-[#212529]">
+              <p className="_criClm_box1_asgmnt_txt mb-4 text-[15px] text-[var(--color-text-on-light)]">
                 {content.prompt || `Submit your work for “${title}”.`}
               </p>
               <form onSubmit={submitAssignment} className="_criClm_box1_asgmnt_dwlndBox space-y-3 border border-[#e5e5e5] p-[15px]">
                 <textarea value={submission} onChange={(e) => setSubmission(e.target.value)} rows={6} disabled={submitted}
-                  placeholder="Paste your work or a link…" className="w-full rounded-lg border border-[#e5e5e5] bg-white p-3 text-sm text-[#212529]" />
+                  placeholder="Paste your work or a link…" className="w-full rounded-lg border border-[#e5e5e5] bg-white p-3 text-sm text-[var(--color-text-on-light)]" />
                 <div className="flex flex-wrap items-center gap-2">
                   <input type="file" disabled={submitted || uploadingFile} aria-label="Assignment file"
                     onChange={(e) => { setAssignmentFile(e.target.files?.[0] ?? null); setAttachedFileId(null) }}
@@ -414,7 +414,7 @@ export function LessonPlayer(props: LessonPlayerProps) {
       {/* Reference bottom tabs: Description / Discussion, plus Notes and
           Transcript for native media lessons where those features apply. */}
       <div className={CARD}>
-        <div className="mb-4 flex flex-wrap gap-2 border-b border-[#d1d7dc]" role="tablist" aria-label="Lesson details">
+        <div className="mb-4 flex flex-wrap gap-2 border-b border-[var(--color-border)]" role="tablist" aria-label="Lesson details">
           {([
             ['description', 'Description'],
             ['discussion', 'Discussion'],

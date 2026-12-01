@@ -43,8 +43,8 @@ export function JoinButton({ spaceId }: { spaceId: string }) {
       const res = await fetch(`/api/community/members?spaceId=${encodeURIComponent(spaceId)}`, {
         cache: 'no-store',
       })
-      if (res.status === 401) { setState(SIGNED_OUT); return }
-      const data = (await res.json()) as JoinState & { error?: string }
+      const data = (await res.json()) as JoinState & { error?: string; signedIn?: boolean }
+      if (res.status === 401 || data.signedIn === false) { setState(SIGNED_OUT); return }
       if (!res.ok) throw new Error(data.error || 'Could not check membership')
       setState(data)
     } catch (err) {

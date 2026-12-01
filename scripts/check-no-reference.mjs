@@ -19,6 +19,11 @@ const FORBIDDEN_IMPORTS = [
   /lib\/blocks\/compile/,
   /lib\/ref-attrs/,
   /lib\/button-targets/,
+  // Public pages must be native implementations, never captured-tree replay.
+  /components\/pageblocks\//,
+  /components\/templates\/TemplatePage/,
+  /lib\/pageblocks\//,
+  /content\/pages\//,
 ]
 const FORBIDDEN_FILES = [
   'src/styles/vendor.css',

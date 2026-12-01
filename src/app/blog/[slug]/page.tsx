@@ -5,7 +5,6 @@ import { getPost, listPosts, listCategories } from '@/lib/content'
 import { buildMetadata, blogPostingLd, breadcrumbLd } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { SiteHeaderServer } from '@/components/layout/SiteHeaderServer'
-import { Footer } from '@/components/layout/Footer'
 import { CONTAINER } from '@/lib/layout'
 import { sanitizeChapterHtml } from '@/lib/markdown'
 
@@ -40,36 +39,58 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const { posts: recent } = await listPosts({ pageSize: 4 })
   const related = recent.filter((p) => p.slug !== post.slug).slice(0, 3)
 
+  // A few seeded posts contain only captured stylesheet text rather than
+  // article copy. Never render raw CSS as prose; show an honest empty state.
+  const hasArticleMarkup = /<(?:h1|h2|h3|p|ul|ol|img|blockquote)\b/i.test(post.body)
+  const body = hasArticleMarkup ? sanitizeChapterHtml(post.body) : ''
+  const toc = [...body.matchAll(/<h([23])[^>]*>([\s\S]*?)<\/h\1>/gi)]
+    .map((m) => ({ level: m[1] ?? '2', text: (m[2] ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim() }))
+    .filter((item) => item.text)
+
   return (
     <>
       <SiteHeaderServer />
-      <main id="__next-content" className="bg-[var(--color-bg-hero)]">
-        <article className="mx-auto max-w-[760px] px-4 py-12 md:py-16">
-          <nav className="text-xs text-[var(--color-text-muted)] mb-6 flex gap-2 flex-wrap">
-            <Link href="/" className="no-underline hover:text-[var(--color-primary-text)]">Home</Link><span>/</span>
-            <Link href="/blog" className="no-underline hover:text-[var(--color-primary-text)]">Blog</Link>
-            {cat ? <><span>/</span><Link href={`/blog/category/${cat.slug}/${cat.id}`} className="no-underline hover:text-[var(--color-primary-text)]">{cat.name}</Link></> : null}
-          </nav>
-          {cat ? <p className="text-xs uppercase tracking-wide text-[var(--color-primary-text)] mb-3">{cat.name}</p> : null}
-          <h1 className="font-heading font-bold text-[var(--color-text-primary)] text-3xl md:text-4xl leading-tight mb-4">{post.title}</h1>
-          <p className="text-sm text-[var(--color-text-muted)] mb-8">By {post.author} · {new Date(post.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-          <div className="lena-prose text-[var(--color-text-secondary)] leading-relaxed text-base" dangerouslySetInnerHTML={{ __html: sanitizeChapterHtml(post.body) }} />
-        </article>
-        {related.length ? (
-          <section className={`${CONTAINER} pb-16`}>
-            <h2 className="font-heading font-bold text-xl text-[var(--color-text-primary)] mb-6">Keep reading</h2>
-            <div className="grid gap-5 grid-cols-1 md:grid-cols-3">
-              {related.map((p) => (
-                <Link key={p.id} href={`/blog/${p.slug}`} className="no-underline rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-5 hover:border-[var(--color-primary)] transition-colors">
-                  <span className="font-heading font-bold text-[var(--color-text-primary)] leading-snug block mb-2">{p.title}</span>
-                  <span className="text-sm text-[var(--color-text-muted)]">{p.excerpt}</span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        ) : null}
+      <main id="__next-content" className="bg-white">
+        <section className="bg-[#6662ff] py-[100px] text-white">
+          <div className={`${CONTAINER} text-center`}>
+            <nav className="mb-6 flex flex-wrap justify-center gap-2 text-xs text-white/80">
+              <Link href="/" className="no-underline hover:text-white">Home</Link><span>/</span>
+              <Link href="/blog" className="no-underline hover:text-white">Blog</Link>
+              {cat ? <><span>/</span><Link href={`/blog/category/${cat.slug}/${cat.id}`} className="no-underline hover:text-white">{cat.name}</Link></> : null}
+            </nav>
+            {cat ? <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-white/80">{cat.name}</p> : null}
+            <h1 className="mx-auto mb-4 max-w-4xl font-heading text-3xl font-bold leading-tight text-white md:text-5xl">{post.title}</h1>
+            <p className="text-sm text-white/80">By {post.author} · {new Date(post.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+          </div>
+        </section>
+        <section className="bg-white py-10">
+          <div className={`${CONTAINER} grid gap-8 lg:grid-cols-[190px_minmax(0,1fr)_260px]`}>
+            <aside className="hidden lg:block">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#5b6475]">In this article</p>
+              <ul className="m-0 list-none space-y-2 p-0 text-[13px] leading-5 text-[#5b6475]">
+                {toc.map((item, i) => <li key={i} className={item.level === 'h3' ? 'pl-3' : ''}>{item.text}</li>)}
+              </ul>
+            </aside>
+            {body ? (
+              <article className="lena-prose min-w-0 text-base leading-relaxed text-[var(--color-text-on-light)]" dangerouslySetInnerHTML={{ __html: body }} />
+            ) : (
+              <p className="text-sm text-[#5b6475]">The full article text for this post is not available in the catalogue yet.</p>
+            )}
+            <aside className="hidden lg:block">
+              <h2 className="mb-4 font-heading text-base font-bold text-[var(--color-text-on-light)]">Related Posts</h2>
+              <ul className="m-0 list-none space-y-4 p-0">
+                {related.map((p) => (
+                  <li key={p.id}>
+                    <Link href={`/blog/${p.slug}`} className="flex gap-3 no-underline hover:underline">
+                      <span className="text-[13px] leading-5 text-[var(--color-text-on-light)]">{p.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+        </section>
       </main>
-      <Footer />
       <JsonLd data={[
         blogPostingLd({ title: post.title, description: post.excerpt, slug: post.slug, author: post.author, datePublished: post.created_at, dateModified: post.updated_at }),
         breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }]),

@@ -1,5 +1,5 @@
 import { CheckoutPanel } from '@/components/commerce/CheckoutPanel'
-import { TemplatePage } from '@/components/templates/TemplatePage'
+import { PublicShell } from '@/components/site/PublicShell'
 import { buildMetadata } from '@/lib/seo'
 
 export const revalidate = 3600
@@ -16,7 +16,7 @@ export async function generateMetadata() {
  */
 export default function Page() {
   return (
-    <TemplatePage slug="books-stripe-payment">
+    <PublicShell page="books-stripe-payment">
       <CheckoutPanel
         entityType="book"
         entityId={50151}
@@ -25,6 +25,6 @@ export default function Page() {
         prices={[{ currency: 'USD', price: 0, priceType: 'FREE', interval: null }]}
         free
       />
-    </TemplatePage>
+    </PublicShell>
   )
 }

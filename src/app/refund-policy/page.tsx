@@ -1,11 +1,14 @@
+import type { Metadata } from 'next'
+import { LegalPage } from '@/components/site/LegalPage'
+import { LEGAL_CONTENT } from '@/content/legal'
 import { pageMeta } from '@/lib/page-metadata'
-import { TemplatePage } from '@/components/templates/TemplatePage'
-export const revalidate = 3600
 
-export async function generateMetadata() {
+export const revalidate = 3600
+export async function generateMetadata(): Promise<Metadata> {
   return pageMeta('refund-policy')
 }
 
 export default function Page() {
-  return <TemplatePage slug="refund-policy" />
+  const content = LEGAL_CONTENT['refund-policy']!
+  return <LegalPage slug="refund-policy" title={content.title} paragraphs={content.paragraphs} />
 }

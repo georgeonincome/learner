@@ -84,7 +84,7 @@ export default async function WatchPage({
   const nextHref = next ? `${watchBase}/watch/${next.lesson.id}` : undefined
 
   return (
-    <div className="min-h-screen bg-white text-[#212529]">
+    <div className="min-h-screen bg-white text-[var(--color-text-on-light)]">
       <ReaderTopBar title={course.title} percent={percent} closeHref={`/dashboard/course/${course.id}`} />
 
       <WatchSidebar

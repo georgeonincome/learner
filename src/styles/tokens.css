@@ -140,8 +140,11 @@
   --color-info: #003366;
 
   --font-family-heading: Poppins, Verdana, 'Lucida Sans Unicode', Arial, sans-serif;
-  --font-family-body: Figtree, 'Lucida Sans Unicode', 'Twemoji Country Flags', sans-serif;
-  --font-family-hero: Figtree, 'Lucida Sans Unicode', 'Twemoji Country Flags', sans-serif;
+  --font-family-body: Figtree, 'Twemoji Country Flags', sans-serif;
+  --font-family-hero: Figtree, 'Twemoji Country Flags', sans-serif;
+
+  --text-button-md: 0.875rem;
+  --text-button-lg: 1.125rem;
 
   --radius-button: 5px;
   --radius-card: 10px;

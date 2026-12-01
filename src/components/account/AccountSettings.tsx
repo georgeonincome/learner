@@ -11,7 +11,7 @@ interface Profile {
 }
 
 const CARD = 'rounded-[10px] border border-[#e6e6e6] bg-white p-6'
-const INPUT = 'h-[34px] w-full rounded-[6px] border border-[#dcdde2] bg-white px-3 text-[13px] text-[#212529] outline-none placeholder:text-[#a7adb8] focus:border-[#6662ff]'
+const INPUT = 'h-[34px] w-full rounded-[6px] border border-[#dcdde2] bg-white px-3 text-[13px] text-[var(--color-text-on-light)] outline-none placeholder:text-[#a7adb8] focus:border-[#6662ff]'
 const BTN = 'mt-4 inline-flex h-[34px] items-center justify-center rounded-[5px] bg-[#6662ff] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3a34df] disabled:opacity-60 cursor-pointer'
 
 function Field({ label, type = 'text', value, onChange, placeholder, autoComplete }: {
@@ -19,7 +19,7 @@ function Field({ label, type = 'text', value, onChange, placeholder, autoComplet
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[13px] text-[#212529]">{label}</span>
+      <span className="mb-1.5 block text-[13px] text-[var(--color-text-on-light)]">{label}</span>
       <input type={type} value={value} placeholder={placeholder} autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)} className={INPUT} />
     </label>
@@ -133,10 +133,10 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
             <Field label="Website link" value={website} onChange={setWebsite} placeholder="Website link" />
           </div>
           <label className="mt-4 block">
-            <span className="mb-1.5 block text-[13px] text-[#212529]">About Me</span>
+            <span className="mb-1.5 block text-[13px] text-[var(--color-text-on-light)]">About Me</span>
             <textarea value={about} onChange={(e) => setAbout(e.target.value.slice(0, 500))} rows={5} maxLength={500}
               placeholder="Please write something about yourself"
-              className="w-full resize-none rounded-[6px] border border-[#dcdde2] bg-white p-3 text-[13px] text-[#212529] outline-none placeholder:text-[#a7adb8] focus:border-[#6662ff]" />
+              className="w-full resize-none rounded-[6px] border border-[#dcdde2] bg-white p-3 text-[13px] text-[var(--color-text-on-light)] outline-none placeholder:text-[#a7adb8] focus:border-[#6662ff]" />
             <span className="mt-1 block text-right text-[11px] text-[#9ca3af]">{about.length} / 500</span>
           </label>
           <button disabled={busy} type="submit" className={BTN}>Save Change</button>
@@ -146,7 +146,7 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
 
       <section className={CARD}>
         <h2 className="text-[18px] font-bold leading-snug text-[#111]">Please enable Two Factor Authentication for enhanced security.</h2>
-        <div className="mt-4 border-l-[3px] border-[#111] bg-[#eaf2ff] px-4 py-4 text-[13px] leading-[1.7] text-[#212529]">
+        <div className="mt-4 border-l-[3px] border-[#111] bg-[#eaf2ff] px-4 py-4 text-[13px] leading-[1.7] text-[var(--color-text-on-light)]">
           <p>You can use any of the following applications for authentication:</p>
           <p className="font-semibold">Authy: iPhone, Android, Chrome, Linux, OS X, BlackBerry.<br />Google Authenticator: iPhone, OS X, Android.<br />Microsoft Authenticator: Windows Phone, Android.</p>
         </div>
@@ -156,7 +156,7 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
 
       <section className={CARD}>
         <h2 className="text-[18px] font-bold text-[#111]">Email Address</h2>
-        <p className="mt-3 text-[13px] text-[#212529]">Your current email address is <span className="text-[#6662ff]">{email || '—'}</span></p>
+        <p className="mt-3 text-[13px] text-[var(--color-text-on-light)]">Your current email address is <span className="text-[#6662ff]">{email || '—'}</span></p>
         <form onSubmit={doChangeEmail} className="mt-4 max-w-[460px]">
           <Field label="New email address" type="email" value={newEmail} onChange={setNewEmail} placeholder="Your new email" autoComplete="email" />
           <div className="mt-4 rounded-[5px] border border-[#8fd8e8] bg-[#f3fcff] px-3 py-2.5 text-[12px] text-[#276]">
@@ -186,7 +186,7 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
 
       <section className={CARD}>
         <h2 className="text-[18px] font-bold text-[#111]">Delete Account</h2>
-        <p className="mt-3 max-w-[780px] text-[13px] leading-[1.7] text-[#212529]">
+        <p className="mt-3 max-w-[780px] text-[13px] leading-[1.7] text-[var(--color-text-on-light)]">
           Are you sure you want to delete your account? To delete your account, we will send a verification code. To receive the verification code, click the &quot;Send Verification&quot; button
         </p>
         <div className="mt-4 max-w-[460px]">
@@ -217,7 +217,7 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
           <h2 className="text-[18px] font-bold text-[#111]">Notification Sound Settings</h2>
           <button type="button" onClick={() => setNotice('Sound settings saved.')} className="!mt-0 inline-flex h-[34px] items-center justify-center rounded-[5px] bg-[#6662ff] px-4 text-[13px] font-medium text-white hover:bg-[#3a34df] cursor-pointer">Update</button>
         </div>
-        <label className="mt-4 flex items-center gap-3 text-[13px] text-[#212529]">
+        <label className="mt-4 flex items-center gap-3 text-[13px] text-[var(--color-text-on-light)]">
           Mute Notification Sounds
           <button
             type="button"

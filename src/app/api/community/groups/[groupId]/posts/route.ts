@@ -24,7 +24,9 @@ export async function GET(_req: Request, { params }: Ctx) {
   const space = await getSpaceById(groupId)
   if (!space) return NextResponse.json({ error: 'Group not found' }, { status: 404 })
   if (!(await requireAccess(space))) {
-    return NextResponse.json({ error: 'Join this group to view its posts', requiresMembership: true }, { status: 403 })
+    // Private groups have no public posts; return a neutral payload so public
+    // group pages do not log an expected 403 as a page error.
+    return NextResponse.json({ posts: [], requiresMembership: true })
   }
   return NextResponse.json({ posts: await listPosts(space.id) })
 }

@@ -79,7 +79,7 @@ export function CartPanel() {
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
           </svg>
         </div>
-        <p className="text-[15px] font-bold text-[#212529]">Your cart is empty</p>
+        <p className="text-[15px] font-bold text-[var(--color-text-on-light)]">Your cart is empty</p>
         <p className="mt-2 text-[13px] text-[#8b8b93]">Add courses and books to get started.</p>
         <Link href="/courses" className="mt-8 inline-flex items-center justify-center rounded-[5px] border border-[#6662ff] bg-white px-6 py-2.5 text-[13px] font-medium text-[#6662ff] no-underline hover:bg-[#f5f5ff]">Continue Browsing</Link>
       </div>
@@ -95,7 +95,7 @@ export function CartPanel() {
             {item.image ? <img src={item.image} alt="" className="h-20 w-20 rounded-md object-cover" /> : <span className="flex h-20 w-20 items-center justify-center rounded-md bg-[#f1f2f6] text-[11px] font-semibold uppercase text-[#8b8b93]">{item.productType}</span>}
           </Link>
           <div className="min-w-[180px] flex-1">
-            <Link href={item.href} className="text-[15px] font-semibold text-[#212529] no-underline hover:text-[#6662ff]">{item.title}</Link>
+            <Link href={item.href} className="text-[15px] font-semibold text-[var(--color-text-on-light)] no-underline hover:text-[#6662ff]">{item.title}</Link>
             <p className="mt-0.5 text-[12px] capitalize text-[#8b8b93]">{item.productType}</p>
           </div>
           <div className="flex items-center rounded border border-[#d1d5db]">
@@ -108,7 +108,7 @@ export function CartPanel() {
         </div>
       ))}
       <div className="rounded-[10px] border border-[#e6e6ea] bg-white p-5">
-        <div className="flex items-center justify-between text-[16px] font-bold text-[#212529]">
+        <div className="flex items-center justify-between text-[16px] font-bold text-[var(--color-text-on-light)]">
           <span>Subtotal ({cart.count} {cart.count === 1 ? 'item' : 'items'})</span>
           <span>{cart.subtotal > 0 ? money(cart.subtotal, cart.currency) : 'FREE'}</span>
         </div>

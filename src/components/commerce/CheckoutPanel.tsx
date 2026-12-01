@@ -116,7 +116,7 @@ export function CheckoutPanel({ entityType, entityId, prices, title, description
     'h-[49px] w-full rounded-[5px] border border-[#d9d7f7] bg-white px-4 text-[14px] text-[#323362] placeholder:text-[#b5b5bf] focus:border-[#6662ff] focus:outline-none focus:ring-1 focus:ring-[#6662ff]'
 
   return (
-    <div className="min-h-[calc(100vh-72px)] bg-[#f8f8f8] py-[25px]">
+    <div className="min-h-[calc(100vh-75px)] bg-[#f8f8f8] py-[25px]">
       <div className={`${CONTAINER}`}>
         <div className="grid grid-cols-1 gap-[45px] xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
 
@@ -131,24 +131,24 @@ export function CheckoutPanel({ entityType, entityId, prices, title, description
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-[15px] font-semibold text-[#212529]">{user.name}</p>
+                  <p className="truncate text-[15px] font-semibold text-[var(--color-text-on-light)]">{user.name}</p>
                   <p className="truncate text-[12px] text-[#6b7280]">{user.email}</p>
                 </div>
               </div>
             </div>
 
             <div className="mb-6">
-              <label htmlFor="checkout-first" className="mb-2 block text-[14px] font-medium text-[#212529]">First Name</label>
+              <label htmlFor="checkout-first" className="mb-2 block text-[14px] font-medium text-[var(--color-text-on-light)]">First Name</label>
               <input id="checkout-first" type="text" placeholder="First Name (Optional)" autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} className={inputCls} />
             </div>
 
             <div className="mb-6">
-              <label htmlFor="checkout-email" className="mb-2 block text-[14px] font-medium text-[#212529]">Email Address</label>
+              <label htmlFor="checkout-email" className="mb-2 block text-[14px] font-medium text-[var(--color-text-on-light)]">Email Address</label>
               <input id="checkout-email" type="email" placeholder="Email (Optional)" autoComplete="email" value={buyerEmail} onChange={(e) => setBuyerEmail(e.target.value)} className={inputCls} />
             </div>
 
             <div className="mb-8">
-              <label htmlFor="checkout-phone" className="mb-2 block text-[14px] font-medium text-[#212529]">
+              <label htmlFor="checkout-phone" className="mb-2 block text-[14px] font-medium text-[var(--color-text-on-light)]">
                 Phone Number - for SMS and Whatsapp Alerts
               </label>
               <input id="checkout-phone" type="tel" placeholder="260 777 228827 (Optional)" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} />
@@ -167,7 +167,7 @@ export function CheckoutPanel({ entityType, entityId, prices, title, description
 
           {/* Right: order summary / pay what you want */}
           <div className="pt-[40px]">
-            <h2 className="text-[16px] font-bold text-[#212529]">{title}</h2>
+            <h2 className="text-[16px] font-bold text-[var(--color-text-on-light)]">{title}</h2>
 
             {clean ? (
               <p className="mt-1 max-w-[500px] text-[13px] leading-[21px] text-[#5f636b]">
@@ -196,11 +196,11 @@ export function CheckoutPanel({ entityType, entityId, prices, title, description
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 aria-label={`Contribution amount in ${currency}`}
-                className="h-full min-w-0 flex-1 bg-white px-4 text-[14px] text-[#212529] outline-none"
+                className="h-full min-w-0 flex-1 bg-white px-4 text-[14px] text-[var(--color-text-on-light)] outline-none"
               />
             </div>
 
-            <p className="mt-4 max-w-[510px] text-[14px] leading-[22px] text-[#212529]">
+            <p className="mt-4 max-w-[510px] text-[14px] leading-[22px] text-[var(--color-text-on-light)]">
               Pay what you want, including $0. If this book helps you, a small contribution helps
               SavvyPro keep publishing free resources for African entrepreneurs.
             </p>
@@ -208,8 +208,8 @@ export function CheckoutPanel({ entityType, entityId, prices, title, description
             <div className="my-9 max-w-[532px] border-t border-[#e3e3e8]" />
 
             <div className="flex max-w-[532px] items-center justify-between">
-              <span className="text-[18px] font-bold text-[#212529]">Total</span>
-              <span className="text-[18px] font-bold text-[#212529]">{total}</span>
+              <span className="text-[18px] font-bold text-[var(--color-text-on-light)]">Total</span>
+              <span className="text-[18px] font-bold text-[var(--color-text-on-light)]">{total}</span>
             </div>
           </div>
         </div>

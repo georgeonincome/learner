@@ -31,7 +31,7 @@ export function ShareMenu({ courseId, lessonId, title }: { courseId: number; les
       {error ? <p role="alert" className="mt-2 text-[12px] text-[#e93136]">{error}</p> : null}
       {url ? (
         <div className="mt-3 space-y-2">
-          <input readOnly value={url} aria-label="Share URL" className="w-full rounded border border-[#d1d7dc] bg-white px-2 py-1.5 text-[12px] text-[#212529]" onFocus={(e) => e.target.select()} />
+          <input readOnly value={url} aria-label="Share URL" className="w-full rounded border border-[var(--color-border)] bg-white px-2 py-1.5 text-[12px] text-[var(--color-text-on-light)]" onFocus={(e) => e.target.select()} />
           <div className="flex flex-wrap gap-2 text-[12px]">
             <button type="button" onClick={() => navigator.clipboard.writeText(url)} className="rounded border border-[#caccd6] px-2 py-1">Copy</button>
             <a target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${shareText}%20${shareUrl}`} className="rounded bg-[#25D366] px-2 py-1 text-white no-underline">WhatsApp</a>
