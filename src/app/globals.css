@@ -100,16 +100,13 @@ h6 {
   line-height: 1.2;
 }
 
-/* Captured builder pages rely on the browser default heading scale (2em for
-   h1, 1.5em for h2, …). Tailwind's preflight resets headings to `inherit`,
-   which collapsed every unstyled builder heading to 14px. Scope the reference
-   scale to replayed pages so native/admin screens keep their own utilities. */
-[data-page] h1 { font-size: 30px; font-weight: 500; }
-[data-page] h2 { font-size: 24px; font-weight: 500; }
-[data-page] h3 { font-size: 20px; font-weight: 500; }
-[data-page] h4 { font-size: 17px; font-weight: 500; }
-[data-page] h5 { font-size: 14px; font-weight: 500; }
-[data-page] h6 { font-size: 12px; font-weight: 500; }
+/* NOTE: Replayed builder pages are retired (see scripts/check-no-reference.mjs),
+   so there is no longer a bare-heading population that needs the browser
+   default scale. Native pages set explicit font-size utilities on every
+   heading. A previous unlayered `[data-page] h1 { font-size:30px }` rule here
+   overrode Tailwind's layered utilities (unlayered CSS beats @layer utilities
+   regardless of specificity), forcing every hero h1 to 30px site-wide. It has
+   been removed; headings are sized by their own utilities. */
 
 /* Bootstrap rows use negative gutters; nested builder containers can therefore
    extend 12px past the viewport on tablets. Clip only the horizontal overflow

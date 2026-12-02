@@ -167,6 +167,10 @@ function decls(style: Record<string, unknown> = {}, important = false): string[]
     if (/[;{}<>]/i.test(value)) continue
     const alreadyImportant = /!important/i.test(value)
     value = value.replace(/\s*!important\s*$/i, '').trim()
+    // Guard against truncated/malformed control tokens captured in source data
+    // (e.g. "14px !importan") that would otherwise emit invalid CSS and break
+    // the whole PostCSS/Tailwind build.
+    value = value.replace(/\s*!importa?n?t?\s*$/i, '').trim()
     if (!value) continue
     if (kebab(rawKey) === 'overflow-x' && value === 'hidden') continue
     out.push(`${kebab(rawKey)}:${value}${important && !alreadyImportant ? ' !important' : ''}`)
