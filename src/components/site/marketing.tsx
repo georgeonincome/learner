@@ -26,7 +26,7 @@ export function HeroSection({
       <div className={CONTAINER}>
         <div className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
           {eyebrow ? <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#00a3ff]">{eyebrow}</p> : null}
-          <h1 className="font-hero text-[28px] font-bold leading-tight text-[#f8f7f7] md:text-[50px]">{title}</h1>
+          <h1 className="font-hero text-[28px] font-bold leading-tight text-[#f8f7f7] md:text-[40px] lg:text-[50px]">{title}</h1>
           {description ? <p className="mt-5 max-w-2xl text-base leading-7 text-[#d1d5db] md:text-[25px] md:leading-[48px]">{description}</p> : null}
           {children}
         </div>
