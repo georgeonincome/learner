@@ -15,7 +15,7 @@ export function PublicShell({ children, page, footer = true }: {
   return (
     <>
       <SiteHeaderServer />
-      <main id="__next-content" data-page={page} className="min-h-screen bg-white">
+      <main id="__next-content" data-page={page} className="bg-white">
         {children}
       </main>
       {footer ? <Footer /> : null}
