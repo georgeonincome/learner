@@ -41,7 +41,7 @@ export default async function DashboardPage() {
 
   const stats = [
     { label: 'Courses', value: enrollments.length, href: '/dashboard/courses', icon: Library, iconBg: '#e7f1e8', iconColor: '#c46b74' },
-    { label: 'Communities', value: memberships.length, href: '/dashboard/community', icon: UsersRound, iconBg: '#e7f1e8', iconColor: '#6662ff' },
+    { label: 'Communities', value: memberships.length, href: '/dashboard/community', icon: UsersRound, iconBg: '#e7f1e8', iconColor: 'var(--color-primary)' },
     { label: 'Group', value: groups.length, href: '/community', icon: Users, iconBg: '#e4f3e6', iconColor: '#3cb733' },
   ]
 
@@ -53,7 +53,7 @@ export default async function DashboardPage() {
             key={label}
             href={href}
             aria-label={`${label}: ${value}. Open ${label}`}
-            className="ui-focus flex h-[250px] cursor-pointer flex-col items-center justify-center rounded-[10px] border border-[#e4e4ef] bg-[#f6f6ff] px-4 text-center no-underline shadow-[0_1px_2px_rgba(16,24,40,.06)] transition-all hover:-translate-y-0.5 hover:border-[#6662ff] hover:shadow-md focus-visible:border-[#6662ff]"
+            className="ui-focus flex h-[250px] cursor-pointer flex-col items-center justify-center rounded-[10px] border border-[var(--color-light-gray)] bg-[var(--color-light-gray)] px-4 text-center no-underline shadow-[0_1px_2px_rgba(16,24,40,.06)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:shadow-md focus-visible:border-[var(--color-primary)]"
           >
             <span aria-hidden="true" className="flex h-[78px] w-[78px] items-center justify-center rounded-full" style={{ background: iconBg, color: iconColor }}>
               <Icon size={34} strokeWidth={1.6} />
@@ -70,15 +70,15 @@ export default async function DashboardPage() {
             <h2 className="font-heading text-lg font-bold text-[var(--color-text-on-light)]">Continue learning</h2>
             <p className="text-[13px] text-[#5b6475]">Pick up where you left off.</p>
           </div>
-          <Link href="/dashboard/courses" className="inline-flex items-center gap-1 text-[13px] font-medium text-[#6662ff] no-underline">All courses <ArrowRight size={14} /></Link>
+          <Link href="/dashboard/courses" className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--color-primary)] no-underline">All courses <ArrowRight size={14} /></Link>
         </div>
         {activeCourses.length ? (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {activeCourses.map((course) => (
-              <Link key={course.id} href={`/dashboard/course/${course.id}`} className="rounded-xl border border-[#e4e4ef] bg-white p-5 no-underline transition-colors hover:border-[#6662ff]">
+              <Link key={course.id} href={`/dashboard/course/${course.id}`} className="rounded-xl border border-[var(--color-light-gray)] bg-white p-5 no-underline transition-colors hover:border-[var(--color-primary)]">
                 <h3 className="line-clamp-2 text-[15px] font-semibold text-[var(--color-text-on-light)]">{course.title}</h3>
-                <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#e9edf3]">
-                  <div className="h-full rounded-full bg-[#6662ff]" style={{ width: `${course.percent}%` }} />
+                <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-light-gray)]">
+                  <div className="h-full rounded-full bg-[var(--color-primary)]" style={{ width: `${course.percent}%` }} />
                 </div>
                 <div className="mt-2 flex items-center justify-between text-[12px] text-[#5b6475]">
                   <span>{course.done} of {course.total} lessons complete</span>
@@ -91,7 +91,7 @@ export default async function DashboardPage() {
           <div className="rounded-xl border border-dashed border-[#cbd5e1] bg-white p-8 text-center">
             <Clock3 size={24} className="mx-auto text-[#94a3b8]" />
             <p className="mt-3 text-[14px] font-medium text-[var(--color-text-on-light)]">No courses in progress yet.</p>
-            <Link href="/courses" className="mt-2 inline-block text-[13px] font-medium text-[#6662ff] no-underline">Browse courses →</Link>
+            <Link href="/courses" className="mt-2 inline-block text-[13px] font-medium text-[var(--color-primary)] no-underline">Browse courses →</Link>
           </div>
         )}
       </section>
@@ -100,14 +100,14 @@ export default async function DashboardPage() {
         <section>
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="font-heading text-lg font-bold text-[var(--color-text-on-light)]">My library</h2>
-            <Link href="/dashboard/library" className="inline-flex items-center gap-1 text-[13px] font-medium text-[#6662ff] no-underline">Library <ArrowRight size={14} /></Link>
+            <Link href="/dashboard/library" className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--color-primary)] no-underline">Library <ArrowRight size={14} /></Link>
           </div>
           {books.length ? (
             <ul className="m-0 list-none space-y-2 p-0">
               {books.map((book) => (
                 <li key={book.id}>
-                  <Link href={`/student/books/${book.slug}/read`} className="flex items-center gap-3 rounded-lg border border-[#e4e4ef] bg-white p-4 no-underline hover:border-[#6662ff]">
-                    <BookOpen size={18} className="text-[#6662ff]" />
+                  <Link href={`/student/books/${book.slug}/read`} className="flex items-center gap-3 rounded-lg border border-[var(--color-light-gray)] bg-white p-4 no-underline hover:border-[var(--color-primary)]">
+                    <BookOpen size={18} className="text-[var(--color-primary)]" />
                     <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-[var(--color-text-on-light)]">{book.title}</span>
                     <span className="text-[12px] text-[#5b6475]">Read →</span>
                   </Link>
@@ -116,7 +116,7 @@ export default async function DashboardPage() {
             </ul>
           ) : (
             <div className="rounded-xl border border-dashed border-[#cbd5e1] bg-white p-6 text-center text-[13px] text-[#5b6475]">
-              No books in your library yet. <Link href="/books" className="text-[#6662ff] no-underline">Explore books →</Link>
+              No books in your library yet. <Link href="/books" className="text-[var(--color-primary)] no-underline">Explore books →</Link>
             </div>
           )}
         </section>
@@ -124,12 +124,12 @@ export default async function DashboardPage() {
         <section>
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="font-heading text-lg font-bold text-[var(--color-text-on-light)]">Certificates</h2>
-            <Link href="/dashboard/certificates" className="inline-flex items-center gap-1 text-[13px] font-medium text-[#6662ff] no-underline">All certificates <ArrowRight size={14} /></Link>
+            <Link href="/dashboard/certificates" className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--color-primary)] no-underline">All certificates <ArrowRight size={14} /></Link>
           </div>
           {certificates.length ? (
             <ul className="m-0 list-none space-y-2 p-0">
               {certificates.slice(0, 5).map((cert) => (
-                <li key={cert.id} className="flex items-center gap-3 rounded-lg border border-[#e4e4ef] bg-white p-4">
+                <li key={cert.id} className="flex items-center gap-3 rounded-lg border border-[var(--color-light-gray)] bg-white p-4">
                   <Award size={18} className="text-emerald-600" />
                   <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-[var(--color-text-on-light)]">{cert.course_title}</span>
                   <span className="text-[12px] text-[#5b6475]">{new Date(cert.issued_at).toLocaleDateString()}</span>

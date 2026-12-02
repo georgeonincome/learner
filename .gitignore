@@ -49,3 +49,4 @@ captured-browser/
 test-results/
 .tmp-test.db
 tsconfig.tsbuildinfo
+.vercel

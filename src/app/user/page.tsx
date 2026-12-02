@@ -30,7 +30,7 @@ export default async function UserPage() {
   return (
     <>
       <SiteHeaderServer />
-      <main id="__next-content" className="min-h-[70vh] bg-[#fafafa]">
+      <main id="__next-content" className="min-h-[70vh] bg-[var(--color-light-gray)]">
         <div className={`${CONTAINER} py-9`}>
           <h1 className="mb-6 text-[22px] font-bold text-[#111]">Account settings</h1>
           <div className="mx-auto max-w-[876px]">
