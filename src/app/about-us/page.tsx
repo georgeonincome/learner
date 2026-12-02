@@ -18,7 +18,7 @@ export default async function AboutUsPage() {
     <PublicShell page="about-us">
       <section className="bg-white py-16 md:py-[100px]">
         <div className={`${CONTAINER} max-w-3xl`}>
-          <h1 className="font-hero text-[30px] font-bold text-[var(--color-text-on-light)] md:text-[50px]">About Us</h1>
+          <h1 className="font-hero text-[16px] font-bold text-[var(--color-text-on-light)]">About Us</h1>
           <p className="mt-6 text-base leading-8 text-[#5b6475] md:text-lg">
             Digital tools and training for modern businesses to thrive. Our flagship program,
             CONTENT CREATION SCHOOL teaches more than 40 digital skills and tools that are

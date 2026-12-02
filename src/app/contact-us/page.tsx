@@ -38,7 +38,7 @@ export default async function ContactUsPage() {
     <PublicShell page="contact-us">
       <section className="bg-white py-12 md:py-16">
         <div className={CONTAINER}>
-          <h1 className="font-hero text-[30px] font-bold text-[var(--color-text-on-light)] md:text-[50px]">Contact Us</h1>
+          <h1 className="font-hero text-[19px] font-bold text-[var(--color-text-on-light)]">Contact Us</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-[#5b6475] md:text-base">
             Questions about a course, a book or your account? Reach the SavvyPro team below.
           </p>
