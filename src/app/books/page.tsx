@@ -1,41 +1,84 @@
-import { PublicShell } from '@/components/site/PublicShell'
-import { CatalogGrid } from '@/components/site/CatalogGrid'
-import { Breadcrumbs } from '@/components/site/marketing'
-import { pageMeta } from '@/lib/page-metadata'
-import { buildMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { listBookCards } from '@/lib/content'
+import { PublicShell } from '@/components/site/PublicShell'
+import { pageMeta } from '@/lib/page-metadata'
+import '@/styles/marketplace.css'
 
 export const revalidate = 3600
-export async function generateMetadata({ searchParams }: { searchParams: Promise<{ ref?: string }> }): Promise<Metadata> {
-  const { ref } = await searchParams
-  if (ref === 'stripe-payment') {
-    return buildMetadata({
-      title: 'Books — secure payment',
-      description: 'Complete your book purchase securely on SavvyPro and unlock your library instantly.',
-      path: '/books?ref=stripe-payment',
-    })
-  }
+
+export async function generateMetadata(): Promise<Metadata> {
   return pageMeta('books')
 }
 
-export default async function BooksPage({ searchParams }: { searchParams: Promise<{ q?: string; page?: string }> }) {
-  const { q, page } = await searchParams
-  const search = (q ?? '').trim()
-  const current = Math.max(1, Number(page) || 1)
+export default async function BooksPage() {
+  const books = await listBookCards()
+
   return (
     <PublicShell page="books">
-      <section className="bg-[var(--color-bg-surface)] bg-cover bg-center py-[60px] md:py-[80px]" style={{ backgroundImage: 'url(/assets/hero.png)' }}>
-        <div className="mx-auto w-full max-w-[1400px] px-[22px]">
-          <h1 className="font-hero text-[43px] font-bold text-white">Books</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--color-border)] md:text-base">
-            Free and paid guides you can read online, listen to, or add to your library.
-          </p>
+      <div className="marketplace-ref books-ref">
+        <div className="container">
+          {/* Hero */}
+          <section className="books-hero">
+            <h1>Books</h1>
+            <p>Free and paid guides you can read online, listen to, or add to your library.</p>
+          </section>
+
+          {/* Book grid */}
+          <div className="mp_grid books-grid">
+            {books.map((b) => {
+              const isFree = b.price <= 0 || b.priceType === 'FREE'
+              return (
+                <div className="marketplace_crd" key={b.id}>
+                  <Link href={`/course-detail/${b.slug}/${b.id}`} className="marketplace_crd_inr">
+                    <div className="marketplace_crd_top">
+                      <span className="marketplace_crd_tag">{b.format}</span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {b.image
+                        ? <img src={b.image} alt={b.title} className="marketplace_crd_img" loading="lazy" />
+                        : <div className="marketplace_crd_img" style={{ background: '#f3f4f6' }} />}
+                    </div>
+                    <div className="marketplace_crd_dtls">
+                      <div>
+                        <div className="marketplace_crd_titl">{b.title}</div>
+                        <p className="marketplace_crd_txt">
+                          By {b.author}{b.pages ? ` · ${b.pages} pages` : ''}
+                        </p>
+                      </div>
+                      <div>
+                        <div className="marketplace_crd_price">
+                          {isFree ? <span className="free">Free</span> : <>{b.currency} {b.price.toFixed(2)}</>}
+                        </div>
+                        <div className="marketplace_crd_dtls_btm">
+                          <ul className="marketplace_crd_dtls_btm_ul">
+                            <li>{b.format}</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              )
+            })}
+          </div>
+
+          {books.length === 0 ? <div className="mp_empty">No books available right now.</div> : null}
+
+          {/* Buy Paperback (reference callout) */}
+          <section className="books-paperback">
+            <h2>Prefer a paperback?</h2>
+            <p>Grab a physical copy from our Amazon store.</p>
+            <a
+              href="https://www.amazon.com/stores/author/B0C3YVVJKT"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="books-paperback_btn"
+            >
+              Buy on Amazon
+            </a>
+          </section>
         </div>
-      </section>
-      <div className="mx-auto w-full max-w-[1400px] px-[22px]">
-        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Books' }]} />
       </div>
-      <CatalogGrid kind="book" search={search} page={current} />
     </PublicShell>
   )
 }

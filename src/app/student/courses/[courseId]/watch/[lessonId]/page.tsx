@@ -1,16 +1,21 @@
 import { redirect, notFound } from 'next/navigation'
-import Link from 'next/link'
 import { getCurrentUserId } from '@/lib/session'
 import { getCourse, getCurriculum, parseJson, type LessonRow } from '@/lib/content'
 import { listProgress } from '@/lib/learning'
 import { hasEntityAccess } from '@/lib/access'
-import { LessonPlayer, type LessonContent } from '@/components/learning/LessonPlayer'
-import { WatchSidebar } from '@/components/learning/WatchSidebar'
-import { AccessCountdown, DownloadBox, ReaderBottomBar, ReaderTopBar } from '@/components/learning/ReaderChrome'
-import { CopyLinkButton } from '@/components/learning/CopyLinkButton'
-import { sanitizeChapterHtml } from '@/lib/markdown'
+import { type LessonContent } from '@/components/learning/LessonPlayer'
+import { ReaderTopBar } from '@/components/learning/ReaderChrome'
+import { WatchLayout } from '@/components/learning/WatchLayout'
+import { sanitizeChapterHtml, markdownToSafeHtml } from '@/lib/markdown'
+import '@/styles/reader-prose.css'
 
 export const dynamic = 'force-dynamic'
+
+export async function generateMetadata({ params }: { params: Promise<{ courseId: string; lessonId: string }> }) {
+  const { courseId } = await params
+  const course = await getCourse(courseId)
+  return { title: course ? `${course.title} | Watch` : 'Watch' }
+}
 
 /**
  * Reference course-watch / reading engine (READER_ENGINE_SPECIFICATION.md).
@@ -66,13 +71,26 @@ export default async function WatchPage({
   // had no entitlement to the course.
   const parsedContent = lockedReason ? ({} as LessonContent) : parseJson<LessonContent>(lesson.content, {})
   // Sanitise at render too: legacy CMS rows may predate write-time sanitisation.
+  // Markdown is the source of truth for text lessons — render it server-side so
+  // the reader sees identical, sanitised HTML regardless of how it was authored.
+  const renderedHtml = lockedReason
+    ? undefined
+    : parsedContent.markdown
+      ? markdownToSafeHtml(parsedContent.markdown)
+      : typeof parsedContent.html === 'string'
+        ? sanitizeChapterHtml(parsedContent.html)
+        : undefined
   const content: LessonContent = {
     ...parsedContent,
-    ...(typeof parsedContent.html === 'string' ? { html: sanitizeChapterHtml(parsedContent.html) } : {}),
+    ...(renderedHtml !== undefined ? { html: renderedHtml } : {}),
     ...(parsedContent.multi ? {
       multi: parsedContent.multi.map((m) => ({
         ...m,
-        content: { ...m.content, ...(m.content.html ? { html: sanitizeChapterHtml(m.content.html) } : {}) },
+        content: {
+          ...m.content,
+          ...(m.content.markdown ? { html: markdownToSafeHtml(m.content.markdown) }
+            : m.content.html ? { html: sanitizeChapterHtml(m.content.html) } : {}),
+        },
       })),
     } : {}),
   }
@@ -84,70 +102,37 @@ export default async function WatchPage({
   const nextHref = next ? `${watchBase}/watch/${next.lesson.id}` : undefined
 
   return (
-    <div className="min-h-screen bg-white text-[var(--color-text-on-light)]">
-      <ReaderTopBar title={course.title} percent={percent} closeHref={`/dashboard/course/${course.id}`} />
-
-      <WatchSidebar
+    <>
+      <link rel="stylesheet" href="/reader-ref.css" />
+      <ReaderTopBar title={course.title} percent={percent} closeHref="/dashboard/courses" />
+      <WatchLayout
+        courseId={course.id}
+        courseTitle={course.title}
         chapters={curriculum.map((c) => ({
           id: c.chapter.id,
           title: c.chapter.title,
           lessons: c.lessons.map((l) => ({ id: l.id, title: l.title, lesson_type: l.lesson_type })),
         }))}
         activeLessonId={lesson.id}
-        completedIds={completedIds}
+        completedIds={[...completedIds]}
         percent={percent}
-        courseId={course.id}
-        basePath="/student/courses"
-        description={course.short_description || course.description}
-      />
-
-      <main className="ml-0 min-h-screen bg-white pb-[74px] pt-[72px] xl:ml-[400px]">
-        <div className="relative mx-auto max-w-[980px] px-[22px]">
-          <Link
-            href={`/dashboard/course/${course.id}`}
-            className="absolute -top-[64px] left-[22px] inline-flex h-[20px] items-center rounded-full bg-[#6662ff] px-2.5 text-[12px] font-medium text-white no-underline"
-          >
-            Close
-          </Link>
-          <CopyLinkButton />
-
-          {access.allowed && accessDays && enrollmentStart ? (
-            <AccessCountdown startsAt={enrollmentStart} days={accessDays} />
-          ) : null}
-
-          {access.allowed && lesson.lesson_type === 'download' && content.fileMediaId ? (
-            <DownloadBox
-              href={`/api/media/file?mediaId=${encodeURIComponent(content.fileMediaId)}&lessonId=${encodeURIComponent(lesson.id)}&download=1`}
-              label={`Download ${content.fileName || 'lesson file'}`}
-            />
-          ) : null}
-
-          <LessonPlayer
-            lessonId={String(lesson.id)}
-            title={lesson.title}
-            lessonType={lesson.lesson_type}
-            content={content}
-            fallbackText={safeFallback}
-            durationSec={lesson.duration_sec}
-            completed={!!own?.completed}
-            lastPositionSec={own?.last_position_sec ?? 0}
-            courseTitle={course.title}
-            courseId={course.id}
-            nextHref={nextHref}
-            prevHref={prev ? `${watchBase}/watch/${prev.lesson.id}` : undefined}
-            percent={percent}
-            lockedReason={lockedReason}
-            readerMode
-          />
-        </div>
-      </main>
-
-      <ReaderBottomBar
         lessonId={String(lesson.id)}
-        courseId={course.id}
+        lessonTitle={lesson.title}
+        lessonType={lesson.lesson_type}
+        content={content}
+        fallbackText={safeFallback}
+        durationSec={lesson.duration_sec}
+        completed={!!own?.completed}
+        lastPositionSec={own?.last_position_sec ?? 0}
         nextHref={nextHref}
-        completed={!!own?.completed && percent === 100}
+        prevHref={prev ? `${watchBase}/watch/${prev.lesson.id}` : undefined}
+        lockedReason={lockedReason}
+        countdown={access.allowed && accessDays && enrollmentStart ? { startsAt: enrollmentStart, days: accessDays } : null}
+        download={access.allowed && lesson.lesson_type === 'download' && content.fileMediaId ? {
+          href: `/api/media/file?mediaId=${encodeURIComponent(content.fileMediaId)}&lessonId=${encodeURIComponent(lesson.id)}&download=1`,
+          label: `Download ${content.fileName || 'lesson file'}`,
+        } : null}
       />
-    </div>
+    </>
   )
 }

@@ -358,3 +358,14 @@ export async function countActiveMembers(spaceId: string | number): Promise<numb
     return 0
   }
 }
+
+/** True if the user is a moderator/admin of the space, or a platform admin. */
+export async function isSpaceModerator(
+  uid: string | null | undefined, spaceId: string | number,
+): Promise<boolean> {
+  if (!uid) return false
+  const { isAdminActor } = await import('@/lib/rbac')
+  if (await isAdminActor(uid)) return true
+  const member = await getMembership(uid, spaceId)
+  return !!member && member.status === 'active' && (member.role === 'moderator' || member.role === 'admin')
+}

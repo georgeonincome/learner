@@ -5,7 +5,7 @@ import { AccountSettings } from '@/components/account/AccountSettings'
 import { DashboardShell } from '../_components/DashboardShell'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Profile — SavvyPro' }
+export const metadata = { title: ' Profile' }
 
 /** Student profile — stacked account settings cards inside the dashboard shell. */
 export default async function ProfilePage() {
@@ -20,7 +20,7 @@ export default async function ProfilePage() {
   } : null
 
   return (
-    <DashboardShell active="Profile" contentClassName="p-7">
+    <DashboardShell active="Profile">
       <AccountSettings profile={profile} email={user.email ?? ''} emailVerified={user.emailVerified} />
     </DashboardShell>
   )

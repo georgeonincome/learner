@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/Button'
 
 interface MembershipStatus {
@@ -33,6 +34,7 @@ const SIGNED_OUT: JoinState = {
  * a purchase gate until an entitlement exists. Joining never grants access.
  */
 export function JoinButton({ spaceId }: { spaceId: string }) {
+  const router = useRouter()
   const [state, setState] = useState<JoinState | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -67,6 +69,7 @@ export function JoinButton({ spaceId }: { spaceId: string }) {
       const data = (await res.json()) as { error?: string }
       if (!res.ok) throw new Error(data.error || 'Could not join this group')
       await load()
+      router.refresh()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not join this group')
     } finally {
@@ -84,6 +87,7 @@ export function JoinButton({ spaceId }: { spaceId: string }) {
       const data = (await res.json()) as { error?: string }
       if (!res.ok) throw new Error(data.error || 'Could not leave this group')
       await load()
+      router.refresh()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not leave this group')
     } finally {

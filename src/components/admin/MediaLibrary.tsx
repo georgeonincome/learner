@@ -57,6 +57,17 @@ export function MediaLibrary() {
     finally { setBusy(false); if (fileRef.current) fileRef.current.value = '' }
   }
   async function copy(url: string) { await navigator.clipboard.writeText(url).catch(() => {}); setMsg(`Copied ${url}`) }
+  async function remove(id: string, filename: string) {
+    if (!window.confirm(`Delete “${filename}”? This removes the file and cannot be undone.`)) return
+    setMsg('')
+    try {
+      const r = await fetch(`/api/admin/media?id=${encodeURIComponent(id)}`, { method: 'DELETE' })
+      const j = await r.json().catch(() => ({}))
+      if (!r.ok) throw new Error(j.error || 'Delete failed')
+      setMsg(`Deleted: ${filename}`)
+      await load()
+    } catch (err) { setMsg(err instanceof Error ? err.message : 'Delete failed') }
+  }
 
   return (
     <div className="rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-6 mt-8">
@@ -80,9 +91,10 @@ export function MediaLibrary() {
                 <div className="w-full h-24 flex items-center justify-center rounded-[6px] bg-[var(--color-bg-surface-elevated)] text-xs text-[var(--color-text-muted)] mb-2 uppercase">{m.mime?.split('/')[1] ?? 'file'}</div>
               )}
               <p className="text-xs text-[var(--color-text-secondary)] truncate">{m.filename}</p>
-              <div className="mt-1 flex gap-3">
+              <div className="mt-1 flex gap-3 flex-wrap">
                 <button type="button" onClick={() => copy(m.url)} className="text-xs text-[var(--color-primary-text)] hover:underline cursor-pointer">Copy URL</button>
                 <button type="button" onClick={() => copy(String(m.id))} className="text-xs text-[var(--color-primary-text)] hover:underline cursor-pointer">Copy ID</button>
+                <button type="button" onClick={() => remove(String(m.id), m.filename)} className="text-xs text-[var(--color-danger)] hover:underline cursor-pointer">Delete</button>
               </div>
             </div>
           ))}

@@ -1,0 +1,157 @@
+/*
+ * marketplace.css — faithful reproduction of the reference EzyCourse
+ * marketplace (/courses) used by SavvyPro. Scoped under .marketplace-ref.
+ * Values are taken from the captured savvypro.org marketplace CSS.
+ */
+
+.marketplace-ref {
+  --primary: #6662ff;
+  --primary-hover: #3a34df;
+  --white: #fff;
+  min-height: 100vh;
+  padding-top: 75px;
+  padding-bottom: 50px;
+  background: #fff;
+  font-family: Figtree, ui-sans-serif, system-ui, sans-serif;
+  color: #1a1a1a;
+}
+.marketplace-ref .container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+@media (min-width: 1200px) { .marketplace-ref .container { max-width: 1200px; } }
+@media (min-width: 1400px) { .marketplace-ref .container { max-width: 1400px; } }
+
+.marketplace-ref .mp_layout { display: flex; gap: 24px; align-items: flex-start; }
+
+/* ---- Filter sidebar ---- */
+.marketplace-ref .marketplace_filter_sidebar {
+  flex: 0 0 260px;
+  width: 260px;
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 10px;
+  padding: 18px;
+  position: sticky;
+  top: 95px;
+  display: none;
+}
+@media (min-width: 992px) { .marketplace-ref .marketplace_filter_sidebar { display: block; } }
+.marketplace-ref .filter_title { font-size: 18px; font-weight: 600; margin: 0 0 12px; color: #202931; }
+.marketplace-ref .sidebar_filter_collapse { border: 0; }
+.marketplace-ref .filter_group { border-top: 1px solid #ececec; padding: 12px 0; }
+.marketplace-ref .filter_group:first-of-type { border-top: 0; }
+.marketplace-ref .filter_group_head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; font-size: 14px; color: #202931; cursor: pointer; list-style: none;
+}
+.marketplace-ref .filter_group_head::-webkit-details-marker { display: none; }
+.marketplace-ref .filter_checkbox { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 5px 0; cursor: pointer; color: #4d4d4d; }
+.marketplace-ref .filter_checkbox input { width: 15px; height: 15px; accent-color: var(--primary); }
+.marketplace-ref .filter_count { color: #94a3b8; margin-left: auto; font-size: 13px; }
+
+/* ---- Main ---- */
+.marketplace-ref .marketplace_content { flex: 1 1 auto; min-width: 0; }
+.marketplace-ref .marketplace_top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.marketplace-ref .marketplace_top h1 { font-size: 30px; font-weight: 700; line-height: 1.2; color: #000; margin: 0; }
+@media (max-width: 767px) { .marketplace-ref .marketplace_top h1 { font-size: 22px; } }
+.marketplace-ref .mp_search {
+  height: 42px; width: 300px; max-width: 100%; border: 1px solid #d9d9d9; border-radius: 8px;
+  padding: 0 14px; font-size: 14px; color: #202931; background: #fff;
+}
+.marketplace-ref .mp_search:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.marketplace-ref .mp_sort { height: 42px; border: 1px solid #d9d9d9; border-radius: 8px; padding: 0 12px; font-size: 14px; background: #fff; color: #202931; }
+
+/* category pills */
+.marketplace-ref .mp_pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.marketplace-ref .mp_pill {
+  border-radius: 35px; border: 1px solid #d9d9d9; padding: 6px 16px; cursor: pointer;
+  font-size: 14px; font-weight: 500; line-height: 1.2; color: #4d4d4d; background: #fff; transition: all .3s ease;
+}
+.marketplace-ref .mp_pill._active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* ---- Grid + cards ---- */
+.marketplace-ref .mp_grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 20px; }
+.marketplace-ref .marketplace_crd { min-width: 0; }
+.marketplace-ref .marketplace_crd_titl,
+.marketplace-ref .marketplace_crd_txt { overflow-wrap: anywhere; word-break: break-word; }
+@media (min-width: 640px) { .marketplace-ref .mp_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .marketplace-ref .mp_grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.marketplace-ref .marketplace_crd { padding-bottom: 24px; height: 100%; }
+.marketplace-ref .marketplace_crd_inr {
+  padding: 16px; background-color: #fff; border-radius: 16px; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #f3f3f3;
+  text-decoration: none; color: inherit; transition: box-shadow .3s ease;
+}
+.marketplace-ref .marketplace_crd_inr:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.marketplace-ref .marketplace_crd_top { position: relative; border-radius: 10px; overflow: hidden; }
+.marketplace-ref .marketplace_crd_tag {
+  color: #fff; font-size: 13px; font-weight: 400; padding: 2px 10px; border-radius: 4px;
+  background-color: #f88823; position: absolute; left: 8px; top: 8px; z-index: 1;
+}
+.marketplace-ref .marketplace_crd_img { max-height: 300px; aspect-ratio: 16 / 9; object-fit: cover; width: 100%; display: block; }
+.marketplace-ref .marketplace_crd_titl { color: #000; font-size: 18px; font-weight: 500; margin-top: 16px; cursor: pointer; }
+.marketplace-ref .marketplace_crd_inr:hover .marketplace_crd_titl { color: #5551ff; }
+.marketplace-ref .marketplace_crd_txt { color: #1a1a1a; font-size: 14px; line-height: 21px; margin-top: 14px; }
+.marketplace-ref .marketplace_crd_dtls { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1; }
+.marketplace-ref .marketplace_crd_dtls_ul1 { margin-top: 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; list-style: none; padding: 0; }
+.marketplace-ref .marketplace_crd_dtls_ul1 li { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #4d4d4d; }
+.marketplace-ref .marketplace_crd_dtls_ul1 li svg { width: 20px; height: 20px; color: var(--primary); }
+.marketplace-ref .marketplace_crd_price { color: #000a0e; font-size: 20px; font-weight: 600; margin-top: 14px; }
+.marketplace-ref .marketplace_crd_price del { color: grey; font-size: 18px; margin-right: 8px; }
+.marketplace-ref .marketplace_crd_price .free { color: var(--primary); }
+.marketplace-ref .marketplace_crd_dtls_btm {
+  display: flex; align-items: center; justify-content: space-between; margin-top: 14px;
+  padding-top: 14px; border-top: 1px solid #d9d9d9;
+}
+.marketplace-ref .marketplace_crd_dtls_btm_ul { display: flex; align-items: center; gap: 4px; list-style: none; padding: 0; margin: 0; }
+.marketplace-ref .marketplace_crd_dtls_btm_ul li { font-weight: 500; font-size: 13px; color: #4d4d4d; }
+.marketplace-ref .marketplace_crd_dtls_star { display: flex; align-items: center; gap: 2px; color: #f79009; }
+.marketplace-ref .marketplace_crd_dtls_star svg { width: 14px; height: 14px; fill: #f79009; }
+.marketplace-ref .marketplace_crd_dtls_star_num { margin-top: 2px; font-size: 12px; }
+
+/* ---- Pagination ---- */
+.marketplace-ref .mp_pgntn { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+.marketplace-ref .mp_pgntn button {
+  min-width: 36px; height: 36px; border-radius: 6px; border: 1px solid #d9d9d9; background: #fff;
+  color: #202931; font-size: 14px; cursor: pointer; padding: 0 10px;
+}
+.marketplace-ref .mp_pgntn button._active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.marketplace-ref .mp_pgntn button:disabled { opacity: .4; cursor: default; }
+
+.marketplace-ref .mp_empty { padding: 60px 0; text-align: center; color: #94a3b8; }
+.marketplace-ref .mp_count { font-size: 13px; color: #94a3b8; margin: 0 0 12px; }
+
+@media (max-width: 767px) {
+  .marketplace-ref .marketplace_top > div { width: 100%; }
+  .marketplace-ref .mp_search { width: 100%; }
+  .marketplace-ref .mp_sort { flex: 1 1 auto; min-width: 0; }
+  .marketplace-ref .mp_layout { gap: 0; }
+}
+
+/* ---- Books curated landing ---- */
+.marketplace-ref.books-ref { padding-top: 75px; }
+.marketplace-ref .books-hero {
+  background: linear-gradient(135deg, #6662ff 0%, #3a34df 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 48px 32px;
+  margin-bottom: 32px;
+}
+.marketplace-ref .books-hero h1 { font-size: 43px; font-weight: 700; line-height: 1.1; margin: 0 0 12px; color: #fff; }
+.marketplace-ref .books-hero p { margin: 0; font-size: 16px; line-height: 1.6; color: #e0dfff; max-width: 640px; }
+@media (max-width: 767px) { .marketplace-ref .books-hero { padding: 32px 20px; } .marketplace-ref .books-hero h1 { font-size: 32px; } }
+.marketplace-ref .books-grid { margin-bottom: 8px; }
+.marketplace-ref .books-paperback {
+  margin-top: 24px; background: #f7f7ff; border: 1px solid #e0dfff; border-radius: 16px;
+  padding: 32px; text-align: center;
+}
+.marketplace-ref .books-paperback h2 { margin: 0 0 8px; font-size: 24px; color: #202931; }
+.marketplace-ref .books-paperback p { margin: 0 0 18px; color: #5b6475; }
+.marketplace-ref .books-paperback_btn {
+  display: inline-block; background: var(--primary); color: #fff; text-decoration: none;
+  padding: 12px 28px; border-radius: 8px; font-weight: 600; transition: background .3s ease;
+}
+.marketplace-ref .books-paperback_btn:hover { background: var(--primary-hover); }

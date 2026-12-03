@@ -7,7 +7,7 @@ import {
   LayoutDashboard, GraduationCap, BookOpenText, FileText, Library, Users,
   ShoppingCart, ShieldCheck, Bell, Settings2, Image as ImageIcon, MessagesSquare,
   ScrollText, LifeBuoy, CalendarDays, Menu, X, Search, ArrowUpRight,
-  CircleHelp, Crown,
+  CircleHelp, Crown, Target,
 } from 'lucide-react'
 
 /**
@@ -53,6 +53,12 @@ const GROUPS: NavGroup[] = [
       { label: 'Students', href: '/admin/users', icon: Users },
       { label: 'Orders', href: '/admin/orders', icon: ShoppingCart },
       { label: 'Memberships', href: '/admin/memberships', icon: Crown },
+    ],
+  },
+  {
+    title: 'Sales',
+    items: [
+      { label: 'Leads & pipeline', href: '/admin/leads', icon: Target },
     ],
   },
   {

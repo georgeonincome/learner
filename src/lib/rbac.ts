@@ -29,6 +29,8 @@ export const PERMISSIONS = {
   SETTINGS_MANAGE: 'settings.manage',
   AUDIT_VIEW: 'audit.view',
   SUPPORT_MANAGE: 'support.manage',
+  LEADS_VIEW: 'leads.view',
+  LEADS_MANAGE: 'leads.manage',
 } as const
 
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS]

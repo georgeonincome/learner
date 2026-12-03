@@ -3,24 +3,17 @@ import { AppSurface } from '@/components/layout/AppSurface'
 import { getSessionUser } from '@/lib/session'
 import { query } from '@/lib/turso'
 import { banner } from './reference-images'
-import { CONTAINER } from '@/lib/layout'
+import { DashboardMenuToggle } from './DashboardMenuToggle'
 
 export type DashboardSection = 'Dashboard' | 'Profile' | 'Memberships' | 'Courses' | 'Assignments' | 'Certificates' | 'Marksheet' | 'Books' | 'Reading' | 'Community' | 'Groups' | 'Notifications' | 'Orders'
 
+/** Reference student-dashboard menu (exact labels + order from the capture). */
 const MENU: { label: DashboardSection; href: string }[] = [
   { label: 'Dashboard', href: '/dashboard' },
-  { label: 'Courses', href: '/dashboard/courses' },
-  { label: 'Assignments', href: '/dashboard/assignments' },
-  { label: 'Books', href: '/dashboard/library' },
-  { label: 'Reading', href: '/dashboard/reading' },
-  { label: 'Community', href: '/dashboard/community' },
-  { label: 'Groups', href: '/community' },
-  { label: 'Memberships', href: '/dashboard/memberships' },
-  { label: 'Orders', href: '/dashboard/orders' },
-  { label: 'Notifications', href: '/dashboard/notifications' },
-  { label: 'Certificates', href: '/dashboard/certificates' },
-  { label: 'Marksheet', href: '/dashboard/marksheet' },
   { label: 'Profile', href: '/dashboard/profile' },
+  { label: 'Memberships', href: '/dashboard/memberships' },
+  { label: 'Courses', href: '/dashboard/courses' },
+  { label: 'Certificates', href: '/dashboard/certificates' },
 ]
 
 interface ProfileRow {
@@ -31,24 +24,11 @@ interface ProfileRow {
   email?: string | null
 }
 
-/** Generic student avatar from the reference capture (light ring, grey silhouette). */
-function Avatar({ size = 112 }: { size?: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="relative block shrink-0 overflow-hidden rounded-full border-[5px] border-white bg-[#e2e3e6] shadow-[0_1px_3px_rgba(0,0,0,.12)]"
-      style={{ width: size, height: size }}
-    >
-      <span className="absolute left-1/2 top-[18%] h-[31%] w-[31%] -translate-x-1/2 rounded-full bg-[#9ea1a8]" />
-      <span className="absolute bottom-[-6%] left-1/2 h-[47%] w-[62%] -translate-x-1/2 rounded-[50%_50%_0_0] bg-[#9ea1a8]" />
-    </span>
-  )
-}
-
 /**
- * Shared student dashboard chrome: the profile card and the vertical menu on the
- * left, and one white content card on the right. Every dashboard page renders
- * through this shell so the two columns line up identically across the app.
+ * Shared student dashboard chrome, faithfully reproducing the reference
+ * ezycourse `_stdntPrfl_*` template: a left profile card + vertical menu and a
+ * right `_student_main_content` column. Every dashboard page renders through
+ * this shell so the two columns line up identically across the app.
  */
 export async function DashboardShell({
   active,
@@ -85,50 +65,72 @@ export async function DashboardShell({
   const role = user?.role && user.role !== 'student' ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'Student'
 
   return (
-    <AppSurface>
-      <main className={`dashboard-shell ${CONTAINER} pb-16 pt-9`}>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-          <aside className="w-full shrink-0 lg:w-[274px]">
-            <section className="overflow-hidden rounded-[10px] border border-[#e6e6e6] bg-white">
-              <div className="h-[88px] w-full bg-cover bg-center" style={{ backgroundImage: `url(${banner})` }} />
-              <div className="-mt-[54px] flex flex-col items-center px-3 pb-14 text-center">
-                <Avatar />
-                <p className="mt-4 text-[15px] font-bold leading-[1.3] text-[#111]">{name}</p>
-                <p className="text-[15px] text-[#111]">({points}) Points</p>
-                <p className="mt-0.5 text-[13px] text-[#4b5563]">{role}</p>
+    <AppSurface surfaceClassName="dashboard-ref">
+      <link rel="stylesheet" href="/dashboard-ref.css" />
+      <div className="dashboard-ref">
+        <DashboardMenuToggle />
+        <div className="container mx-auto">
+          <div className="row">
+            <div className="col-12 col-md-4 col-lg-3 col-xl-3 _stdntPrfl_lft_sidebar">
+              <div className="_stdntPrfl_lft">
+              <div className="_stdntPrfl_user _dis_flex_all relative z-[1] !mb-6">
+                <div className="absolute left-0 top-0 z-[-1] h-28 w-full">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={banner} alt="User cover picture" className="h-auto max-h-full object-cover" />
+                </div>
+                <div className="_stdntPrfl_user_pic _mar_b15">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/human_icon.png" alt="User profile picture" className="_stdntPrfl_user_img" />
+                </div>
+                <h1 className="_stdntPrfl_user_titl _text_center _mar_b5 _titl3">{name}</h1>
+                <div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="_gamification_badge_img _mar_b6" src="/badge-01.png" alt="Achievement badge" />
+                </div>
+                <div>
+                  <p style={{ fontWeight: 600 }}>({points}) Points</p>
+                </div>
+                <p className="_stdntPrfl_user_txt _mar_b15">{role}</p>
                 <Link
                   href="/dashboard/profile"
-                  className="mt-5 inline-flex h-[44px] w-[108px] items-center justify-center rounded-[8px] bg-[#6662ff] text-[14px] font-medium text-white no-underline transition-colors hover:bg-[#3a34df]"
+                  className="ant-btn ant-btn-default _edit_btn_prfl ezy_btn_primary sys-primary-bg sys-primary-border"
                 >
-                  Edit
+                  <span>Edit</span>
                 </Link>
               </div>
-            </section>
 
-            <nav aria-label="Student dashboard" className="mt-5 overflow-hidden rounded-[10px] bg-[#f5f6fa] py-1">
-              {MENU.map((item) => {
-                const current = item.label === active
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    aria-current={current ? 'page' : undefined}
-                    className={`flex h-[44px] items-center px-5 text-[14px] no-underline transition-colors ${
-                      current ? 'bg-[#6662ff] font-semibold text-white' : 'text-[var(--color-text-on-light)] hover:bg-[#eceef5]'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                )
-              })}
-            </nav>
-          </aside>
+              <div className="_stdntPrfl_lft_tab _mar_b10 overflow-hidden rounded-[10px]">
+                <div className="_stdntPrfl_lft_tab_itm">
+                  <ul className="_stdntPrfl_lft_ul !p-0" data-label="student-dashboard-menu">
+                    {MENU.map((item) => {
+                      const current = item.label === active
+                      return (
+                        <li key={item.label} className="flex w-full">
+                          <Link
+                            href={item.href}
+                            rel="noreferrer"
+                            aria-current={current ? 'page' : undefined}
+                            className={`_stdntPrfl_lft_li w-full hover:bg-ezy-primary hover:text-ezy-primary-fg ${
+                              current ? 'sys-primary-bg bg-ezy-primary text-ezy-primary-fg' : 'text-black'
+                            }`}
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
 
-          <section className={`min-w-0 flex-1 rounded-[10px] border border-[#e6e6e6] bg-white ${contentClassName}`}>
-            {children}
-          </section>
+          <div className="col-12 col-md-12 col-lg-12 col-xl-9">
+            <main className={`_student_main_content ${contentClassName}`}>{children}</main>
+          </div>
+          </div>
         </div>
-      </main>
+      </div>
     </AppSurface>
   )
 }

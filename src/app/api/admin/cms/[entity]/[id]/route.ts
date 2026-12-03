@@ -75,6 +75,18 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ent
         const row = await updateEntity(e, id, { status: 'draft' }, admin.uid)
         return NextResponse.json({ item: row })
       }
+      case 'set-status': {
+        // Explicit three-way (plus archive/scheduled) status control used by the
+        // admin status dropdown. Any non-'published' status hides the product.
+        const status = String(body.status ?? '').trim()
+        if (!['draft', 'published', 'unpublished', 'archived', 'scheduled'].includes(status)) {
+          return NextResponse.json({ error: 'Invalid status' }, { status: 400 })
+        }
+        const patch: Record<string, any> = { status }
+        if (status === 'published') patch.publish_at = null
+        const row = await updateEntity(e, id, patch, admin.uid)
+        return NextResponse.json({ item: row })
+      }
       case 'archive': {
         const row = await updateEntity(e, id, { status: 'archived' }, admin.uid)
         return NextResponse.json({ item: row })

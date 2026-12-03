@@ -2,6 +2,10 @@ import { NextResponse } from 'next/server'
 import { getTursoClient } from '@/lib/turso'
 import { clientKey, rateLimit } from '@/lib/rate-limit'
 import { formSchema, safeParse } from '@/lib/validation'
+import { recordLeadFromSubmission } from '@/lib/leads'
+
+// Form types that represent a sales lead rather than a low-value list signup.
+const NON_LEAD_FORMS = new Set(['mailing-list', 'newsletter'])
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -50,6 +54,25 @@ export async function POST(req: Request) {
         JSON.stringify(fields || {}),
       ],
     })
+
+    // Mirror lead-bearing submissions into the CRM pipeline (best-effort; a CRM
+    // failure must never fail the original form submission).
+    if (!NON_LEAD_FORMS.has(formType)) {
+      try {
+        const f = fields || {}
+        await recordLeadFromSubmission({
+          email,
+          source: formType,
+          name: typeof name === 'string' ? name : undefined,
+          business: typeof f.business === 'string' ? f.business : undefined,
+          country: typeof f.country === 'string' ? f.country : undefined,
+          interest: typeof message === 'string' ? message : undefined,
+          notes: page ? `Submitted from ${page}` : undefined,
+        })
+      } catch {
+        // ignore — the form_submission row above is the source of truth
+      }
+    }
     return NextResponse.json({ ok: true }, { status: 201 })
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unknown error'

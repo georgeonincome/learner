@@ -9,10 +9,10 @@ import { SiteHeaderServer } from './SiteHeaderServer'
  * white cards with hairline borders on a near-white page background. The surface
  * only supplies the shared site header — individual screens own their content.
  */
-export function AppSurface({ children }: { children: React.ReactNode }) {
+export function AppSurface({ children, surfaceClassName = '' }: { children: React.ReactNode; surfaceClassName?: string }) {
   return (
     <div
-      className="app-surface"
+      className={`app-surface ${surfaceClassName}`.trim()}
       style={{
         minHeight: '100vh',
         background: '#fafafa',

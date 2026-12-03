@@ -104,7 +104,7 @@ export function CheckoutPanel({ entityType, entityId, prices, title, description
         setLoading(false)
         return
       }
-      router.push('/dashboard')
+      router.push('/dashboard/courses')
       router.refresh()
     } catch {
       setError('Network error. Please try again.')

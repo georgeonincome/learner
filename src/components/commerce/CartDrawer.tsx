@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
@@ -36,6 +37,7 @@ const money = (amount: number, currency: string) =>
 export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const router = useRouter()
   const panelRef = useRef<HTMLDivElement>(null)
+  const [mounted, setMounted] = useState(false)
   const [cart, setCart] = useState<CartData>({ items: [], count: 0, subtotal: 0, currency: 'USD' })
   const [loading, setLoading] = useState(true)
   const [busyId, setBusyId] = useState<string | null>(null)
@@ -61,6 +63,10 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
   }, [])
 
   useEffect(() => { if (open) void load() }, [open, load])
+
+  // The drawer is portaled to <body> so it is never trapped inside the header's
+  // backdrop-filter containing block (which otherwise renders it behind the page).
+  useEffect(() => { setMounted(true) }, [])
 
   useEffect(() => {
     if (!open) return
@@ -136,11 +142,11 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
     }
   }
 
-  if (!open) return null
+  if (!open || !mounted) return null
 
   const paidItems = cart.items.filter((i) => !i.free)
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[2000]" role="dialog" aria-modal="true" aria-label="Your Cart">
       <button type="button" aria-label="Close cart" onClick={onClose} className="absolute inset-0 h-full w-full cursor-default bg-black/50" />
       <div
@@ -232,12 +238,10 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
             >
               {checkingOut ? 'Starting checkout…' : 'Continue to checkout'}
             </button>
-            <Link href="/cart" onClick={onClose} className="mt-3 block text-center text-[12px] font-medium text-[#6662ff] no-underline hover:underline">
-              View full cart
-            </Link>
           </div>
         ) : null}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

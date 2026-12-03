@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAdminIdentity, requireAdminPermission } from '@/lib/admin-guard'
 import { PERMISSIONS } from '@/lib/rbac'
-import { isSafeUploadName, listMedia, storeUpload } from '@/lib/media'
+import { isSafeUploadName, listMedia, storeUpload, deleteMedia } from '@/lib/media'
 import { rateLimit } from '@/lib/rate-limit'
 
 export const runtime = 'nodejs'
@@ -49,5 +49,21 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ item: rec }, { status: 201 })
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : 'Upload failed' }, { status: 500 })
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  const admin = await requireAdminPermission(PERMISSIONS.MEDIA_MANAGE)
+  if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  const id = new URL(req.url).searchParams.get('id')
+  if (!id) return NextResponse.json({ error: 'id required' }, { status: 400 })
+  const limit = rateLimit(`media-del:${admin.uid}`, { limit: 60, windowMs: 60_000 })
+  if (!limit.allowed) return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
+  try {
+    const ok = await deleteMedia(id)
+    if (!ok) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    return NextResponse.json({ ok: true })
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : 'Delete failed' }, { status: 500 })
   }
 }

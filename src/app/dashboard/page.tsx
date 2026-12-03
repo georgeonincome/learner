@@ -1,16 +1,20 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { Library, Users, UsersRound, BookOpen, Award, ArrowRight, Clock3 } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { getCurrentUserId, getSessionUser } from '@/lib/session'
 import { listEnrollments, listProgress } from '@/lib/learning'
 import { getCourse, getCurriculum, getBook } from '@/lib/content'
 import { listCertificates } from '@/lib/certificates'
 import { query } from '@/lib/turso'
 import { DashboardShell } from './_components/DashboardShell'
+import { STAT_ICONS } from './_components/stat-icons'
+import { courseRoadmap, courseStart } from './_components/reference-images'
 
 export const dynamic = 'force-dynamic'
 
-/** Student home: the three reference summary tiles plus a real learning overview. */
+export const metadata = { title: 'Dashboard' }
+
+/** Student home — 1:1 with the captured reference dashboard. */
 export default async function DashboardPage() {
   const uid = await getCurrentUserId()
   if (!uid) redirect('/signin?callbackUrl=/dashboard')
@@ -32,116 +36,168 @@ export default async function DashboardPage() {
     const lessonIds = curriculum.flatMap((c) => c.lessons.map((l) => String(l.id)))
     const done = lessonIds.filter((id) => progressRows.some((r) => r.lesson_id === id && r.completed === 1)).length
     const percent = lessonIds.length ? Math.round((done / lessonIds.length) * 100) : 0
-    return { id: course.id, slug: course.slug, title: course.title, percent, done, total: lessonIds.length }
+    const firstIncomplete = curriculum.flatMap((c) => c.lessons).find((l) => !progressRows.some((r) => r.lesson_id === String(l.id) && r.completed === 1))
+    const roadmap = /roadmap|infoprenuer|infopreneur/i.test(course.title + ' ' + course.slug)
+    return {
+      id: course.id,
+      title: course.title,
+      cover: roadmap ? courseRoadmap : courseStart,
+      percent,
+      watchHref: firstIncomplete
+        ? `/student/courses/${course.id}/watch/${firstIncomplete.id}`
+        : `/dashboard/course/${course.id}`,
+    }
   }))
   const activeCourses = courses.filter(Boolean) as NonNullable<typeof courses[number]>[]
 
-  const bookRows = await Promise.all(bookGrants.map((grant) => getBook(grant.entity_id)))
-  const books = bookRows.filter((book): book is NonNullable<typeof book> => book !== null)
+  // Communities the user can see (reference shows the captured public spaces).
+  const spaces = await query<{ id: string; name: string; slug: string; member_count: number; post_count: number | null }>(
+    "SELECT id, name, slug, member_count, post_count FROM community_spaces WHERE status = 'published' ORDER BY id LIMIT 6",
+  ).catch(() => [])
 
   const stats = [
-    { label: 'Courses', value: enrollments.length, href: '/dashboard/courses', icon: Library, iconBg: '#e7f1e8', iconColor: '#c46b74' },
-    { label: 'Communities', value: memberships.length, href: '/dashboard/community', icon: UsersRound, iconBg: '#e7f1e8', iconColor: 'var(--color-primary)' },
-    { label: 'Group', value: groups.length, href: '/community', icon: Users, iconBg: '#e4f3e6', iconColor: '#3cb733' },
+    { key: 'course', label: 'Courses', value: enrollments.length, sub: `(${activeCourses.length} individual courses)`, href: '/dashboard/courses' },
+    { key: 'community', label: 'Communities', value: memberships.length, sub: '', href: '/dashboard/community' },
+    { key: 'group', label: 'Group', value: groups.length, sub: '', href: '/community' },
   ]
 
   return (
     <DashboardShell active="Dashboard" contentClassName="p-7">
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-        {stats.map(({ label, value, href, icon: Icon, iconBg, iconColor }) => (
-          <Link
-            key={label}
-            href={href}
-            aria-label={`${label}: ${value}. Open ${label}`}
-            className="ui-focus flex h-[250px] cursor-pointer flex-col items-center justify-center rounded-[10px] border border-[var(--color-light-gray)] bg-[var(--color-light-gray)] px-4 text-center no-underline shadow-[0_1px_2px_rgba(16,24,40,.06)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:shadow-md focus-visible:border-[var(--color-primary)]"
-          >
-            <span aria-hidden="true" className="flex h-[78px] w-[78px] items-center justify-center rounded-full" style={{ background: iconBg, color: iconColor }}>
-              <Icon size={34} strokeWidth={1.6} />
-            </span>
-            <span className="mt-6 text-[28px] font-bold leading-none text-[#111]">{value}</span>
-            <span className="mt-5 text-[16px] text-[var(--color-text-on-light)]">{label}</span>
-          </Link>
-        ))}
+      <div className="ezy_std_db_summery _box1 _pad_l24 _pad_r24 _pad_t24 _pad_b4 _bg_white">
+        <div className="row">
+          {stats.map(({ key, label, value, sub, href }) => (
+            <div key={key} className={`col-12 col-md-4 col-xl-4 student-db-overview-${key}-card`}>
+              <div className="_stdntDsbrd_crd1 _h_100 _pad_b24">
+                <Link
+                  href={href}
+                  aria-label={`${label}: ${value}. Open ${label}`}
+                  className="_stdntDsbrd_crd1_inr h-100 flex h-full cursor-pointer flex-col items-center justify-center rounded-md px-5 py-6 no-underline lg:py-10"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="_stdntDsbrd_crd1_crcl _dis_flex_all flex-column _b_radious50 _stdntDsbrd_crd1_crcl3 student-db-overview-icon h-20 w-20"
+                    dangerouslySetInnerHTML={{ __html: STAT_ICONS[key] ?? '' }}
+                  />
+                  <h2 className="_titl1 !mt-4 lg:mt-6">{value}</h2>
+                  <p className="_word_break_word _font_size18 !mt-2 text-center">
+                    {label}
+                    {sub ? <><br /><span className="text-gray-500">{sub}</span></> : null}
+                  </p>
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
-      <section className="mt-10">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <div>
-            <h2 className="font-heading text-lg font-bold text-[var(--color-text-on-light)]">Continue learning</h2>
-            <p className="text-[13px] text-[#5b6475]">Pick up where you left off.</p>
-          </div>
-          <Link href="/dashboard/courses" className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--color-primary)] no-underline">All courses <ArrowRight size={14} /></Link>
+      {/* Ongoing courses */}
+      <div className="_stdntDsbrd_crd_itm ezy_std_ongoing_courses _mar_t30">
+        <div className="_stdntDsbrd_crd_itm_top _dis_flex justify-content-between align-items-center">
+          <h2 className="_titl2">Ongoing courses</h2>
+          <Link href="/dashboard/courses" className="_stdntDsbrd_crd_itm_link _cursor_pointer _text_primary _transition3 no-underline">
+            View all <span className="_mar_l10"><ArrowRight size={14} /></span>
+          </Link>
         </div>
-        {activeCourses.length ? (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {activeCourses.map((course) => (
-              <Link key={course.id} href={`/dashboard/course/${course.id}`} className="rounded-xl border border-[var(--color-light-gray)] bg-white p-5 no-underline transition-colors hover:border-[var(--color-primary)]">
-                <h3 className="line-clamp-2 text-[15px] font-semibold text-[var(--color-text-on-light)]">{course.title}</h3>
-                <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-light-gray)]">
-                  <div className="h-full rounded-full bg-[var(--color-primary)]" style={{ width: `${course.percent}%` }} />
+        <div className="_stdntPrfl_crseCrd_sldr_all _mar_t20">
+          <div className="ant-carousel">
+            <div className="slick-slider slick-initialized">
+              <div className="slick-list">
+                <div className="slick-track row">
+                  {activeCourses.map((course) => (
+                    <div key={course.id} className="slick-slide col-12 col-md-6 col-xl-4">
+                      <div>
+                        <div className="_stdntPrfl_crseCrd_sldr">
+                          <div className="_stdntPrfl_crseCrd">
+                            <div className="_stdntPrfl_crseCrd_inr">
+                              <div className="_stdntPrfl_crseCrd_pic">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={course.cover} alt="" className="_stdntPrfl_crseCrd_img" />
+                              </div>
+                              <div className="_stdntPrfl_crseCrd_dtls">
+                                <ul className="_stdntPrfl_crseCrd_ul1 flex">
+                                  <li className="_stdntPrfl_crseCrd_li1_green">Lifetime</li>
+                                </ul>
+                                <Link href={course.watchHref} className="_stdntPrfl_crseCrd_titl _mar_t16 _titl3 _2text_overflow no-underline">
+                                  {course.title}
+                                </Link>
+                                <div className="_stdntPrfl_crseCrd_prcntg _mar_t16">
+                                  <span className="_stdntPrfl_crseCrd_prcntg_line sys-primary-bg" style={{ width: `${course.percent}%` }} />
+                                </div>
+                              </div>
+                              <div className="_stdntPrfl_crseCrd_btm flex flex-col items-center justify-normal gap-[8px]">
+                                <Link href={course.watchHref} className="ant-btn ant-btn-default _btn2 h-10 no-underline">
+                                  <span>Watch</span>
+                                </Link>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                  {!activeCourses.length ? (
+                    <div className="p-6 text-[14px] text-[#5b6475]">
+                      No courses in progress yet. <Link href="/courses" className="text-[var(--color-primary)] no-underline">Browse courses →</Link>
+                    </div>
+                  ) : null}
                 </div>
-                <div className="mt-2 flex items-center justify-between text-[12px] text-[#5b6475]">
-                  <span>{course.done} of {course.total} lessons complete</span>
-                  <span className="font-semibold text-[var(--color-text-on-light)]">{course.percent}%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Communities */}
+      <div className="_stdntDsbrd_crd_itm ezy_std_communities _mar_t20">
+        <div className="_stdntDsbrd_crd_itm_top _dis_flex justify-content-between align-items-center">
+          <h2 className="_titl2">Communities</h2>
+          <Link href="/community" className="_stdntDsbrd_crd_itm_link _cursor_pointer _text_primary _transition3 no-underline">
+            View all <span className="_mar_l10"><ArrowRight size={14} /></span>
+          </Link>
+        </div>
+        <div className="_stdntPrfl_crseCrd_sldr_all _mar_t20">
+          <div className="ant-carousel">
+            <div className="slick-slider slick-initialized">
+              <div className="slick-list">
+                <div className="slick-track row">
+                  {spaces.map((s) => (
+                    <div key={s.id} className="slick-slide col-12 col-md-6 col-xl-4">
+                      <div>
+                        <div className="_stdntPrfl_crseCrd_sldr">
+                          <div className="_stdntPrfl_crseCrd">
+                            <div className="_stdntPrfl_crseCrd_inr _position_relative">
+                              <div className="_stdntPrfl_crseCrd_pic">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={courseStart} alt="" className="_stdntPrfl_crseCrd_img" />
+                              </div>
+                              <div className="_stdntPrfl_crseCrd_dtls">
+                                <ul className="_stdntPrfl_crseCrd_ul1 _mar_b8 flex">
+                                  <li className="_stdntPrfl_crseCrd_li1_green">Lifetime</li>
+                                </ul>
+                                <ul className="_stdntPrfl_crseCrd_ul1 flex">
+                                  <li className="_stdntPrfl_crseCrd_li1">{s.post_count ?? 0} Posts</li>
+                                  <li className="_stdntPrfl_crseCrd_li1">{s.member_count} Members</li>
+                                </ul>
+                                <Link href={`/community/${s.slug || s.id}/`} className="_stdntPrfl_crseCrd_titl _mar_t16 _titl3 _2text_overflow no-underline">
+                                  {s.name}
+                                </Link>
+                              </div>
+                              <div className="_stdntPrfl_crseCrd_btm flex justify-center">
+                                <Link href={`/community/${s.slug || s.id}/`} className="ant-btn ant-btn-default _btn2 flex items-center justify-center no-underline">
+                                  <span className="flex items-center justify-center">View Community</span>
+                                </Link>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-xl border border-dashed border-[#cbd5e1] bg-white p-8 text-center">
-            <Clock3 size={24} className="mx-auto text-[#94a3b8]" />
-            <p className="mt-3 text-[14px] font-medium text-[var(--color-text-on-light)]">No courses in progress yet.</p>
-            <Link href="/courses" className="mt-2 inline-block text-[13px] font-medium text-[var(--color-primary)] no-underline">Browse courses →</Link>
-          </div>
-        )}
-      </section>
-
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        <section>
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="font-heading text-lg font-bold text-[var(--color-text-on-light)]">My library</h2>
-            <Link href="/dashboard/library" className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--color-primary)] no-underline">Library <ArrowRight size={14} /></Link>
-          </div>
-          {books.length ? (
-            <ul className="m-0 list-none space-y-2 p-0">
-              {books.map((book) => (
-                <li key={book.id}>
-                  <Link href={`/student/books/${book.slug}/read`} className="flex items-center gap-3 rounded-lg border border-[var(--color-light-gray)] bg-white p-4 no-underline hover:border-[var(--color-primary)]">
-                    <BookOpen size={18} className="text-[var(--color-primary)]" />
-                    <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-[var(--color-text-on-light)]">{book.title}</span>
-                    <span className="text-[12px] text-[#5b6475]">Read →</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="rounded-xl border border-dashed border-[#cbd5e1] bg-white p-6 text-center text-[13px] text-[#5b6475]">
-              No books in your library yet. <Link href="/books" className="text-[var(--color-primary)] no-underline">Explore books →</Link>
+              </div>
             </div>
-          )}
-        </section>
-
-        <section>
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="font-heading text-lg font-bold text-[var(--color-text-on-light)]">Certificates</h2>
-            <Link href="/dashboard/certificates" className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--color-primary)] no-underline">All certificates <ArrowRight size={14} /></Link>
           </div>
-          {certificates.length ? (
-            <ul className="m-0 list-none space-y-2 p-0">
-              {certificates.slice(0, 5).map((cert) => (
-                <li key={cert.id} className="flex items-center gap-3 rounded-lg border border-[var(--color-light-gray)] bg-white p-4">
-                  <Award size={18} className="text-emerald-600" />
-                  <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-[var(--color-text-on-light)]">{cert.course_title}</span>
-                  <span className="text-[12px] text-[#5b6475]">{new Date(cert.issued_at).toLocaleDateString()}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="rounded-xl border border-dashed border-[#cbd5e1] bg-white p-6 text-center text-[13px] text-[#5b6475]">
-              Certificates are awarded when you complete every lesson in a course.
-            </div>
-          )}
-        </section>
+        </div>
       </div>
     </DashboardShell>
   )

@@ -1,0 +1,231 @@
+/*
+ * reader-prose.css — course-watch / reader content styles, transcribed 1:1 from
+ * the captured reference (_criClm_box1, _quiz_course_area_txt, _quiz_course_txt,
+ * _course_player_content_header_title, ProseMirror). Loaded by the watch page.
+ */
+
+._criClm_box1 {
+  position: relative;
+  padding: 30px 20px 0;
+  min-height: 500px;
+}
+._criClm_box1_vdo_dtls {
+  background: #e0e0e059;
+  padding: 18px 20px;
+}
+._course_player_content_header_title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--black, #101828);
+  line-height: 1.2;
+  text-align: center;
+}
+._quiz_course_area {
+  max-width: 100% !important;
+  padding: 16px;
+  margin: 0 auto;
+}
+._quiz_course_area_txt {
+  margin-top: 10px;
+}
+._quiz_course_txt {
+  text-align: left;
+  padding: 0;
+}
+._tiptap .ProseMirror,
+.ProseMirror {
+  min-height: 300px;
+}
+.ProseMirror iframe {
+  max-width: 100%;
+}
+._course_watch_multi ._criClm_box1 {
+  min-height: auto;
+}
+
+/* Reader prose typography (reference body copy). Course text is not selectable
+ * / copyable (per requirement). */
+.reader-prose {
+  color: var(--color-text-on-light, #212529);
+  font-size: 15px;
+  line-height: 32px;
+  word-break: break-word;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.reader-prose p {
+  margin: 0 0 16px;
+}
+.reader-prose p:last-child {
+  margin-bottom: 0;
+}
+.reader-prose a {
+  color: var(--ezyPrimary, #6662ff);
+  text-decoration: underline;
+  font-weight: 500;
+}
+.reader-prose h1,
+.reader-prose h2,
+.reader-prose h3,
+.reader-prose h4 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 24px 0 12px;
+  color: var(--fg, #101828);
+}
+.reader-prose h1 { font-size: 24px; }
+.reader-prose h2 { font-size: 20px; }
+.reader-prose h3 { font-size: 18px; }
+.reader-prose h4 { font-size: 16px; }
+.reader-prose ul,
+.reader-prose ol {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+.reader-prose ul { list-style: disc; }
+.reader-prose ol { list-style: decimal; }
+.reader-prose li {
+  margin-bottom: 6px;
+}
+.reader-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.reader-prose blockquote {
+  border-left: 3px solid var(--ezyPrimary, #6662ff);
+  padding-left: 16px;
+  margin: 0 0 16px;
+  color: var(--ezyGray600, #3a5478);
+}
+.reader-prose strong { font-weight: 600; }
+.reader-prose em { font-style: italic; }
+
+/* ---- Bottom action bar (web-student-bottom-bar) — 1:1 reference ---- */
+._video_btn_grp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border-top: 1px solid #00336612;
+  min-height: 4.625rem;
+  background: #f6f6f6;
+  width: 100%;
+}
+._video_btn_grp_inr {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 0;
+}
+._dis_flex { display: flex; }
+._mar_l10 { margin-left: 10px; }
+
+._btn1 {
+  height: 44px;
+  font-size: 16px;
+  line-height: 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  background: var(--ezyPrimary, #6662ff);
+  padding: 0 20px;
+  transition: all .3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+._btn1:hover { background: var(--ezyPrimaryHover, #3a34df); color: #fff; }
+._btn1:disabled { opacity: .6; pointer-events: none; }
+
+._btn2 {
+  height: 44px;
+  font-size: 16px;
+  line-height: 21px;
+  border-radius: 6px;
+  color: var(--fg, #101828);
+  font-weight: 500;
+  padding: 0 16px;
+  transition: all .3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  background: #fff;
+  border: 1px solid var(--ezyPrimary, #6662ff);
+  text-decoration: none;
+  cursor: pointer;
+}
+._btn2:hover { color: var(--ezyPrimary, #6662ff); background: #fff; }
+._btn_complete,
+._btn_incomplete,
+._view_content_btn {
+  height: 33px;
+  margin: 0 5px;
+  border-radius: 3px;
+}
+:where(._btn_complete) { background: var(--white, #fff); }
+._view_content_btn { display: inline-flex; }
+.web-student-bottom-bar { background: #f6f6f6; }
+
+/* ---- Sidebar tabs (ant-tabs, captured reference) — 1:1 ---- */
+.course_watch_sidebar_tabs .ant-tabs-nav-list { width: 100%; }
+.course_watch_sidebar_tabs .ant-tabs-tab { flex-grow: 1; justify-content: center; user-select: none; font-size: 1rem; line-height: 1.5rem; }
+.course_watch_sidebar_tabs .ant-tabs-nav-operations { display: none !important; }
+.course_watch_sidebar_tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn,
+.course_watch_sidebar_tabs .ant-tabs-tab:hover .ant-tabs-tab-btn { color: var(--ezyPrimary, #6662ff); }
+.course_watch_sidebar_tabs .ant-tabs-tab-btn { font-weight: 500; color: var(--ezyGray700, #274063); }
+.course_watch_sidebar_tabs .ant-tabs-ink-bar { display: block !important; background-color: var(--ezyPrimary, #6662ff); height: 2px; }
+.course_watch_sidebar_tabs .ant-tabs-tabpane:focus-visible { outline: 2px solid transparent; outline-offset: 2px; }
+.course_watch_chapter [class*="ant-progress-text"] { color: #fff !important; font-size: 8px !important; }
+.course_watch_chapter h3 { text-align: left !important; }
+
+/* Hide scrollbars in the sidebar curriculum scroller. */
+.scrollbar-none::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Lock the course-watch page so only inner panes scroll (not the whole page).
+ * No page scrollbar at all. */
+.course_watch_page {
+  height: calc(100dvh - var(--course-watch-topbar-height));
+  overflow: hidden;
+}
+html:has(.course_watch_page),
+body:has(.course_watch_page) {
+  overflow: hidden !important;
+  height: 100%;
+}
+html:has(.course_watch_page)::-webkit-scrollbar,
+body:has(.course_watch_page)::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Reference primary icon button (copy / more): ezy_btn_primary */
+.ezy_btn_primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.25rem;
+  width: 2.75rem;
+  border: 1px solid var(--ezyPrimary, #6662ff);
+  border-radius: .5rem;
+  background-color: var(--ezyPrimary, #6662ff);
+  color: #fff;
+  padding: .5rem;
+  cursor: pointer;
+}
+.ezy_btn_primary:hover { background-color: var(--ezyPrimaryHover, #3a34df); }
+.ezy_btn_primary.h-9 { height: 2.25rem; min-height: 2.25rem; }
+.ezy_btn_primary.min-w-5 { min-width: 2.75rem; width: 2.75rem; }

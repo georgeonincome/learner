@@ -2,34 +2,53 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import brand from '@/content/brand.json'
-import homeData from '@/content/home.json'
-import { CONTAINER } from '@/lib/layout'
 import { CartDrawer } from '@/components/commerce/CartDrawer'
 
 /**
- * SavvyPro reference navbar.
+ * SavvyPro reference navbar — reconstructed 1:1 from the captured EzyCourse
+ * header (markup + stylesheet). The DOM uses the reference's own class names
+ * (`_stMenu*`, `sys-*`, `_menu_*`); their exact rules live in
+ * src/styles/navbar-ref.css (extracted verbatim from the reference CSS).
  *
- * Logged out: public menu + STUDENT LOGIN + Sign up / Login. The authenticated
- * rail (messages, notifications, profile, cart) is NOT rendered at all.
- * Logged in: the same public menu, MY DASHBOARD, and the authenticated rail.
- *
- * Exactly one nav item carries the reference active colour (var(--color-primary-hover)); idle
- * items are var(--color-text-on-light) and hover uses the CTA purple (var(--color-primary)).
+ * Two distinct menus, exactly as captured:
+ *  - Logged OUT: Home · Starting a Business · Learn Digital Skills · Grow My
+ *    Business · Build Your Expert Business · Business Solutions · Books ·
+ *    Contact Us · STUDENT LOGIN, then a filled dark "Sign up" + outlined
+ *    "Login" and the hamburger (shown <1200px by the reference CSS).
+ *  - Logged IN: Home · Courses · Learn Digital Skills · Private Lessons ·
+ *    Books · CMO Services · Contact Us · STUDENT LOGIN, then the authenticated
+ *    rail (Messages, Notifications, profile → Account/Logout, Cart).
  */
 type NavItem = { label: string; href: string; match?: string[] }
 type HeaderUser = { name?: string; email?: string } | null
 
-const NAV: NavItem[] = (homeData as { nav: { label: string; href: string }[] }).nav
+const NAV_LOGGED_OUT: NavItem[] = [
+  { label: 'Starting a Business', href: '/getting-started-page' },
+  { label: 'Learn Digital Skills', href: '/learn-digital-skills' },
+  { label: 'Grow My Business', href: '/grow-my-business' },
+  { label: 'Build Your Expert Business', href: '/build-your-expert-business' },
+  { label: 'Business Solutions', href: '/business-solutions' },
+  { label: 'Books', href: '/books' },
+  { label: 'Contact Us', href: '/contact-us' },
+  { label: 'STUDENT LOGIN', href: '/signin', match: ['/signin', '/login'] },
+]
+
+const NAV_LOGGED_IN: NavItem[] = [
+  { label: 'Courses', href: '/courses' },
+  { label: 'Learn Digital Skills', href: '/learn-digital-skills' },
+  { label: 'Private Lessons', href: '/learning-with-a-coach' },
+  { label: 'Books', href: '/books' },
+  { label: 'CMO Services', href: '/business-solutions' },
+  { label: 'Contact Us', href: '/contact-us' },
+  // Logged-in users get Dashboard where logged-out users see STUDENT LOGIN.
+  { label: 'Dashboard', href: '/dashboard', match: ['/dashboard'] },
+]
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]'
-const IDLE = `no-underline text-center text-base font-medium leading-tight text-black transition-colors hover:text-[var(--color-primary-hover)] ${FOCUS}`
-const ACTIVE = `no-underline text-center text-base font-semibold leading-tight text-[var(--color-primary-hover)] ${FOCUS}`
 const ICON_BTN =
   'relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e2e2ea] bg-white text-[var(--color-primary)] transition-colors hover:bg-[var(--color-light-gray)]'
-
-const SIGNIN = (callback: string) => `/signin?callbackUrl=${encodeURIComponent(callback)}`
 
 function isMatch(item: NavItem, pathname: string): boolean {
   const targets = item.match?.length ? item.match : [item.href]
@@ -44,16 +63,20 @@ export function Header({ user = null, cartCount = 0, unread = 0 }: {
   unread?: number
 }) {
   const pathname = usePathname()
+  const router = useRouter()
   const [open, setOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
   const [messagesOpen, setMessagesOpen] = useState(false)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [profileOpen, setProfileOpen] = useState(false)
+  const [loggingOut, setLoggingOut] = useState(false)
   const [inbox, setInbox] = useState<{ id: string; title?: string; message?: string; body?: string; created_at?: string }[]>([])
 
   useEffect(() => {
     setOpen(false)
     setMessagesOpen(false)
     setNotificationsOpen(false)
+    setProfileOpen(false)
   }, [pathname])
 
   // Real notification inbox (only for signed-in users).
@@ -65,18 +88,20 @@ export function Header({ user = null, cartCount = 0, unread = 0 }: {
       .catch(() => setInbox([]))
   }, [notificationsOpen, user])
 
-  // STUDENT LOGIN becomes MY DASHBOARD once authenticated; keep the href as
-  // the source of truth for active state (never the label).
-  const navItems: NavItem[] = NAV.map((item) =>
-    item.label === 'STUDENT LOGIN'
-      ? {
-          ...item,
-          label: user ? 'MY DASHBOARD' : 'STUDENT LOGIN',
-          href: user ? '/dashboard' : item.href,
-          match: user ? ['/dashboard'] : ['/signin', '/login'],
-        }
-      : item,
-  )
+  async function logout() {
+    if (loggingOut) return
+    setLoggingOut(true)
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' })
+    } catch {
+      /* ignore network error — cookie is cleared server-side regardless */
+    }
+    setProfileOpen(false)
+    router.push('/')
+    router.refresh()
+  }
+
+  const navItems = user ? NAV_LOGGED_IN : NAV_LOGGED_OUT
 
   // Pick the longest matching href so nested routes stay on the most specific
   // item and there is only ever ONE active highlight.
@@ -87,150 +112,185 @@ export function Header({ user = null, cartCount = 0, unread = 0 }: {
   const notificationsHref = '/dashboard/notifications'
   const messagesHref = '/dashboard/community'
   const profileHref = '/dashboard/profile'
+  const accountHref = '/dashboard'
 
   return (
-    <header className="sticky left-0 top-0 z-[1000] w-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
-      <div className={CONTAINER}>
-        <div className="flex h-[75px] w-full items-center justify-between gap-4">
-          <Link href="/" aria-label={`${brand.name} home`} className="flex h-full shrink-0 items-center no-underline">
-            <img src="/assets/savvypro-logo.jpg" alt="SavvyPro" className="h-auto max-h-[60px] w-auto max-w-[96px] min-[440px]:max-w-[128px] sm:max-w-[160px] object-contain" />
-          </Link>
+    <header className="navbar-ref _stMenu sticky left-0 top-0 z-[1000] w-full border-b border-gray-100 sys-navbar-bg">
+      <div className="container mx-auto px-2.5 sm:px-5">
+        <div className="_stMenu_inr d-flex flex flex-nowrap h-[75px] w-full items-center justify-between gap-x-4 py-2">
+          {/* Logo */}
+          <div className="_stMenu_logo h-full shrink-0 grow-0 basis-auto">
+            <Link href="/" aria-label={`${brand.name} home`} className="_stMenu_logo_lnk flex h-full max-w-24 flex-col items-center justify-center no-underline min-[440px]:max-w-32 sm:max-w-40">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/savvypro-logo.jpg" alt="SavvyPro" className="_stMenu_logo_img" style={{ width: 'auto' }} />
+            </Link>
+          </div>
 
-          <nav aria-label="Primary" className="hidden max-w-[720px] flex-1 items-center justify-center xl:flex">
-            <ul className="m-0 flex list-none items-center gap-x-5 p-0">
-              {navItems.map((item) => {
-                const active = item.href === activeHref
-                return (
-                  <li key={item.href} className="relative">
-                    <Link href={item.href} aria-current={active ? 'page' : undefined} className={active ? ACTIVE : IDLE}>
-                      {item.label}
-                    </Link>
-                  </li>
-                )
-              })}
+          {/* Primary menu (hidden <1200px and replaced by the hamburger via the reference CSS) */}
+          <div className="_stMenu_mdl_all">
+            <div className="_stMenu_mdl flex-1">
+              <ul className="_stMenu_mdl_ul d-flex flex mx-auto">
+                {navItems.map((item) => {
+                  const active = item.href === activeHref
+                  return (
+                    <li key={item.label} className="_stMenu_mdl_li1">
+                      <span className="_stMenu_mdl_li1_span">
+                        <Link href={item.href} aria-current={active ? 'page' : undefined} className={`_stMenu_mdl_txt nv-link${active ? ' nv-active' : ''}`}>
+                          {item.label}
+                        </Link>
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </div>
+
+          {/* Right side */}
+          {!user ? (
+            <ul className="_stMenu_mdl_r8_ul d-flex flex align-items-center h-full gap-x-2">
+              <li className="_stMenu_mdl_r8_li _stMenu_signUp">
+                <span>
+                  <Link href="/signup" className="_stMenu_mdl_r8_li_lnk sys-primary-button-text sys-primary-bg flex h-full items-center justify-center rounded-lg border bg-gray-900 !px-4 !py-2 text-base font-normal text-white transition-colors duration-300 ease-in-out hover:bg-gray-700 no-underline">Sign up</Link>
+                </span>
+              </li>
+              <li className="_stMenu_mdl_r8_li _stMenu_logIn">
+                <span>
+                  <Link href="/login" className="_stMenu_mdl_r8_li_lnk sys-secondary-button-text sys-secondary-button-bg flex h-full items-center justify-center rounded-lg border !px-4 !py-2 text-base transition-colors duration-300 ease-in-out no-underline">Login</Link>
+                </span>
+              </li>
             </ul>
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2">
-            {!user ? (
-              /* Logged-out: reference order is filled Sign up, outlined Login,
-                 with the cart visible at every breakpoint. */
-              <>
-                <div className="hidden items-center gap-2 sm:flex">
-                  <Link href="/signup" className="no-underline rounded-lg bg-[var(--color-primary)] px-4 py-2 text-base font-medium text-white transition-colors hover:bg-[var(--color-primary-hover)]">Sign up</Link>
-                  <Link href="/login" className="no-underline rounded-lg border border-[var(--color-border)] bg-white px-4 py-2 text-base font-medium text-black transition-colors hover:bg-[var(--color-light-gray)]">Login</Link>
-                </div>
-                <Link href="/cart" className="relative flex items-center gap-1.5 text-[var(--color-primary)] no-underline hover:text-[var(--color-primary-hover)]" aria-label="Cart">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
-                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          ) : (
+            <div className="hidden min-[1200px]:flex items-center gap-2">
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-label="Messages"
+                  aria-expanded={messagesOpen}
+                  onClick={() => { setMessagesOpen((v) => !v); setNotificationsOpen(false); setProfileOpen(false) }}
+                  className={`${ICON_BTN} bg-[var(--color-primary)]`}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 4 11.5a8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z" />
+                    <path d="M8 11h8M8 14h5" />
                   </svg>
-                  <span className="hidden text-sm font-semibold sm:inline">Cart</span>
-                  {cartCount > 0 ? <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ff007a] px-1 text-[10px] font-bold text-white">{cartCount}</span> : null}
-                </Link>
-              </>
-            ) : (
-              <>
-                <div className="relative hidden sm:block">
-                  <button
-                    type="button"
-                    aria-label="Messages"
-                    aria-expanded={messagesOpen}
-                    onClick={() => { setMessagesOpen((v) => !v); setNotificationsOpen(false) }}
-                    className={`${ICON_BTN} bg-[var(--color-primary)]`}
-                  >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 4 11.5a8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z" />
-                      <path d="M8 11h8M8 14h5" />
-                    </svg>
-                  </button>
-                  {messagesOpen ? (
-                    <div className="absolute right-0 top-[46px] w-[360px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-[var(--color-border)] bg-white shadow-xl">
-                      <p className="border-b border-[var(--color-border)] px-4 py-3 text-sm font-semibold text-[var(--color-text-on-light)]">Messages</p>
-                      <Link href={messagesHref} onClick={() => setMessagesOpen(false)} className="block bg-[var(--color-primary)] py-3 text-center text-sm font-semibold text-white no-underline">Open community messages</Link>
-                    </div>
-                  ) : null}
-                </div>
+                </button>
+                {messagesOpen ? (
+                  <div className="absolute right-0 top-[46px] w-[360px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-[var(--color-border)] bg-white shadow-xl">
+                    <p className="border-b border-[var(--color-border)] px-4 py-3 text-sm font-semibold text-[var(--color-text-on-light)]">Messages</p>
+                    <Link href={messagesHref} onClick={() => setMessagesOpen(false)} className="block bg-[var(--color-primary)] py-3 text-center text-sm font-semibold text-white no-underline">Open community messages</Link>
+                  </div>
+                ) : null}
+              </div>
 
-                <div className="relative hidden sm:block">
-                  <button
-                    type="button"
-                    aria-label="Notifications"
-                    aria-expanded={notificationsOpen}
-                    onClick={() => { setNotificationsOpen((v) => !v); setMessagesOpen(false) }}
-                    className={ICON_BTN}
-                  >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
-                      <path d="M13.7 21a2 2 0 0 1-3.4 0" />
-                    </svg>
-                    {unread > 0 ? (
-                      <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-primary)] px-1 text-[10px] font-bold text-white">{unread}</span>
-                    ) : null}
-                  </button>
-                  {notificationsOpen ? (
-                    <div className="absolute right-0 top-[46px] w-[360px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-[var(--color-border)] bg-white shadow-xl">
-                      <p className="border-b border-[var(--color-border)] px-4 py-3 text-sm font-semibold text-[var(--color-text-on-light)]">Notification</p>
-                      {inbox.length === 0 ? (
-                        <p className="px-4 py-8 text-center text-sm text-[#5b6475]">You are all caught up.</p>
-                      ) : (
-                        <ul className="m-0 max-h-[280px] list-none overflow-auto p-0">
-                          {inbox.map((n) => (
-                            <li key={n.id} className="border-b border-[var(--color-border)] px-4 py-2.5">
-                              <p className="text-[13px] font-medium text-[var(--color-text-on-light)]">{n.title || n.message || n.body}</p>
-                              {n.created_at ? <p className="text-[11px] text-[#9ca3af]">{new Date(n.created_at).toLocaleString()}</p> : null}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      <Link href={notificationsHref} onClick={() => setNotificationsOpen(false)} className="block w-full bg-[var(--color-primary)] py-3 text-center text-sm font-semibold text-white no-underline">See All Notifications</Link>
-                    </div>
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-label="Notifications"
+                  aria-expanded={notificationsOpen}
+                  onClick={() => { setNotificationsOpen((v) => !v); setMessagesOpen(false); setProfileOpen(false) }}
+                  className={ICON_BTN}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                    <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+                  </svg>
+                  {unread > 0 ? (
+                    <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-primary)] px-1 text-[10px] font-bold text-white">{unread}</span>
                   ) : null}
-                </div>
+                </button>
+                {notificationsOpen ? (
+                  <div className="absolute right-0 top-[46px] w-[360px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-[var(--color-border)] bg-white shadow-xl">
+                    <p className="border-b border-[var(--color-border)] px-4 py-3 text-sm font-semibold text-[var(--color-text-on-light)]">Notification</p>
+                    {inbox.length === 0 ? (
+                      <p className="px-4 py-8 text-center text-sm text-[#5b6475]">You are all caught up.</p>
+                    ) : (
+                      <ul className="m-0 max-h-[280px] list-none overflow-auto p-0">
+                        {inbox.map((n) => (
+                          <li key={n.id} className="border-b border-[var(--color-border)] px-4 py-2.5">
+                            <p className="text-[13px] font-medium text-[var(--color-text-on-light)]">{n.title || n.message || n.body}</p>
+                            {n.created_at ? <p className="text-[11px] text-[#9ca3af]">{new Date(n.created_at).toLocaleString()}</p> : null}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <Link href={notificationsHref} onClick={() => setNotificationsOpen(false)} className="block w-full bg-[var(--color-primary)] py-3 text-center text-sm font-semibold text-white no-underline">See All Notifications</Link>
+                  </div>
+                ) : null}
+              </div>
 
-                <Link href={profileHref} aria-label="My profile" title="My profile" className={ICON_BTN}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--color-text-muted)" aria-hidden>
+              {/* Profile image → dropdown (Account / Logout), as captured. */}
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-label="Account menu"
+                  aria-expanded={profileOpen}
+                  onClick={() => { setProfileOpen((v) => !v); setMessagesOpen(false); setNotificationsOpen(false) }}
+                  className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[#e2e2ea] bg-[var(--color-light-gray)] text-[var(--color-primary)] transition-colors hover:bg-[#e9e9f2]"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                     <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z" />
                   </svg>
-                </Link>
+                </button>
+                {profileOpen ? (
+                  <div className="absolute right-0 top-[46px] w-[220px] overflow-hidden rounded-md border border-[var(--color-border)] bg-white shadow-xl">
+                    <div className="border-b border-[var(--color-border)] px-4 py-3">
+                      <p className="truncate text-sm font-semibold text-[var(--color-text-on-light)]">{user.name || 'My account'}</p>
+                      {user.email ? <p className="truncate text-[11px] text-[#9ca3af]">{user.email}</p> : null}
+                    </div>
+                    <Link href={accountHref} onClick={() => setProfileOpen(false)} className="block px-4 py-2.5 text-sm font-medium text-[var(--color-text-on-light)] no-underline hover:bg-[var(--color-light-gray)]">Account</Link>
+                    <Link href={profileHref} onClick={() => setProfileOpen(false)} className="block px-4 py-2.5 text-sm font-medium text-[var(--color-text-on-light)] no-underline hover:bg-[var(--color-light-gray)]">My profile</Link>
+                    <button type="button" onClick={logout} disabled={loggingOut} className="block w-full border-t border-[var(--color-border)] px-4 py-2.5 text-left text-sm font-medium text-[var(--color-danger)] no-underline hover:bg-[var(--color-light-gray)] disabled:opacity-60">
+                      {loggingOut ? 'Logging out…' : 'Logout'}
+                    </button>
+                  </div>
+                ) : null}
+              </div>
 
-                <div className="relative flex items-center gap-1.5 px-1">
-                  <button type="button" onClick={() => setCartOpen(true)} aria-label={`Open cart, ${cartCount} items`} className="flex items-center text-[var(--color-text-on-light)]">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
-                      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-                    </svg>
-                  </button>
-                  <Link href="/cart" className="hidden text-[13px] font-medium text-[var(--color-text-on-light)] no-underline hover:text-[var(--color-primary)] sm:inline">Cart</Link>
-                  {cartCount > 0 ? (
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ff007a] px-1 text-[10px] font-bold text-white">{cartCount}</span>
-                  ) : null}
-                </div>
-              </>
-            )}
+              <button
+                type="button"
+                onClick={() => setCartOpen(true)}
+                aria-label={`Open cart, ${cartCount} items`}
+                className="relative flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[var(--color-text-on-light)] transition-colors hover:text-[var(--color-primary)]"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                </svg>
+                <span className="hidden text-[13px] font-medium sm:inline">Cart</span>
+                {cartCount > 0 ? (
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ff007a] px-1 text-[10px] font-bold text-white">{cartCount}</span>
+                ) : null}
+              </button>
+            </div>
+          )}
 
+          {/* Hamburger (shown <1200px by the reference CSS) */}
+          <div className="stMenu_mbl_hmbrg !ml-1 min-[480px]:!ml-2.5">
             <button
               type="button"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--color-text-on-light)] xl:hidden"
+              className="_landng_mobile_nav_button"
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                {open ? <path d="M18 6 6 18M6 6l12 12" /> : <><path d="M4 12h16" /><path d="M4 18h16" /><path d="M4 6h16" /></>}
-              </svg>
+              <span className="inline-flex text-2xl text-[var(--color-primary)]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  {open ? <path d="M18 6 6 18M6 6l12 12" /> : <><path d="M4 12h16" /><path d="M4 18h16" /><path d="M4 6h16" /></>}
+                </svg>
+              </span>
             </button>
           </div>
         </div>
 
         {open ? (
-          <nav aria-label="Mobile" className="border-t border-gray-100 bg-white px-4 py-3 xl:hidden">
+          <nav aria-label="Mobile" className="border-t border-gray-100 bg-white px-4 py-3 min-[1200px]:hidden">
             <ul className="m-0 flex list-none flex-col gap-1 p-0">
               {navItems.map((item) => {
                 const active = item.href === activeHref
                 return (
-                  <li key={item.href}>
-                    <Link href={item.href} aria-current={active ? 'page' : undefined} className={`block rounded-md px-2 py-2 text-[15px] no-underline ${active ? ACTIVE : 'font-medium text-[var(--color-text-on-light)]'}`}>
+                  <li key={item.label}>
+                    <Link href={item.href} aria-current={active ? 'page' : undefined} className={`block rounded-md px-2 py-2 text-[15px] no-underline ${active ? 'font-semibold text-[#3a34df]' : 'font-medium text-[var(--color-text-on-light)]'}`}>
                       {item.label}
                     </Link>
                   </li>
@@ -241,20 +301,20 @@ export function Header({ user = null, cartCount = 0, unread = 0 }: {
                   <li><Link href={messagesHref} className="block rounded-md px-2 py-2 text-[15px] font-medium text-[var(--color-text-on-light)] no-underline">Messages</Link></li>
                   <li><Link href={notificationsHref} className="block rounded-md px-2 py-2 text-[15px] font-medium text-[var(--color-text-on-light)] no-underline">Notifications</Link></li>
                   <li><Link href={profileHref} className="block rounded-md px-2 py-2 text-[15px] font-medium text-[var(--color-text-on-light)] no-underline">My profile</Link></li>
-                  <li><Link href="/cart" className="block rounded-md px-2 py-2 text-[15px] font-medium text-[var(--color-text-on-light)] no-underline">Cart ({cartCount})</Link></li>
+                  <li><button type="button" onClick={() => { setOpen(false); setCartOpen(true) }} className="block w-full rounded-md px-2 py-2 text-left text-[15px] font-medium text-[var(--color-text-on-light)] no-underline">Cart ({cartCount})</button></li>
+                  <li><button type="button" onClick={logout} disabled={loggingOut} className="block w-full rounded-md px-2 py-2 text-left text-[15px] font-medium text-[var(--color-danger)] no-underline disabled:opacity-60">{loggingOut ? 'Logging out…' : 'Logout'}</button></li>
                 </>
               ) : (
                 <>
                   <li><Link href="/signup" className="block rounded-md px-2 py-2 text-[15px] font-medium text-[var(--color-text-on-light)] no-underline">Sign up</Link></li>
                   <li><Link href="/login" className="block rounded-md px-2 py-2 text-[15px] font-medium text-[var(--color-text-on-light)] no-underline">Login</Link></li>
-                  <li><Link href="/cart" className="block rounded-md px-2 py-2 text-[15px] font-medium text-[var(--color-text-on-light)] no-underline">Cart ({cartCount})</Link></li>
                 </>
               )}
             </ul>
           </nav>
         ) : null}
       </div>
-      {user ? <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} /> : null}
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
     </header>
   )
 }

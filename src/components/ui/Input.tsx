@@ -3,6 +3,7 @@
 import { clsx, type ClassValue } from 'clsx'
 import {
   forwardRef,
+  useId,
   type ComponentPropsWithoutRef,
 } from 'react'
 
@@ -18,7 +19,8 @@ export interface InputProps extends ComponentPropsWithoutRef<'input'> {
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, error, helper, id, ...props }, ref) => {
-    const inputId = id || `input-${Math.random().toString(36).slice(2)}`
+    const generatedId = useId()
+    const inputId = id || generatedId
     return (
       <div className={cn('flex flex-col gap-1', className)}>
         {label && (

@@ -11,6 +11,9 @@ import { ShareMenu } from './ShareMenu'
 import { parseTranscript, type TranscriptCue } from '@/lib/transcript'
 export interface LessonContent {
   html?: string
+  /** Raw Markdown source (text lessons) — server-rendered via markdownToSafeHtml. */
+  markdown?: string
+  format?: string
   videoUrl?: string | null
   audioUrl?: string | null
   fileMediaId?: string | null
@@ -229,19 +232,28 @@ export function LessonPlayer(props: LessonPlayerProps) {
 
   if (readerMode && lessonType === 'text') {
     return (
-      <article className="pb-6">
-        <h1 className="inline-block bg-[#f0f0f0] px-5 py-[18px] text-[13px] font-semibold text-[var(--color-text-on-light)]">{title}</h1>
-        <div className="mt-[72px]">
-          {content.html ? (
-            <div className="reader-prose text-[15px] leading-[32px] text-[var(--color-text-on-light)]" dangerouslySetInnerHTML={{ __html: safeHtml(content.html) }} />
-          ) : fallbackText ? (
-            <p className="whitespace-pre-line text-[15px] leading-[32px] text-[var(--color-text-on-light)]">{fallbackText}</p>
-          ) : (
-            <Pending note={content.note} />
-          )}
+      <div className="_criClm_box1 select-none" onCopy={(e) => e.preventDefault()} onCut={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
+        <div className="flex flex-wrap justify-between gap-[8px]">
+          <div className="_criClm_box1_vdo_dtls">
+            <h3 className="_course_player_content_header_title">{title}</h3>
+          </div>
+        </div>
+        <div className="_quiz_course_area_txt">
+          <div className="_quiz_course_txt ProseMirror">
+            {content.html ? (
+              <div
+                className="reader-prose text-[15px] leading-[32px] text-[var(--color-text-on-light)]"
+                dangerouslySetInnerHTML={{ __html: safeHtml(content.html) }}
+              />
+            ) : fallbackText ? (
+              <p className="whitespace-pre-line text-[15px] leading-[32px] text-[var(--color-text-on-light)]">{fallbackText}</p>
+            ) : (
+              <Pending note={content.note} />
+            )}
+          </div>
         </div>
         {message ? <p role="status" className="mt-6 text-[13px] text-[#6662ff]">{message}</p> : null}
-      </article>
+      </div>
     )
   }
 

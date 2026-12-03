@@ -1,11 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Input } from '@/components/ui/Input'
-import { CONTAINER } from '@/lib/layout'
+import '@/styles/community-feed.css'
 
 interface Comment {
   id: string
@@ -21,6 +18,8 @@ interface Post {
   body: string
   createdAt: string
   likes: string[]
+  isPinned: boolean
+  isAnnouncement: boolean
   comments: Comment[]
 }
 interface Group {
@@ -32,19 +31,49 @@ interface Group {
   postCount: number
   channels: string[]
 }
-
-function channelInitial(name: string) {
-  if (name.startsWith('Ask')) return 'Aa'
-  if (name.startsWith('Affiliates')) return 'A'
-  return 'G'
+interface Member {
+  name: string
+  role: string
+  joinedAt: string
+  posts?: number
 }
 
-export function GroupFeed({ group }: { group: Group }) {
-  const [tab, setTab] = useState<'feed' | 'channels'>('feed')
+function channelInitial(name: string) {
+  const t = name.trim()
+  if (/^ask/i.test(t)) return 'Aa'
+  return t.charAt(0).toUpperCase() || 'G'
+}
+function initial(name: string) {
+  return (name || '?').trim().charAt(0).toUpperCase()
+}
+function fmtTime(s: string) {
+  const d = new Date(s)
+  if (Number.isNaN(d.getTime())) return ''
+  const mins = Math.floor((Date.now() - d.getTime()) / 60000)
+  if (mins < 1) return 'just now'
+  if (mins < 60) return `${mins} min ago`
+  const hrs = Math.floor(mins / 60)
+  if (hrs < 24) return `${hrs} hour${hrs === 1 ? '' : 's'} ago`
+  const days = Math.floor(hrs / 24)
+  if (days < 30) return `${days} day${days === 1 ? '' : 's'} ago`
+  if (days < 365) return `${Math.floor(days / 30)} month${Math.floor(days / 30) === 1 ? '' : 's'} ago`
+  return `${Math.floor(days / 365)} year${Math.floor(days / 365) === 1 ? '' : 's'} ago`
+}
+
+const TABS = ['Feed', 'My Feed', 'Saved'] as const
+type Tab = (typeof TABS)[number]
+
+/**
+ * Advanced community member view, reconstructed 1:1 from the saved reference
+ * capture: cover (page) + overlapping title/stats/tabs header + 3-column grid
+ * (channels sidebar · composer + post timeline · members panel).
+ */
+export function GroupFeed({ group, canModerate = false, headerAction }: { group: Group; canModerate?: boolean; headerAction?: React.ReactNode }) {
   const [activeChannel, setActiveChannel] = useState(group.channels[0] ?? 'General')
+  const [tab, setTab] = useState<Tab>('Feed')
   const [posts, setPosts] = useState<Post[]>([])
-  const [title, setTitle] = useState('')
-  const [body, setBody] = useState('')
+  const [members, setMembers] = useState<Member[]>([])
+  const [draft, setDraft] = useState('')
   const [commentFor, setCommentFor] = useState<string | null>(null)
   const [commentBody, setCommentBody] = useState('')
   const [loading, setLoading] = useState(true)
@@ -52,44 +81,45 @@ export function GroupFeed({ group }: { group: Group }) {
   const loadPosts = useCallback(async () => {
     setLoading(true)
     try {
-      const res = await fetch(`/api/community/groups/${group.id}/posts`, {
-        cache: 'no-store',
-      })
+      const res = await fetch(`/api/community/groups/${group.id}/posts`, { cache: 'no-store' })
       if (res.ok) {
         const data = (await res.json()) as { posts: Post[] }
         setPosts(data.posts ?? [])
       }
     } catch {
-      // keep empty
+      /* keep empty */
     } finally {
       setLoading(false)
     }
   }, [group.id])
 
+  useEffect(() => { void loadPosts() }, [loadPosts])
+
   useEffect(() => {
-    loadPosts()
-  }, [loadPosts])
+    fetch(`/api/community/groups/${group.id}/members`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : { members: [] }))
+      .then((d) => setMembers(d.members ?? []))
+      .catch(() => setMembers([]))
+  }, [group.id])
 
   async function createPost(e: React.FormEvent) {
     e.preventDefault()
-    if (!title.trim() || !body.trim()) return
+    if (!draft.trim()) return
+    const firstLine = draft.trim().split('\n')[0] ?? draft.trim()
     const res = await fetch(`/api/community/groups/${group.id}/posts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title, body, channel: activeChannel }),
+      body: JSON.stringify({ title: firstLine.slice(0, 120), body: draft, channel: activeChannel }),
     })
     if (res.ok) {
-      setTitle('')
-      setBody('')
-      loadPosts()
+      setDraft('')
+      void loadPosts()
     }
   }
 
   async function toggleLike(postId: string) {
-    const res = await fetch(`/api/community/posts/${postId}/like`, {
-      method: 'POST',
-    })
-    if (res.ok) loadPosts()
+    await fetch(`/api/community/posts/${postId}/like`, { method: 'POST' })
+    void loadPosts()
   }
 
   async function addComment(postId: string) {
@@ -102,204 +132,270 @@ export function GroupFeed({ group }: { group: Group }) {
     if (res.ok) {
       setCommentBody('')
       setCommentFor(null)
-      loadPosts()
+      void loadPosts()
     }
   }
 
-  const visiblePosts = posts.filter((p) => p.channel === activeChannel)
+  async function reportPost(postId: string) {
+    const reason = window.prompt('Reason for reporting this post?', 'Inappropriate content')
+    if (!reason) return
+    await fetch(`/api/community/posts/${postId}/report`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reason }),
+    })
+  }
+
+  async function togglePin(postId: string, pinned: boolean) {
+    await fetch(`/api/community/posts/${postId}/pin`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pinned }),
+    })
+    void loadPosts()
+  }
+
+  async function toggleAnnounce(postId: string, isAnnouncement: boolean) {
+    await fetch(`/api/community/posts/${postId}/announce`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ isAnnouncement }),
+    })
+    void loadPosts()
+  }
+
+  const channelPosts = posts.filter((p) => p.channel === activeChannel)
+  const visiblePosts = tab === 'Feed'
+    ? channelPosts
+    : tab === 'My Feed'
+      ? channelPosts.filter((p) => p.isPinned || p.isAnnouncement)
+      : []
 
   return (
-    <div className="py-10 md:py-14 px-2 sm:px-2">
-      <div className={`${CONTAINER}`}>
-        <div className="mb-6">
-          <h1 className="font-heading font-bold text-2xl md:text-4xl text-text-primary mb-2">
-            {group.name}
-          </h1>
-          <p className="text-text-secondary mb-3">{group.tagline}</p>
-          <div className="flex flex-wrap gap-4 text-sm text-text-muted">
-            <span>{group.memberCount} Members</span>
-            <span>{group.channelCount} Channels</span>
-            <span>{group.postCount} Posts</span>
+    <div className="community-feed-ref">
+      <div className="container">
+        {/* Overlapping title + stats + tabs */}
+        <div className="ezy_community_bnr_cntnt">
+          <div className="ezy_community_top_part">
+            <div className="ezy_community_top_row">
+              <div style={{ maxWidth: 500 }}>
+                <h1 className="ezy_community_titl">{group.name}</h1>
+                {group.tagline ? <p className="ezy_community_desc">{group.tagline}</p> : null}
+              </div>
+              <div className="ezy_community_top_part_cmnty_smry">
+                <ul>
+                  <li className="ezy_community_smry_item">
+                    <p className="ezy_community_smry_num">{group.memberCount}</p>
+                    <p className="ezy_community_smry_lbl">Members</p>
+                  </li>
+                  <li className="ezy_community_smry_item">
+                    <p className="ezy_community_smry_num">{group.channelCount}</p>
+                    <p className="ezy_community_smry_lbl">Channels</p>
+                  </li>
+                  <li className="ezy_community_smry_item">
+                    <p className="ezy_community_smry_num">{group.postCount}</p>
+                    <p className="ezy_community_smry_lbl">Posts</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="ezy_community_top_part_tab">
+              <ul className="ezy_community_tabs">
+                {TABS.map((t) => (
+                  <li key={t}>
+                    <button
+                      type="button"
+                      className={`ezy_community_tab ${tab === t ? '_active' : ''}`}
+                      onClick={() => setTab(t)}
+                    >
+                      {t}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {headerAction ? <div className="ezy_community_tab_action">{headerAction}</div> : null}
+            </div>
           </div>
         </div>
 
-        <div className="flex gap-1 border-b border-border mb-6">
-          <button
-            onClick={() => setTab('feed')}
-            className={`px-4 py-2 font-heading font-medium text-sm ${
-              tab === 'feed'
-                ? 'text-primary border-b-2 border-primary'
-                : 'text-text-muted hover:text-text-primary'
-            }`}
-          >
-            Feed
-          </button>
-          <button
-            onClick={() => setTab('channels')}
-            className={`px-4 py-2 font-heading font-medium text-sm ${
-              tab === 'channels'
-                ? 'text-primary border-b-2 border-primary'
-                : 'text-text-muted hover:text-text-primary'
-            }`}
-          >
-            Channels &amp; group
-          </button>
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-12">
-          <aside className="lg:col-span-3">
-            <Card className="p-4">
-              <h2 className="font-heading font-bold text-text-primary mb-3">
-                Channels
-              </h2>
-              <div className="space-y-1">
-                {group.channels.map((channel) => (
-                  <button
-                    key={channel}
-                    onClick={() => {
-                      setActiveChannel(channel)
-                      setTab('feed')
-                    }}
-                    className={`w-full flex items-center gap-2 px-2 py-2 rounded text-left text-sm ${
-                      activeChannel === channel
-                        ? 'bg-primary/10 text-primary font-medium'
-                        : 'text-text-secondary hover:bg-surface-elevated'
-                    }`}
-                  >
-                    <span className="flex items-center justify-center w-6 h-6 rounded bg-surface-elevated text-xs font-bold">
-                      {channelInitial(channel)}
-                    </span>
-                    {channel}
-                  </button>
-                ))}
-              </div>
-            </Card>
-          </aside>
-
-          <div className="lg:col-span-9 space-y-4">
-            <div className="text-sm text-text-muted">
-              You&apos;re now in <span className="text-primary font-medium"># {activeChannel}</span>
-            </div>
-
-            {tab === 'feed' && (
-              <Card className="p-4">
-                <form onSubmit={createPost} className="space-y-3">
-                  <Input
-                    placeholder="Post title"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    required
-                  />
-                  <textarea
-                    placeholder="Share something with the group…"
-                    value={body}
-                    onChange={(e) => setBody(e.target.value)}
-                    rows={3}
-                    required
-                    className="w-full rounded-md border border-border bg-surface-elevated px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary"
-                  />
-                  <Button type="submit" variant="primary" size="sm">
-                    Post
-                  </Button>
-                </form>
-              </Card>
-            )}
-
-            {tab === 'feed' && (
-              <div className="space-y-4">
-                {loading ? (
-                  <p className="text-text-muted text-sm">Loading…</p>
-                ) : visiblePosts.length === 0 ? (
-                  <Card className="p-8 text-center text-text-muted text-sm">
-                    No posts available
-                  </Card>
-                ) : (
-                  visiblePosts.map((post) => (
-                    <Card key={post.id} className="p-4">
-                      <h3 className="font-heading font-bold text-text-primary mb-1">
-                        {post.title}
-                      </h3>
-                      <p className="text-xs text-text-muted mb-3">
-                        {post.authorName} · {new Date(post.createdAt).toLocaleDateString()}
-                      </p>
-                      <p className="text-text-secondary text-sm mb-3 whitespace-pre-wrap">
-                        {post.body}
-                      </p>
-                      <div className="flex items-center gap-4 text-sm">
-                        <button
-                          onClick={() => toggleLike(post.id)}
-                          className="text-text-muted hover:text-primary"
-                        >
-                          ♥ {post.likes.length}
-                        </button>
-                        <button
-                          onClick={() => setCommentFor(commentFor === post.id ? null : post.id)}
-                          className="text-text-muted hover:text-primary"
-                        >
-                          💬 {post.comments.length}
-                        </button>
-                      </div>
-                      {post.comments.length > 0 && (
-                        <div className="mt-3 space-y-2 border-t border-border pt-3">
-                          {post.comments.map((c) => (
-                            <p key={c.id} className="text-sm text-text-secondary">
-                              <span className="font-medium text-text-primary">{c.authorName}:</span>{' '}
-                              {c.body}
-                            </p>
-                          ))}
+        {/* 3-column grid */}
+        <div className="ezy_community_grid">
+          {/* Left: channels */}
+          <div className="ezy-community-feedleft">
+            <div className="ezy-community-leftsidebar">
+              <div className="ezy_community_chnlName_crd">
+                <div className="ezy_community_chnlName_crd_top">
+                  <h4>Channels</h4>
+                </div>
+                <div>
+                  {group.channels.map((channel) => (
+                    <div
+                      key={channel}
+                      role="button"
+                      tabIndex={0}
+                      className={`ezy_community_chnlName ${activeChannel === channel ? '_active' : ''}`}
+                      onClick={() => { setActiveChannel(channel); setTab('Feed') }}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { setActiveChannel(channel); setTab('Feed') } }}
+                    >
+                      <div className="ezy_community_chnlName_lft">
+                        <p className="ezy_community_chnlName_crd">{channelInitial(channel)}</p>
+                        <div style={{ flex: 1 }}>
+                          <h4>{channel}</h4>
                         </div>
-                      )}
-                      {commentFor === post.id && (
-                        <div className="mt-3 flex gap-2">
-                          <Input
-                            placeholder="Write a comment…"
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mid: composer + feed */}
+          <div className="ezy-community-feedmiddle">
+            <form className="ezy_community_crt_pst" onSubmit={createPost}>
+              <div className="ezy_community_crt_pst_usr">
+                <span className="ezy_community_crt_pst_usr_img">Y</span>
+                <div className="ezy_community_crt_pst_fld">
+                  <input
+                    placeholder="Write something..."
+                    value={draft}
+                    onChange={(e) => setDraft(e.target.value)}
+                  />
+                </div>
+              </div>
+              <div className="ezy_community_crt_pst_actions">
+                <button type="submit" className="ezy_community_crt_pst_btn">
+                  <span style={{ color: '#00B012' }}>📷</span> Photo
+                </button>
+                <button type="submit" className="ezy_community_crt_pst_btn">
+                  <span style={{ color: '#6662ff' }}>🎬</span> Video
+                </button>
+                <button type="submit" className="ezy_community_crt_pst_btn" style={{ flex: '0 0 auto', background: 'var(--ezyPrimary)', color: '#fff', borderColor: 'transparent' }}>
+                  Post
+                </button>
+              </div>
+            </form>
+
+            {loading ? (
+              <div className="_feed_empty">Loading…</div>
+            ) : visiblePosts.length === 0 ? (
+              <div className="_feed_empty">
+                {tab === 'Saved'
+                  ? 'No saved posts yet.'
+                  : tab === 'My Feed'
+                    ? 'No pinned or announcement posts in this channel.'
+                    : `No posts in #${activeChannel} yet — start the conversation.`}
+              </div>
+            ) : (
+              visiblePosts.map((post) => (
+                <article key={post.id} className={`_feed_middle_inner ${post.isPinned ? '_pinned' : ''}`}>
+                  <div className="_feed_inner_timeline_post_top">
+                    <div className="_feed_inner_timeline_post_box">
+                      <span className="_feed_inner_timeline_post_box_image">{initial(post.authorName)}</span>
+                      <div style={{ minWidth: 0 }}>
+                        <p className="_feed_inner_timeline_post_box_title">{post.authorName}</p>
+                        <p className="_feed_inner_timeline_post_box_para">
+                          {fmtTime(post.createdAt)} · Public
+                        </p>
+                      </div>
+                    </div>
+                    <div className="_feed_badges">
+                      {post.isPinned ? <span className="_feed_badge _feed_badge_pin">Pinned</span> : null}
+                      {post.isAnnouncement ? <span className="_feed_badge _feed_badge_ann">Announcement</span> : null}
+                    </div>
+                  </div>
+
+                  {post.title && post.title !== post.body ? (
+                    <h3 className="_feed_inner_timeline_post_title">{post.title}</h3>
+                  ) : null}
+                  <p className="_feed_post_body">{post.body}</p>
+
+                  <div className="_feed_rctn_bar">
+                    <div className="_feed_post_rctn_lft">
+                      <ul className="_feed_post_rctn_lft_ul">
+                        <li className="_feed_post_rctn_lft_li">
+                          <button
+                            type="button"
+                            className="_feed_inner_timeline_post_box_msg_btn"
+                            onClick={() => toggleLike(post.id)}
+                          >
+                            <span className="_feed_post_rctn_icon">👍</span>
+                            <span className="_feed_post_rctn_num">{post.likes.length}</span>
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                    <div className="_feed_actions">
+                      <button
+                        type="button"
+                        className="_feed_inner_timeline_post_box_msg_btn"
+                        onClick={() => setCommentFor(commentFor === post.id ? null : post.id)}
+                      >
+                        💬 {post.comments.length} Comments
+                      </button>
+                      <button type="button" className="_feed_inner_timeline_post_box_msg_btn" onClick={() => reportPost(post.id)}>
+                        ⚑ Report
+                      </button>
+                      {canModerate ? (
+                        <>
+                          <button type="button" className="_feed_inner_timeline_post_box_msg_btn" onClick={() => togglePin(post.id, !post.isPinned)}>
+                            {post.isPinned ? 'Unpin' : 'Pin'}
+                          </button>
+                          <button type="button" className="_feed_inner_timeline_post_box_msg_btn" onClick={() => toggleAnnounce(post.id, !post.isAnnouncement)}>
+                            {post.isAnnouncement ? 'Unannounce' : 'Announce'}
+                          </button>
+                        </>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  {post.comments.length > 0 ? (
+                    <div className="_feed_replies">
+                      {post.comments.map((c) => (
+                        <div key={c.id} className="ezy_comment_box_reply">
+                          <span className="ezy_comment_box_reply_name">{c.authorName}</span>
+                          <span className="ezy_comment_box_reply_body">{c.body}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {commentFor === post.id ? (
+                    <div className="ezy_comment_box">
+                      <span className="ezy_comment_box_user_img">Y</span>
+                      <div className="ezy_comment_box_middle">
+                        <div className="ezy_comment_box_form">
+                          <input
+                            className="ezy_comment_box_inpt"
+                            placeholder="Write a reply…"
                             value={commentBody}
                             onChange={(e) => setCommentBody(e.target.value)}
                           />
-                          <Button size="sm" variant="primary" onClick={() => addComment(post.id)}>
+                          <button type="button" className="ezy_comment_box_submit" onClick={() => addComment(post.id)}>
                             Send
-                          </Button>
+                          </button>
                         </div>
-                      )}
-                    </Card>
-                  ))
-                )}
-              </div>
+                      </div>
+                    </div>
+                  ) : null}
+                </article>
+              ))
             )}
-
-            {tab === 'channels' && (
-              <Card className="p-6">
-                <h3 className="font-heading font-bold text-text-primary mb-4">
-                  Channels &amp; group
-                </h3>
-                <div className="space-y-3">
-                  {group.channels.map((channel) => (
-                    <button
-                      key={channel}
-                      onClick={() => {
-                        setActiveChannel(channel)
-                        setTab('feed')
-                      }}
-                      className="w-full flex items-center gap-3 p-3 rounded-lg border border-border-card hover:border-primary text-left"
-                    >
-                      <span className="flex items-center justify-center w-8 h-8 rounded bg-surface-elevated text-sm font-bold text-primary">
-                        {channelInitial(channel)}
-                      </span>
-                      <span className="text-text-primary font-medium">{channel}</span>
-                    </button>
-                  ))}
-                </div>
-              </Card>
-            )}
-
-            <p className="text-sm text-text-muted">Members : {group.memberCount}</p>
           </div>
-        </div>
 
-        <div className="mt-8">
-          <Link href="/community" className="no-underline text-primary text-sm font-medium">
-            ← All communities
-          </Link>
+          {/* Right: members */}
+          <div className="ezy-community-feedright">
+            <h2 className="ezy_community_members_titl">
+              Members <span style={{ color: 'var(--ezyGray500)' }}>: {group.memberCount}</span>
+            </h2>
+            {members.length === 0 ? (
+              <p className="_feed_post_body">No members yet.</p>
+            ) : (
+              members.map((m, i) => (
+                <div key={i} className="_mbr">
+                  <span className="_mbr_img">{initial(m.name)}</span>
+                  <span className="_mbr_name">{m.name}</span>
+                  <span className="_mbr_posts">{m.posts ?? 0} Posts</span>
+                </div>
+              ))
+            )}
+          </div>
         </div>
       </div>
     </div>

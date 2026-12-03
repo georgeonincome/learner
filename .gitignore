@@ -50,3 +50,6 @@ test-results/
 .tmp-test.db
 tsconfig.tsbuildinfo
 .vercel
+
+# Raw captured third-party downloads (may contain secrets; not needed at runtime)
+captures/saved/files/

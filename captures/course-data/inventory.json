@@ -1,0 +1,272 @@
+[
+ {
+  "name": "books",
+  "html": 433924,
+  "api": 8
+ },
+ {
+  "name": "bundle-watch-3140",
+  "html": 153972,
+  "api": 17
+ },
+ {
+  "name": "bundle-watch-4870",
+  "html": 152441,
+  "api": 35
+ },
+ {
+  "name": "bundle-watch-4871",
+  "html": 168613,
+  "api": 14
+ },
+ {
+  "name": "bundle-watch-4881",
+  "html": 157861,
+  "api": 14
+ },
+ {
+  "name": "bundle-watch-4882",
+  "html": 156032,
+  "api": 14
+ },
+ {
+  "name": "bundle-watch-4886",
+  "html": 157250,
+  "api": 14
+ },
+ {
+  "name": "bundle-watch-4888",
+  "html": 169076,
+  "api": 14
+ },
+ {
+  "name": "business-solutions",
+  "html": 307572,
+  "api": 8
+ },
+ {
+  "name": "checkout___product_id_49792_product_type_course",
+  "html": 112062,
+  "api": 13
+ },
+ {
+  "name": "checkout___product_id_49793_product_type_course",
+  "html": 110879,
+  "api": 13
+ },
+ {
+  "name": "checkout___product_id_49794_product_type_course",
+  "html": 112578,
+  "api": 14
+ },
+ {
+  "name": "checkout___product_id_49795_product_type_course",
+  "html": 112412,
+  "api": 13
+ },
+ {
+  "name": "checkout___product_id_50150_product_type_course",
+  "html": 113353,
+  "api": 13
+ },
+ {
+  "name": "checkout___product_id_50151_product_type_course",
+  "html": 112455,
+  "api": 13
+ },
+ {
+  "name": "cmo-services",
+  "html": 307572,
+  "api": 8
+ },
+ {
+  "name": "community_834",
+  "html": 346188,
+  "api": 13
+ },
+ {
+  "name": "community_savvypro-starter-chatgroup-834",
+  "html": 335884,
+  "api": 13
+ },
+ {
+  "name": "community-834",
+  "html": 336145,
+  "api": 13
+ },
+ {
+  "name": "community-834-alt",
+  "html": 336010,
+  "api": 13
+ },
+ {
+  "name": "contact",
+  "html": 184345,
+  "api": 8
+ },
+ {
+  "name": "contact-us",
+  "html": 184345,
+  "api": 8
+ },
+ {
+  "name": "course-detail_7-steps-to-becoming-a-great-salesperson-copy-1792409022147_49867",
+  "html": 111131,
+  "api": 9
+ },
+ {
+  "name": "course-detail_audiobook-7-steps-to-better-sales-results-copy-1792408809104_49864",
+  "html": 147106,
+  "api": 9
+ },
+ {
+  "name": "course-detail_audiobook-7-steps-to-better-salesperson-copy-1792409101334_49868",
+  "html": 138559,
+  "api": 9
+ },
+ {
+  "name": "course-detail_audiobook-social-media-content-creation-copy-1792214327806_49797",
+  "html": 136817,
+  "api": 9
+ },
+ {
+  "name": "course-detail_audiobook-social-media-strategy-copy-1792408966131_49866",
+  "html": 126098,
+  "api": 9
+ },
+ {
+  "name": "course-detail_ebook-7-steps-to-better-sales-results-copy-1792408741644_49863",
+  "html": 146557,
+  "api": 10
+ },
+ {
+  "name": "course-detail_ebook-social-media-paid-ads-copy-1792214550680_49800",
+  "html": 123348,
+  "api": 9
+ },
+ {
+  "name": "course-detail_ebook-social-media-strategy-copy-1792408896655_49865",
+  "html": 109091,
+  "api": 9
+ },
+ {
+  "name": "course-detail_ebook-whatsapp-marketing-for-smes-copy-1792214385987_49798",
+  "html": 134620,
+  "api": 9
+ },
+ {
+  "name": "course-detail_ebook-whatsapp-marketing-for-smes-copy-1792214434730_49799",
+  "html": 165136,
+  "api": 9
+ },
+ {
+  "name": "course-detail_social-media-content-creation-ebook-copy-1792214265244_49796",
+  "html": 107917,
+  "api": 9
+ },
+ {
+  "name": "dash-certificates",
+  "html": 58019,
+  "api": 12
+ },
+ {
+  "name": "dash-courses",
+  "html": 66054,
+  "api": 13
+ },
+ {
+  "name": "dash-memberships",
+  "html": 54685,
+  "api": 13
+ },
+ {
+  "name": "dash-profile",
+  "html": 66844,
+  "api": 12
+ },
+ {
+  "name": "dashboard",
+  "html": 73160,
+  "api": 15
+ },
+ {
+  "name": "home",
+  "html": 361705,
+  "api": 8
+ },
+ {
+  "name": "learn-digital",
+  "html": 263216,
+  "api": 8
+ },
+ {
+  "name": "learn-digital-skills-now",
+  "html": 263228,
+  "api": 8
+ },
+ {
+  "name": "learning-with-a-coach",
+  "html": 310687,
+  "api": 8
+ },
+ {
+  "name": "reader-lesson",
+  "html": 191201,
+  "api": 0
+ },
+ {
+  "name": "student_dashboard",
+  "html": 73160,
+  "api": 15
+ },
+ {
+  "name": "student_dashboard_bundled-courses_49186___enrollment_id_3842941",
+  "html": 69701,
+  "api": 12
+ },
+ {
+  "name": "student_dashboard_certificates",
+  "html": 58019,
+  "api": 12
+ },
+ {
+  "name": "student_dashboard_courses",
+  "html": 66054,
+  "api": 13
+ },
+ {
+  "name": "student_dashboard_memberships",
+  "html": 54685,
+  "api": 13
+ },
+ {
+  "name": "student_dashboard_profile",
+  "html": 66844,
+  "api": 12
+ },
+ {
+  "name": "watch-15481",
+  "html": 191201,
+  "api": 14
+ },
+ {
+  "name": "watch-49186",
+  "html": 186818,
+  "api": 0
+ },
+ {
+  "name": "watch-49794",
+  "html": 145584,
+  "api": 13
+ },
+ {
+  "name": "watch-49800",
+  "html": 200458,
+  "api": 13
+ },
+ {
+  "name": "watch-49802",
+  "html": 225900,
+  "api": 13
+ }
+]

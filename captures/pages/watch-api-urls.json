@@ -1,0 +1,16 @@
+[
+ "https://www.savvypro.org/api/public/setting/custom/font",
+ "https://www.savvypro.org/api/public/miscellaneous/getUserCountry",
+ "https://www.savvypro.org/api/student/checkout/billing-addresses",
+ "https://www.savvypro.org/api/public/miscellaneous/getAllCountries",
+ "https://www.savvypro.org/api/student/rating/getReviewSetting",
+ "https://www.savvypro.org/api/get-info",
+ "https://www.savvypro.org/api/community-seen-unseen/student-community-unread-count",
+ "https://www.savvypro.org/api/student/notifications/notificationsIntializations?type=normal",
+ "https://www.savvypro.org/api/student/notifications/notificationsIntializations?type=chat",
+ "https://www.savvypro.org/api/student/socket/connect",
+ "https://www.savvypro.org/api/student/course/getCourseGrade/1232862",
+ "https://www.savvypro.org/api/public/miscellaneous/states?country=Zambia",
+ "https://www.savvypro.org/api/teacher/community/getSinglePageFeed/203796?comment_id=&reply_id=",
+ "https://www.savvypro.org/api/teacher/setting/get-language/default?ns=common"
+]

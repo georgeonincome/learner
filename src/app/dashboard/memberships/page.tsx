@@ -2,10 +2,10 @@ import { redirect } from 'next/navigation'
 import { getCurrentUserId } from '@/lib/session'
 import { query } from '@/lib/turso'
 import { DashboardShell } from '../_components/DashboardShell'
-import { SearchCard } from '../_components/SearchCard'
+import { MembershipsGrid } from '../_components/MembershipsGrid'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'My memberships — SavvyPro' }
+export const metadata = { title: 'Memberships' }
 
 export default async function MembershipsPage() {
   const uid = await getCurrentUserId()
@@ -18,17 +18,14 @@ export default async function MembershipsPage() {
   ).catch(() => [])
 
   return (
-    <DashboardShell active="Memberships">
-      <SearchCard
-        title="Memberships"
-        placeholder="Search membership"
-        rows={memberships.map((m) => ({
+    <DashboardShell active="Memberships" contentClassName="p-7">
+      <MembershipsGrid
+        items={memberships.map((m) => ({
           id: m.id,
           title: m.tier,
           subtitle: `Valid until ${new Date(m.ends_at).toLocaleDateString()} · ${m.auto_renew ? 'Auto-renewing' : 'No auto-renew'}`,
           badge: m.status,
         }))}
-        action={{ label: 'View tiers', href: '/membership' }}
       />
     </DashboardShell>
   )

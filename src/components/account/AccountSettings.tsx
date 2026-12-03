@@ -10,19 +10,37 @@ interface Profile {
   phone?: string; timezone?: string; role?: string; display_name?: string
 }
 
-const CARD = 'rounded-[10px] border border-[#e6e6e6] bg-white p-6'
-const INPUT = 'h-[34px] w-full rounded-[6px] border border-[#dcdde2] bg-white px-3 text-[13px] text-[var(--color-text-on-light)] outline-none placeholder:text-[#a7adb8] focus:border-[#6662ff]'
-const BTN = 'mt-4 inline-flex h-[34px] items-center justify-center rounded-[5px] bg-[#6662ff] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#3a34df] disabled:opacity-60 cursor-pointer'
+const BTN = 'ant-btn ant-btn-default _btn1 sys-primary-bg sys-primary-border !mt-4'
 
-function Field({ label, type = 'text', value, onChange, placeholder, autoComplete }: {
-  label: string; type?: string; value: string; onChange: (v: string) => void; placeholder?: string; autoComplete?: string
+function Field({ label, type = 'text', value, onChange, placeholder, autoComplete, id }: {
+  label: string; type?: string; value: string; onChange: (v: string) => void; placeholder?: string; autoComplete?: string; id?: string
 }) {
+  const inputClass = type === 'password' ? 'ant-input ant-input-password ant-input-status-success _inpt1' : 'ant-input ant-input-status-success _inpt1'
   return (
-    <label className="block">
-      <span className="mb-1.5 block text-[13px] text-[var(--color-text-on-light)]">{label}</span>
-      <input type={type} value={value} placeholder={placeholder} autoComplete={autoComplete}
-        onChange={(e) => onChange(e.target.value)} className={INPUT} />
-    </label>
+    <div className="col-12 col-md-6 col-lg-6 col-xl-6">
+      <div className="_stdntPrfl_edit_frm_itm _mar_b15">
+        <label className="_frm_title _inpt_titl" htmlFor={id}>{label}</label>
+        <div className="ant-form-item ant-form-item-has-success">
+          <div className="ant-row ant-form-item-row">
+            <div className="ant-col ant-form-item-control">
+              <div className="ant-form-item-control-input">
+                <div className="ant-form-item-control-input-content">
+                  <input
+                    id={id}
+                    type={type}
+                    value={value}
+                    placeholder={placeholder}
+                    autoComplete={autoComplete}
+                    onChange={(e) => onChange(e.target.value)}
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -31,23 +49,10 @@ function Status({ msg }: { msg: { kind: 'ok' | 'err'; text: string } | null }) {
   return <p role="status" className={`mt-2 text-[12px] ${msg.kind === 'ok' ? 'text-[#3cb733]' : 'text-[#e93136]'}`}>{msg.text}</p>
 }
 
-function CardAvatar() {
-  return (
-    <span aria-hidden="true" className="relative -mt-[45px] block h-[90px] w-[90px] shrink-0 overflow-hidden rounded-full border-[4px] border-white bg-[#e2e3e6] shadow-[0_1px_3px_rgba(0,0,0,.12)]">
-      <span className="absolute left-1/2 top-[17%] h-[31%] w-[31%] -translate-x-1/2 rounded-full bg-[#9ea1a8]" />
-      <span className="absolute bottom-[-6%] left-1/2 h-[47%] w-[62%] -translate-x-1/2 rounded-[50%_50%_0_0] bg-[#9ea1a8]" />
-      <span className="absolute bottom-1 right-1 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#8e939d] text-white">
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <path d="M4 7h4l2-3h4l2 3h4v12H4z" /><circle cx="12" cy="13" r="3" />
-        </svg>
-      </span>
-    </span>
-  )
-}
-
 /**
- * Profile settings as the stacked cards from the reference student profile page.
- * All existing save / email / password / logout behaviour is preserved.
+ * Profile settings — 1:1 with the captured reference student profile page
+ * (`_stdntPrfl_*` markup). All save / email / password / delete / logout
+ * behaviour is preserved.
  */
 export function AccountSettings({ profile, email, emailVerified }: { profile: Profile | null; email: string; emailVerified: boolean }) {
   const router = useRouter()
@@ -112,51 +117,78 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      <section className={CARD}>
-        <div className="relative h-[100px] w-full rounded-[6px] bg-cover bg-center" style={{ backgroundImage: `url(${banner})` }}>
-          <span aria-hidden className="absolute bottom-2 right-2 flex h-[22px] w-[22px] items-center justify-center rounded-full bg-white/90 text-[#666]">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 7h4l2-3h4l2 3h4v12H4z" /><circle cx="12" cy="13" r="3" /></svg>
-          </span>
-        </div>
-        <div className="flex flex-col items-center px-1">
-          <CardAvatar />
-        </div>
-        <h2 className="mt-4 text-[18px] font-bold text-[#111]">Personal Details</h2>
-        <form onSubmit={doSaveProfile} className="mt-4">
-          <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
-            <Field label="First Name" value={firstName} onChange={setFirstName} placeholder="First Name" />
-            <Field label="Last Name" value={lastName} onChange={setLastName} placeholder="Last Name" />
-            <Field label="Facebook link" value={facebook} onChange={setFacebook} placeholder="Facebook link" />
-            <Field label="LinkedIn link" value={linkedin} onChange={setLinkedin} placeholder="LinkedIn link" />
-            <Field label="YouTube link" value={youtube} onChange={setYoutube} placeholder="YouTube link" />
-            <Field label="Website link" value={website} onChange={setWebsite} placeholder="Website link" />
+    <div className="ant-form ant-form-vertical">
+      <div className="_stdntPrfl_r8_content student-personal-details-box">
+        <div className="_stdntPrfl_edit_user_pic realtive">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={banner} alt="" className="h-40 object-cover" />
+          <div className="absolute bottom-3 right-3">
+            <span className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-ezy-gray-100 !bg-white text-lg transition duration-300 hover:!bg-ezy-gray-100">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M4 7h4l2-3h4l2 3h4v12H4z" /><circle cx="12" cy="13" r="3" /></svg>
+            </span>
           </div>
-          <label className="mt-4 block">
-            <span className="mb-1.5 block text-[13px] text-[var(--color-text-on-light)]">About Me</span>
-            <textarea value={about} onChange={(e) => setAbout(e.target.value.slice(0, 500))} rows={5} maxLength={500}
-              placeholder="Please write something about yourself"
-              className="w-full resize-none rounded-[6px] border border-[#dcdde2] bg-white p-3 text-[13px] text-[var(--color-text-on-light)] outline-none placeholder:text-[#a7adb8] focus:border-[#6662ff]" />
-            <span className="mt-1 block text-right text-[11px] text-[#9ca3af]">{about.length} / 500</span>
-          </label>
-          <button disabled={busy} type="submit" className={BTN}>Save Change</button>
-          <Status msg={profileMsg} />
-        </form>
-      </section>
+        </div>
+        <div className="_stdntPrfl_edit_user_pic_upld _dis_flex_all">
+          <div className="_stdntPrfl_edit_user_pic realtive">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={banner} alt="" className="_stdntPrfl_edit_user_img -mt-10 border !border-ezy-gray-100" />
+            <div className="_stdntPrfl_edit_user_upld">
+              <span className="_stdntPrfl_edit_user_upld_icon _dis_flex_all">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="feather feather-camera" aria-hidden><path d="M4 7h4l2-3h4l2 3h4v12H4z" /><circle cx="12" cy="13" r="3" /></svg>
+              </span>
+            </div>
+          </div>
+        </div>
 
-      <section className={CARD}>
-        <h2 className="text-[18px] font-bold leading-snug text-[#111]">Please enable Two Factor Authentication for enhanced security.</h2>
-        <div className="mt-4 border-l-[3px] border-[#111] bg-[#eaf2ff] px-4 py-4 text-[13px] leading-[1.7] text-[var(--color-text-on-light)]">
+        <div className="_stdntPrfl_crd _mar_t30">
+          <div className="_stdntPrfl_tble_top">
+            <h2 className="_stdntPrfl_tble_titl _titl3 _mar_b22" id="instructor-name">Personal Details</h2>
+          </div>
+          <div className="_stdntPrfl_edit_frm">
+            <div className="row">
+              <Field id="first_name" label="First Name" value={firstName} onChange={setFirstName} placeholder="First Name" />
+              <Field id="last_name" label="Last Name" value={lastName} onChange={setLastName} placeholder="Last Name" />
+              <Field label="Facebook link" value={facebook} onChange={setFacebook} placeholder="Facebook link" />
+              <Field label="LinkedIn link" value={linkedin} onChange={setLinkedin} placeholder="LinkedIn link" />
+              <Field label="YouTube link" value={youtube} onChange={setYoutube} placeholder="YouTube link" />
+              <Field label="Website link" value={website} onChange={setWebsite} placeholder="Website link" />
+            </div>
+            <div className="_stdntPrfl_edit_frm_itm _mar_b15">
+              <label className="_frm_title _inpt_titl" htmlFor="about">About Me</label>
+              <div className="ant-form-item ant-form-item-has-success">
+                <div className="ant-row ant-form-item-row">
+                  <div className="ant-col ant-form-item-control">
+                    <div className="ant-form-item-control-input">
+                      <div className="ant-form-item-control-input-content">
+                        <textarea id="about" value={about} onChange={(e) => setAbout(e.target.value.slice(0, 500))} rows={5} maxLength={500}
+                          placeholder="Please write something about yourself"
+                          className="ant-input ant-input-textarea ant-input-textarea-show-count w-full resize-none" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span className="mt-1 block text-right text-[11px] text-[#9ca3af]">{about.length} / 500</span>
+            </div>
+            <button disabled={busy} type="submit" className={BTN}>Save Change</button>
+            <Status msg={profileMsg} />
+          </div>
+        </div>
+      </div>
+
+      <div className="_stdntPrfl_r8_content _mar_t30">
+        <h2 className="_stdntPrfl_tble_titl _titl3 _mar_b22">Please enable Two Factor Authentication for enhanced security.</h2>
+        <div className="border-l-[3px] border-[#111] bg-[#eaf2ff] px-4 py-4 text-[13px] leading-[1.7]">
           <p>You can use any of the following applications for authentication:</p>
           <p className="font-semibold">Authy: iPhone, Android, Chrome, Linux, OS X, BlackBerry.<br />Google Authenticator: iPhone, OS X, Android.<br />Microsoft Authenticator: Windows Phone, Android.</p>
         </div>
         <button type="button" onClick={() => setNotice('Two factor authentication setup is not available in this build.')} className={BTN}>Enable 2FA</button>
         {notice ? <p role="status" className="mt-2 text-[12px] text-[#6b7280]">{notice}</p> : null}
-      </section>
+      </div>
 
-      <section className={CARD}>
-        <h2 className="text-[18px] font-bold text-[#111]">Email Address</h2>
-        <p className="mt-3 text-[13px] text-[var(--color-text-on-light)]">Your current email address is <span className="text-[#6662ff]">{email || '—'}</span></p>
+      <div className="_stdntPrfl_r8_content _mar_t30">
+        <h2 className="_stdntPrfl_tble_titl _titl3 _mar_b22">Email Address</h2>
+        <p className="mt-3 text-[13px]">Your current email address is <span className="text-[#6662ff]">{email || '—'}</span></p>
         <form onSubmit={doChangeEmail} className="mt-4 max-w-[460px]">
           <Field label="New email address" type="email" value={newEmail} onChange={setNewEmail} placeholder="Your new email" autoComplete="email" />
           <div className="mt-4 rounded-[5px] border border-[#8fd8e8] bg-[#f3fcff] px-3 py-2.5 text-[12px] text-[#276]">
@@ -165,28 +197,28 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
           <button disabled={busy} type="submit" className={BTN}>Save Change</button>
           <Status msg={emailMsg} />
         </form>
-      </section>
+      </div>
 
-      <section className={CARD}>
-        <h2 className="text-[18px] font-bold text-[#111]">Additional Information</h2>
+      <div className="_stdntPrfl_r8_content _mar_t30">
+        <h2 className="_stdntPrfl_tble_titl _titl3 _mar_b22">Additional Information</h2>
         <button type="button" onClick={() => setNotice('No additional information is required.')} className={BTN}>Save Change</button>
-      </section>
+      </div>
 
-      <section className={CARD}>
-        <h2 className="text-[18px] font-bold text-[#111]">Change Password</h2>
-        <form onSubmit={doChangePassword} className="mt-4 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+      <div className="_stdntPrfl_r8_content _mar_t30">
+        <h2 className="_stdntPrfl_tble_titl _titl3 _mar_b22">Change Password</h2>
+        <form onSubmit={doChangePassword} className="mt-4 row">
           <Field label="Current password" type="password" value={pwCur} onChange={setPwCur} placeholder="Current password" autoComplete="current-password" />
           <Field label="New password" type="password" value={pwNew} onChange={setPwNew} placeholder="Password" autoComplete="new-password" />
-          <div className="sm:col-span-2">
+          <div className="col-12">
             <button disabled={busy} type="submit" className={BTN}>Save Change</button>
             <Status msg={pwMsg} />
           </div>
         </form>
-      </section>
+      </div>
 
-      <section className={CARD}>
-        <h2 className="text-[18px] font-bold text-[#111]">Delete Account</h2>
-        <p className="mt-3 max-w-[780px] text-[13px] leading-[1.7] text-[var(--color-text-on-light)]">
+      <div className="_stdntPrfl_r8_content _mar_t30">
+        <h2 className="_stdntPrfl_tble_titl _titl3 _mar_b22">Delete Account</h2>
+        <p className="mt-3 max-w-[780px] text-[13px] leading-[1.7]">
           Are you sure you want to delete your account? To delete your account, we will send a verification code. To receive the verification code, click the &quot;Send Verification&quot; button
         </p>
         <div className="mt-4 max-w-[460px]">
@@ -210,14 +242,14 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
           disabled={busy}
           className={BTN}
         >Delete Account</button>
-      </section>
+      </div>
 
-      <section className={CARD}>
+      <div className="_stdntPrfl_r8_content _mar_t30">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-[18px] font-bold text-[#111]">Notification Sound Settings</h2>
-          <button type="button" onClick={() => setNotice('Sound settings saved.')} className="!mt-0 inline-flex h-[34px] items-center justify-center rounded-[5px] bg-[#6662ff] px-4 text-[13px] font-medium text-white hover:bg-[#3a34df] cursor-pointer">Update</button>
+          <h2 className="_stdntPrfl_tble_titl _titl3 _mar_b22 !mb-0">Notification Sound Settings</h2>
+          <button type="button" onClick={() => setNotice('Sound settings saved.')} className={`${BTN} !mt-0`}>Update</button>
         </div>
-        <label className="mt-4 flex items-center gap-3 text-[13px] text-[var(--color-text-on-light)]">
+        <label className="mt-4 flex items-center gap-3 text-[13px]">
           Mute Notification Sounds
           <button
             type="button"
@@ -225,12 +257,13 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
             aria-checked={muted}
             aria-label="Mute Notification Sounds"
             onClick={() => setMuted((m) => !m)}
-            className={`relative h-[20px] w-[36px] rounded-full transition-colors ${muted ? 'bg-[#6662ff]' : 'bg-[#d1d5db]'}`}
+            className={`ant-switch ${muted ? 'ant-switch-checked' : ''}`}
           >
-            <span className={`absolute top-[2px] h-[16px] w-[16px] rounded-full bg-white transition-all ${muted ? 'left-[18px]' : 'left-[2px]'}`} />
+            <span className="ant-switch-handle" />
+            <span className="ant-switch-inner" />
           </button>
         </label>
-      </section>
+      </div>
 
       <button onClick={doLogout} className="self-start text-[13px] text-[#6b7280] underline">Log out</button>
     </div>

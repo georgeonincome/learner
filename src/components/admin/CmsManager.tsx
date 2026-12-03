@@ -15,11 +15,17 @@ const FIELDS: Record<string, Field[]> = {
     { key: 'title', label: 'Title', type: 'text' }, { key: 'slug', label: 'Slug', type: 'text' },
     { key: 'category', label: 'Category', type: 'text' }, { key: 'short_description', label: 'Short description', type: 'textarea' },
     { key: 'description', label: 'Description', type: 'textarea' }, { key: 'course_type', label: 'Type', type: 'select', options: ['SINGLE', 'BUNDLE'] },
-    { key: 'course_level', label: 'Level', type: 'text' }, { key: 'progressive_mode', label: 'Sequential unlock (0/1)', type: 'number' },
+    { key: 'course_level', label: 'Level', type: 'text' }, { key: 'language', label: 'Language', type: 'text' },
+    { key: 'progressive_mode', label: 'Sequential unlock (0/1)', type: 'number' },
     { key: 'cover_media_id', label: 'Cover media ID (upload in Media Library, then Copy ID)', type: 'text' },
+    { key: 'preview_video', label: 'Preview video URL', type: 'text' },
     { key: 'max_enrollments', label: 'Max enrolments', type: 'number' },
     { key: 'enrollment_days', label: 'Access days', type: 'number' },
     { key: 'learning_list', label: 'What you’ll learn (JSON array)', type: 'json' }, { key: 'includes_list', label: 'Includes (JSON array)', type: 'json' },
+    { key: 'bundle_course_ids', label: 'Bundle member course IDs (JSON array, for BUNDLE)', type: 'json' },
+    { key: 'instructor_ids', label: 'Instructor IDs (JSON array)', type: 'json' },
+    { key: 'guarantee_text', label: 'Guarantee text', type: 'textarea' },
+    { key: 'faq', label: 'FAQ (JSON array [{question,answer}])', type: 'json' },
   ],
   books: [
     { key: 'title', label: 'Title', type: 'text' }, { key: 'slug', label: 'Slug', type: 'text' },
@@ -106,6 +112,18 @@ function fromForm(form: Record<string, string>, fields: Field[]): Record<string,
 const inputCls = 'w-full rounded-[8px] border border-[var(--color-border-card)] bg-white px-3 py-2 text-sm text-[var(--color-text-on-light)] outline-none focus:border-[var(--color-primary)]'
 const btnPrimary = 'rounded-[8px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] disabled:opacity-60 text-white text-sm font-medium px-4 py-2 cursor-pointer'
 const btnGhost = 'rounded-[8px] border border-[var(--color-border-card)] text-[var(--color-text-primary)] text-sm px-3 py-1.5 hover:border-[var(--color-primary)] cursor-pointer'
+
+// Explicit product states an administrator can switch between. Anything other
+// than 'published' is hidden from the public site.
+const STATUS_OPTIONS = ['draft', 'published', 'unpublished', 'archived', 'scheduled']
+const statusSelectCls = 'rounded-[8px] border border-[var(--color-border-card)] bg-white px-2 py-1.5 text-xs font-medium text-[var(--color-text-primary)] outline-none focus:border-[var(--color-primary)] cursor-pointer disabled:opacity-60'
+function statusColor(s?: string): string {
+  if (s === 'published') return 'text-[var(--color-success)]'
+  if (s === 'scheduled') return 'text-[var(--color-warning)]'
+  if (s === 'unpublished' || s === 'archived') return 'text-[var(--color-danger)]'
+  return 'text-[var(--color-text-muted)]'
+}
+const statusLabel = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 export function CmsManager({ entity, title }: { entity: string; title: string }) {
   const fields = FIELDS[entity] ?? [{ key: 'title', label: 'Title', type: 'text' as const }, { key: 'slug', label: 'Slug', type: 'text' as const }]
@@ -200,6 +218,22 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
     await fetch(`/api/admin/cms/${entity}/${id}`, { method: 'DELETE' })
     setEditing(null); setPage(1); await load(); setBusy(false)
   }
+  // Change a product's status (draft / published / unpublished / archived /
+  // scheduled) without closing the editor.
+  async function setStatus(id: any, status: string) {
+    setBusy(true); setMsg('')
+    try {
+      const r = await fetch(`/api/admin/cms/${entity}/${id}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'set-status', status }),
+      })
+      const j = await r.json()
+      if (!r.ok) throw new Error(j.error || 'Status change failed')
+      setMsg(`Status changed to ${status}.`)
+      if (editing?.id === id) setEditing({ ...editing, status })
+      await load()
+    } catch (e) { setMsg(e instanceof Error ? e.message : 'Status change failed') } finally { setBusy(false) }
+  }
 
   return (
     <div>
@@ -253,13 +287,21 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
             <button className={btnPrimary} disabled={busy} onClick={save}>Save draft</button>
             {editing.id ? (
               <>
+                <label className="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
+                  Status
+                  <select
+                    className={statusSelectCls}
+                    value={editing.status ?? 'draft'}
+                    disabled={busy}
+                    onChange={(e) => setStatus(editing.id, e.target.value)}
+                  >
+                    {STATUS_OPTIONS.map((o) => <option key={o} value={o}>{statusLabel(o)}</option>)}
+                  </select>
+                </label>
                 <button className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'publish')}>Publish</button>
-                <button className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'unpublish')}>Unpublish</button>
                 <input type="datetime-local" className={inputCls + ' max-w-[220px]'} value={scheduleAt} onChange={(e) => setScheduleAt(e.target.value)} />
                 <button className={btnGhost} disabled={busy || !scheduleAt} onClick={() => action(editing.id, 'schedule', { publishAt: new Date(scheduleAt).toISOString() })}>Schedule</button>
                 <button className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'duplicate')}>Duplicate</button>
-                <button className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'archive')}>Archive</button>
-                <button className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'restore-from-archive')}>Restore</button>
                 <button className={btnGhost} disabled={busy} onClick={() => remove(editing.id)}>Delete</button>
               </>
             ) : null}
@@ -292,13 +334,19 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
               <div key={it.id} className="flex items-center justify-between gap-3 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-4">
                 <div className="min-w-0">
                   <p className="text-[var(--color-text-primary)] font-medium truncate">{it.title ?? it.name ?? it.question ?? `#${it.id}`}</p>
-                  <p className="text-xs text-[var(--color-text-muted)] truncate">#{it.id} · {it.slug ?? ''} · <span className={it.status === 'published' ? 'text-[var(--color-success)]' : it.status === 'scheduled' ? 'text-[var(--color-warning)]' : ''}>{it.status ?? '—'}</span></p>
+                  <p className="text-xs text-[var(--color-text-muted)] truncate">#{it.id} · {it.slug ?? ''} · <span className={statusColor(it.status)}>{it.status ?? '—'}</span></p>
                 </div>
-                <div className="flex gap-2 shrink-0">
+                <div className="flex gap-2 shrink-0 items-center">
                   <button className={btnGhost} onClick={() => startEdit(it)}>Edit</button>
-                  {it.status !== 'published'
-                    ? <button className={btnGhost} disabled={busy} onClick={() => action(it.id, 'publish')}>Publish</button>
-                    : <button className={btnGhost} disabled={busy} onClick={() => action(it.id, 'unpublish')}>Unpublish</button>}
+                  <select
+                    aria-label={`Status for ${it.title ?? it.name ?? it.id}`}
+                    className={statusSelectCls}
+                    value={it.status ?? 'draft'}
+                    disabled={busy}
+                    onChange={(e) => setStatus(it.id, e.target.value)}
+                  >
+                    {STATUS_OPTIONS.map((o) => <option key={o} value={o}>{statusLabel(o)}</option>)}
+                  </select>
                 </div>
               </div>
             ))}

@@ -49,6 +49,25 @@ export function isSafeUploadName(filename: string): boolean {
   return !/\.(svg|svgz|html?|xhtml|js|mjs|php|cgi|phtml|phar)\s*$/i.test(clean)
 }
 
+/**
+ * Delete a media record. Local files are removed from disk; remote (Cloudinary)
+ * records are only detached from the local index (the CDN asset is left intact).
+ * Returns true when a row was removed.
+ */
+export async function deleteMedia(id: string): Promise<boolean> {
+  const rows = await query<{ id: string; driver: string; url: string }>('SELECT id, driver, url FROM media WHERE id = ? LIMIT 1', [id])
+  const rec = rows[0]
+  if (!rec) return false
+  if (rec.driver === 'local' && rec.url.startsWith('/media/')) {
+    const fs = await import('node:fs/promises')
+    const path = await import('node:path')
+    const abs = path.join(process.cwd(), 'public', rec.url.replace(/^\/+/, ''))
+    await fs.rm(abs, { force: true }).catch(() => {})
+  }
+  await query('DELETE FROM media WHERE id = ?', [id])
+  return true
+}
+
 /** Store an uploaded buffer. Returns the media record. */
 export async function storeUpload(buf: Buffer, filename: string, mime: string, uploadedBy: string): Promise<MediaRecord> {
   if (!isSafeUploadName(filename)) throw new Error('Unsafe file name')

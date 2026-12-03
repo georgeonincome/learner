@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @import "../styles/tokens.css";
+/* Reference navbar reconstruction (extracted from the captured EzyCourse
+   stylesheet). Loaded globally; tokens are scoped under .navbar-ref. */
+@import "../styles/navbar-ref.css";
 /* Static, generated geometry for native marketing pages (build-time output of
    scripts/generate-native-pages.mts). No captured page tree is read at runtime. */
 @import "../styles/generated-site.css";

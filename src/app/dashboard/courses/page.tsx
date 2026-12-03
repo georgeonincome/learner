@@ -7,7 +7,7 @@ import { CoursesGrid, type MyCourseCard } from '../_components/CoursesGrid'
 import { courseRoadmap, courseStart } from '../_components/reference-images'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'My Courses — SavvyPro' }
+export const metadata = { title: ' My Courses' }
 
 /** My Courses — one card per enrolment with its real progress. */
 export default async function MyCoursesPage() {
@@ -39,7 +39,7 @@ export default async function MyCoursesPage() {
   }
 
   return (
-    <DashboardShell active="Courses">
+    <DashboardShell active="Courses" contentClassName="p-7">
       <CoursesGrid cards={cards} />
     </DashboardShell>
   )

@@ -1,6 +1,6 @@
 import { query, insert } from '@/lib/turso'
 import { revalidateTag, revalidatePath } from 'next/cache'
-import { sanitizeChapterHtml } from '@/lib/markdown'
+import { sanitizeChapterHtml, markdownToSafeHtml } from '@/lib/markdown'
 
 /** Sanitise trusted-staff HTML on write so a compromised content editor cannot store XSS. */
 function sanitizeCmsValue(table: string, key: string, value: unknown): unknown {
@@ -10,6 +10,11 @@ function sanitizeCmsValue(table: string, key: string, value: unknown): unknown {
     let content: Record<string, any>
     try { content = typeof value === 'string' ? JSON.parse(value || '{}') : (value ?? {}) } catch { return value }
     if (!content || typeof content !== 'object') return value
+    if (typeof content.markdown === 'string' && content.markdown) {
+      // Markdown is the source of truth; regenerate sanitised HTML on write so
+      // direct API/import writes stay in sync with the admin markdown upload.
+      content = { ...content, html: markdownToSafeHtml(content.markdown), pending: false }
+    }
     if (typeof content.html === 'string') content = { ...content, html: sanitizeChapterHtml(content.html) }
     if (Array.isArray(content.multi)) {
       content = { ...content, multi: content.multi.map((m: any) => m && typeof m === 'object' && typeof m.content?.html === 'string'

@@ -1,4 +1,5 @@
 import { query } from '@/lib/turso'
+import courseImages from '@/content/course-images.json'
 
 /**
  * Content read layer (M2). Turso is authoritative (plan §0.1). Every public
@@ -221,3 +222,109 @@ export async function getProgram(slug: string) {
 }
 
 export { parse as parseJson }
+
+/* ------------------------------------------------------------------ *
+ * Marketplace (reference /courses catalogue)                           *
+ * ------------------------------------------------------------------ */
+
+export interface MarketplaceCourse {
+  id: number
+  slug: string
+  title: string
+  category: string
+  level: string
+  shortDescription: string
+  price: number
+  currency: string
+  priceType: string
+  strikeThrough: number | null
+  lessons: number
+  chapters: number
+  image: string | null
+}
+
+/**
+ * All published courses with their default price, curriculum counts and a
+ * resolved cover image (media library first, then the captured reference
+ * artwork map). Powers the /courses marketplace.
+ */
+export async function listMarketplaceCourses(): Promise<MarketplaceCourse[]> {
+  const rows = await query<{
+    id: number; slug: string; title: string; category: string; course_level: string;
+    short_description: string; cover_media_id: string | null;
+    price: number | null; currency: string | null; price_type: string | null; strike_through: number | null;
+    lessons: number; chapters: number; media_url: string | null;
+  }>(
+    `SELECT c.id, c.slug, c.title, c.category, c.course_level, c.short_description, c.cover_media_id,
+            p.price, p.currency, p.price_type, p.strike_through,
+            (SELECT COUNT(*) FROM lessons l WHERE l.course_id = c.id AND l.is_published = 1) AS lessons,
+            (SELECT COUNT(*) FROM chapters ch WHERE ch.course_id = c.id AND ch.is_published = 1) AS chapters,
+            m.url AS media_url
+       FROM courses c
+       LEFT JOIN prices p ON p.entity_type = 'course' AND p.entity_id = c.id AND p.is_default = 1
+       LEFT JOIN media m ON m.id = c.cover_media_id
+      WHERE c.status = 'published' AND c.deleted_at IS NULL AND c.title NOT LIKE 'QA %'
+      ORDER BY c.id DESC`,
+  )
+  const images = courseImages as Record<string, string>
+  return rows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    title: r.title,
+    category: r.category || 'General',
+    level: r.course_level || 'All levels',
+    shortDescription: (r.short_description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
+    price: Number(r.price ?? 0),
+    currency: r.currency || 'USD',
+    priceType: r.price_type || (Number(r.price ?? 0) > 0 ? 'PAID' : 'FREE'),
+    strikeThrough: r.strike_through == null ? null : Number(r.strike_through),
+    lessons: Number(r.lessons ?? 0),
+    chapters: Number(r.chapters ?? 0),
+    image: r.media_url || images[String(r.id)] || null,
+  }))
+}
+
+export interface BookCard {
+  id: number
+  slug: string
+  title: string
+  author: string
+  format: string
+  pages: number
+  description: string
+  price: number
+  currency: string
+  priceType: string
+  image: string | null
+}
+
+/** Published books with resolved cover art and default price (for /books). */
+export async function listBookCards(): Promise<BookCard[]> {
+  const rows = await query<{
+    id: number; slug: string; title: string; author: string; format: string; pages: number;
+    description: string; cover_media_id: string | null; media_url: string | null;
+    price: number | null; currency: string | null; price_type: string | null;
+  }>(
+    `SELECT b.id, b.slug, b.title, b.author, b.format, b.pages, b.description, b.cover_media_id,
+            m.url AS media_url, p.price, p.currency, p.price_type
+       FROM books b
+       LEFT JOIN media m ON m.id = b.cover_media_id
+       LEFT JOIN prices p ON p.entity_type = 'book' AND p.entity_id = b.id AND p.is_default = 1
+      WHERE b.status = 'published' AND b.deleted_at IS NULL
+      ORDER BY b.id DESC`,
+  )
+  const images = courseImages as Record<string, string>
+  return rows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    title: r.title,
+    author: r.author || 'SavvyPro',
+    format: r.format || 'Ebook',
+    pages: Number(r.pages ?? 0),
+    description: (r.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
+    price: Number(r.price ?? 0),
+    currency: r.currency || 'USD',
+    priceType: r.price_type || (Number(r.price ?? 0) > 0 ? 'PAID' : 'FREE'),
+    image: r.media_url || images[String(r.id)] || null,
+  }))
+}

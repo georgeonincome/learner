@@ -63,10 +63,20 @@
   --ezyGray100: #f4f6f9;
   --ezyGray50: #f8fafc;
   --ezyGray25: #fcfdfe;
+  /* Course-watch / reader geometry (reference course_watch_* layout). */
+  --course-watch-topbar-height: 3.5rem;   /* 56px */
+  --course-watch-sidebar-width: 23.75rem; /* 380px */
+  /* Reference surface/foreground aliases (community uses bg-bg / text-fg). */
+  --white: #ffffff;
+  --bg: var(--white);
+  --fg: var(--ezyGray900);
 }
 
 @theme inline {
   /* Ezy palette -> Tailwind color utilities (reference values) */
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-white: var(--white);
   --color-ezy-primary: var(--ezyPrimary);
   --color-ezy-primary-hover: var(--ezyPrimaryHover);
   --color-ezy-primary-500: var(--ezyPrimary500);

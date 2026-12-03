@@ -7,17 +7,20 @@ import { markdownToSafeHtml } from '@/lib/markdown'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const MAX_BYTES = 1024 * 1024 // 1 MB is generous for a single chapter
+const MAX_BYTES = 1024 * 1024 // 1 MB is generous for a single chapter/lesson
 const EXTENSIONS = /\.(md|markdown)$/i
 const MIMES = new Set(['text/markdown', 'text/x-markdown', 'text/plain', 'application/octet-stream', ''])
 
 /**
  * Parse and sanitise an uploaded .md file WITHOUT writing to the database.
- * The admin editor merges the returned chapter into the book's chapters JSON
- * and persists it through the normal CMS save (explicit user action).
+ * Used by both book chapters and course lessons (text mode). The editor merges
+ * the returned markdown + cached HTML into its form and persists through the
+ * normal CMS save (explicit user action).
  */
 export async function POST(req: Request) {
+  // Allow staff who can manage either books or lessons to import markdown.
   const admin = await requireAdminPermission(PERMISSIONS.BOOKS_MANAGE)
+    ?? await requireAdminPermission(PERMISSIONS.LESSONS_MANAGE)
   if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 
   const limit = rateLimit(`markdown:${admin.uid}`, { limit: 30, windowMs: 60_000 })
