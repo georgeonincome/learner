@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getVerifiedUserId } from '@/lib/session'
-import { getCart } from '@/lib/cart'
+import { getCart, removeOwnedCartItems } from '@/lib/cart'
 import { createCartCheckout, grantFreeCartItems } from '@/lib/commerce'
 import { rateLimit } from '@/lib/rate-limit'
 
@@ -21,10 +21,12 @@ export async function POST(req: NextRequest) {
   if (!cart.items.length) return NextResponse.json({ error: 'Your cart is empty.' }, { status: 400 })
   const body = await req.json().catch(() => ({}))
 
+  // Items already owned can never be charged or re-claimed — drop them first.
+  const removedOwned = await removeOwnedCartItems(`uid:${uid}`)
   const claimed = await grantFreeCartItems(uid)
   const remaining = await getCart(`uid:${uid}`)
   if (!remaining.items.length) {
-    return NextResponse.json({ ok: true, claimed, redirect: '/dashboard' })
+    return NextResponse.json({ ok: true, claimed, removedOwned, redirect: '/dashboard/courses' })
   }
 
   try {

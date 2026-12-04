@@ -7,7 +7,7 @@ import {
   LayoutDashboard, GraduationCap, BookOpenText, FileText, Library, Users,
   ShoppingCart, ShieldCheck, Bell, Settings2, Image as ImageIcon, MessagesSquare,
   ScrollText, LifeBuoy, CalendarDays, Menu, X, Search, ArrowUpRight,
-  CircleHelp, Crown, Target,
+  CircleHelp, Crown, Target, Mail,
 } from 'lucide-react'
 
 /**
@@ -66,6 +66,7 @@ const GROUPS: NavGroup[] = [
     items: [
       { label: 'Roles & permissions', href: '/admin/roles', icon: ShieldCheck },
       { label: 'Notifications', href: '/admin/notifications', icon: Bell },
+      { label: 'Email', href: '/admin/emails', icon: Mail },
       { label: 'Audit log', href: '/admin/audit', icon: ScrollText },
       { label: 'Support', href: '/admin/support', icon: LifeBuoy },
       { label: 'Settings', href: '/admin/settings', icon: Settings2 },

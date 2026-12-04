@@ -51,6 +51,7 @@ export interface PriceRow {
   strike_through: number | null; price_type: string; interval: string | null
   interval_count: number | null; trial_days: number; enrollment_days: number | null
   tier_type: string | null; tiers: string; is_default: number; gateway_price_id: string | null
+  min_price?: number | null
 }
 export interface BookRow {
   id: number; slug: string; title: string; author: string; category: string; description: string
@@ -119,7 +120,7 @@ export async function getLesson(lessonId: number): Promise<LessonRow | null> {
 
 export async function getPrices(entityType: string, entityId: number): Promise<PriceRow[]> {
   return query<PriceRow>(
-    'SELECT id, entity_type, entity_id, currency, price, strike_through, price_type, interval, interval_count, trial_days, enrollment_days, tier_type, tiers, is_default, gateway_price_id FROM prices WHERE entity_type = ? AND entity_id = ? ORDER BY is_default DESC, currency',
+    'SELECT id, entity_type, entity_id, currency, price, strike_through, price_type, interval, interval_count, trial_days, enrollment_days, tier_type, tiers, is_default, gateway_price_id, min_price FROM prices WHERE entity_type = ? AND entity_id = ? ORDER BY is_default DESC, currency',
     [entityType, entityId],
   )
 }

@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation'
 import { getCourse, getBook, getCurriculum, getPrices, parseJson } from '@/lib/content'
 import type { BookChapter } from '@/lib/content'
 import { query } from '@/lib/turso'
+import { getCurrentUserId } from '@/lib/session'
+import { getProductOwnership, dashboardHref } from '@/lib/ownership'
 import { sanitizeChapterHtml } from '@/lib/markdown'
 import { AppSurface } from '@/components/layout/AppSurface'
 import { ShareButton } from '@/components/commerce/ShareButton'
@@ -59,6 +61,7 @@ type Curriculum = { chapter: { id: number; title: string }; lessons: { id: numbe
  * curriculum and their default `book` price drives the purchase card.
  */
 export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
+  const uid = await getCurrentUserId()
   const course = (await getCourse(slug)) ?? (await getCourse(id))
   const book = course ? null : (await getBook(slug)) ?? (await getBook(id))
 
@@ -112,6 +115,7 @@ export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
   }
 
   const totalLessons = curriculum.reduce((n, c) => n + c.lessons.length, 0)
+  const ownership = await getProductOwnership(uid, entityType, entityId)
 
   // Dynamic reference tabs: Overview (learning list), Content (curriculum),
   // Description (rich HTML), FAQ (accordion) — each rendered only when present.
@@ -323,26 +327,46 @@ export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={thumb} className="_crseDtls1_cntnt_r8Crd1_bnr_img" alt="Course thumbnail" />
                   </div>
-                  <div className="_course_details_cnt_tabs_r8_video_pri _mar_b12">
-                    <div className="d-flex align-items-center gap-2">
-                      <div>
-                        <ul className="_radio_list_ul _crseSbcrptn_ul _course_subscription_ul d-flex">
-                          <li className="_pricing_list _bg_gray_200 _fw_600 _active">{priceLabel}</li>
-                        </ul>
+                  {ownership.owned ? (
+                    <div className="_course_details_cnt_tabs_r8_video_btns _mar_b14" data-owned="true">
+                      <div className="mb-3 flex items-center gap-2 rounded-[8px] border border-[#b7e4cd] bg-[#eaf8f0] px-4 py-3 text-[13px] font-semibold text-[#12805c]">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                        You already have access
                       </div>
+                      <Link
+                        href={dashboardHref(entityType)}
+                        className="_course_details_cnt_tabs_r8_video_buy_btn !block !w-full !text-center no-underline"
+                      >
+                        Go to Dashboard →
+                      </Link>
+                      <p className="mt-3 text-center text-[12px] leading-5 text-[#5b6475]">
+                        This {entityType} is in your library — no need to enrol, add to cart or pay again.
+                      </p>
                     </div>
-                  </div>
-                  <div className="_course_details_cnt_tabs_r8_video_btns _mar_b14">
-                    <div className="_course_details_cnt_tabs_r8_video_card_btn">
-                      <CourseBuyButton
-                        entityType={entityType}
-                        entityId={entityId}
-                        isFree={isFree}
-                        label="Enroll now"
-                      />
-                      <CourseAddToCartButton entityType={entityType} entityId={entityId} />
-                    </div>
-                  </div>
+                  ) : (
+                    <>
+                      <div className="_course_details_cnt_tabs_r8_video_pri _mar_b12">
+                        <div className="d-flex align-items-center gap-2">
+                          <div>
+                            <ul className="_radio_list_ul _crseSbcrptn_ul _course_subscription_ul d-flex">
+                              <li className="_pricing_list _bg_gray_200 _fw_600 _active">{priceLabel}</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="_course_details_cnt_tabs_r8_video_btns _mar_b14">
+                        <div className="_course_details_cnt_tabs_r8_video_card_btn">
+                          <CourseBuyButton
+                            entityType={entityType}
+                            entityId={entityId}
+                            isFree={isFree}
+                            label="Enroll now"
+                          />
+                          <CourseAddToCartButton entityType={entityType} entityId={entityId} />
+                        </div>
+                      </div>
+                    </>
+                  )}
                   <p className="_course_details_cnt_tabs_r8_video_pri" style={{ fontSize: 12, opacity: 0.6, marginBottom: 0 }}>
                     {totalLessons} {totalLessons === 1 ? 'lesson' : 'lessons'} · {curriculum.length} {curriculum.length === 1 ? 'chapter' : 'chapters'} · lifetime access
                   </p>

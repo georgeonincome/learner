@@ -39,8 +39,14 @@ export async function POST(req: Request) {
 
     const course = await getCourse(courseId)
     if (!course) return NextResponse.json({ error: 'Course not found' }, { status: 404 })
+    const { getProductOwnership } = await import('@/lib/ownership')
+    const ownership = await getProductOwnership(user.uid, 'course', course.id)
+    if (ownership.owned) {
+      return NextResponse.json({ ok: true, alreadyEnrolled: true, dashboard: '/dashboard/courses' })
+    }
     const prices = await getPrices('course', course.id)
-    const isFree = prices.length === 0 || prices.every((p) => Number(p.price) === 0 || p.price_type === 'FREE')
+    const isFree = prices.length === 0 || prices.every((p) =>
+      Number(p.price) === 0 || p.price_type === 'FREE' || (p.price_type === 'PWYW' && Number(p.min_price ?? 0) <= 0))
     if (!isFree) {
       return NextResponse.json({ error: 'This is a paid course. Complete checkout to enroll.', checkout: `/checkout?product_id=${course.id}&product_type=course` }, { status: 402 })
     }
@@ -54,7 +60,12 @@ export async function POST(req: Request) {
     })
     try {
       const { notifyFromTemplate } = await import('@/lib/notifications')
-      await notifyFromTemplate('enrollment', user.uid, { course: course.title ?? String(course.id) })
+      const { sendEmail, templates } = await import('@/lib/email')
+      const name = (user as any).full_name || (user as any).display_name || (user.email ? user.email.split('@')[0] : 'there')
+      await notifyFromTemplate('enrollment', user.uid, { name, course: course.title ?? String(course.id) })
+      if (user.email) {
+        await sendEmail({ to: user.email, ...templates.enrollment(name, course.title ?? String(course.id)) })
+      }
     } catch { /* non-fatal */ }
     return NextResponse.json({ ok: true, enrollmentId: id })
   } catch (err) {

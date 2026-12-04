@@ -80,7 +80,10 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
   }))
   const defaultPrice = prices.find((p) => p.price > 0) ?? prices[0]
   const amount = Number(defaultPrice?.price ?? 0)
-  const free = !defaultPrice || amount <= 0 || defaultPrice.priceType === 'FREE'
+  // A pay-what-you-want item is never "free" (its suggested amount may be 0).
+  const free = defaultPrice?.priceType === 'PWYW'
+    ? false
+    : !defaultPrice || amount <= 0 || defaultPrice.priceType === 'FREE'
 
   return (
     <PublicShell page="checkout">

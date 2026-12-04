@@ -1,0 +1,81 @@
+import { query } from '@/lib/turso'
+import type { ResourceType } from '@/lib/entitlements'
+
+/**
+ * Ownership (an actual entitlement / enrolment / purchase grant / membership),
+ * deliberately distinct from "free to access". A free product is open to
+ * anyone, but only an owned product should hide purchase/claim actions and
+ * offer a dashboard link instead.
+ *
+ * Used by the course-detail page and every checkout/enrol/claim endpoint so a
+ * learner can never be charged, enrolled or added to cart twice.
+ */
+export type OwnershipSource = 'entitlement' | 'enrollment' | 'purchase' | 'membership' | 'assignment' | 'promotion' | 'manual'
+
+export interface Ownership {
+  owned: boolean
+  source?: OwnershipSource
+}
+
+export async function getProductOwnership(
+  uid: string | null | undefined,
+  entityType: ResourceType,
+  entityId: number | string,
+): Promise<Ownership> {
+  if (!uid) return { owned: false }
+  const id = Number(entityId)
+  if (!Number.isFinite(id)) return { owned: false }
+
+  try {
+    // 1. Explicit, live entitlement.
+    const ents = await query<{ source: string }>(
+      `SELECT source FROM entitlements
+        WHERE auth_user_id = ? AND entity_type = ? AND entity_id = ?
+          AND status IN ('active', 'paid')
+          AND (starts_at IS NULL OR starts_at <= CURRENT_TIMESTAMP)
+          AND (ends_at IS NULL OR ends_at > CURRENT_TIMESTAMP)
+        LIMIT 1`,
+      [uid, entityType, id],
+    )
+    if (ents[0]) return { owned: true, source: ents[0]!.source as OwnershipSource }
+
+    // 2. Active enrolment (courses / programs / lessons).
+    if (entityType === 'course' || entityType === 'program' || entityType === 'lesson') {
+      const rows = await query<{ id: string }>(
+        `SELECT id FROM enrollments
+          WHERE auth_user_id = ? AND course_id = ? AND status IN ('active', 'paid') LIMIT 1`,
+        [uid, String(id)],
+      )
+      if (rows[0]) return { owned: true, source: 'enrollment' }
+    }
+
+    // 3. Legacy purchase grants (books / products / courses).
+    const grants = await query<{ id: string }>(
+      `SELECT id FROM access_grants
+        WHERE auth_user_id = ? AND entity_type = ? AND entity_id = ? LIMIT 1`,
+      [uid, entityType, id],
+    )
+    if (grants[0]) return { owned: true, source: 'purchase' }
+
+    // 4. Active membership tier entitlement.
+    const memberships = await query<{ id: string }>(
+      `SELECT m.id FROM memberships m
+        JOIN membership_tier_entitlements e ON e.tier_id = m.tier_id
+        WHERE m.auth_user_id = ? AND m.status = 'active'
+          AND e.entity_type = ? AND e.entity_id = ?
+          AND (m.ends_at IS NULL OR m.ends_at > CURRENT_TIMESTAMP)
+        LIMIT 1`,
+      [uid, entityType, id],
+    )
+    if (memberships[0]) return { owned: true, source: 'membership' }
+  } catch {
+    // Fail closed: an ownership lookup problem must not grant or block access
+    // incorrectly. Other checks downstream still apply.
+  }
+  return { owned: false }
+}
+
+/** Dashboard destination for an owned entity. */
+export function dashboardHref(entityType: ResourceType): string {
+  return entityType === 'book' ? '/student/books' : '/dashboard/courses'
+}

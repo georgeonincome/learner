@@ -58,6 +58,11 @@ const wrap = (title: string, body: string) =>
    </div>`
 
 export const templates = {
+  welcome: (name: string, site = 'SavvyPro') => ({
+    subject: `Welcome to ${site}`,
+    html: wrap('Welcome', `<p>Hi ${name},</p><p>Welcome to ${site}! Your learning journey starts now. Access to courses and resources is now available in your dashboard.</p>`),
+    template: 'welcome',
+  }),
   receipt: (name: string, orderId: string, amount: string) => ({
     subject: `Your SavvyPro receipt (${orderId})`,
     html: wrap('Payment received', `<p>Hi ${name},</p><p>We received your payment of <strong>${amount}</strong>. Your order <strong>${orderId}</strong> is confirmed and your access is active.</p>`),
@@ -68,6 +73,11 @@ export const templates = {
     html: wrap('Your download is ready', `<p>Hi ${name},</p><p>Thanks for requesting <strong>${slug}</strong>. Your download link is attached to this request in your account library.</p>`),
     template: 'lead-delivery',
   }),
+  password_reset: (name: string, resetLink: string) => ({
+    subject: 'Reset your SavvyPro password',
+    html: wrap('Password reset', `<p>Hi ${name},</p><p>Use the link below to reset your password. The link will expire in 1 hour: <strong>${resetLink}</strong></p>`),
+    template: 'password_reset',
+  }),
   booking: (name: string, when: string) => ({
     subject: 'Your coaching session is booked',
     html: wrap('Session confirmed', `<p>Hi ${name},</p><p>Your 1-on-1 session is scheduled for <strong>${when}</strong>. A calendar invite (.ics) is available in your dashboard.</p>`),
@@ -77,5 +87,26 @@ export const templates = {
     subject: `You're registered: ${title}`,
     html: wrap('Webinar registration', `<p>Hi ${name},</p><p>You're registered for <strong>${title}</strong>. Add the event to your calendar from your dashboard.</p>`),
     template: 'webinar',
+  }),
+  verification: (name: string, verifyLink: string) => ({
+    subject: 'Verify your SavvyPro email',
+    html: wrap('Verify your email', `<p>Hi ${name},</p><p>Welcome to SavvyPro. Please confirm your email address: <a href="${verifyLink}">${verifyLink}</a></p><p>The link expires in 24 hours.</p>`),
+    template: 'email-verification',
+  }),
+  enrollment: (name: string, course: string) => ({
+    subject: `You're enrolled: ${course}`,
+    html: wrap('You are enrolled', `<p>Hi ${name},</p><p>You now have full access to <strong>${course}</strong>. Start learning right away from your dashboard.</p>`),
+    template: 'enrollment',
+  }),
+  free_claim: (name: string, item: string) => ({
+    subject: 'Your free item is ready',
+    html: wrap('Your item is ready', `<p>Hi ${name},</p><p><strong>${item}</strong> has been added to your library at no cost. Enjoy!</p>`),
+    template: 'free_claim',
+  }),
+  /** Generic broadcast/announcement email (used by the notifications channel). */
+  notification: (name: string, title: string, body: string) => ({
+    subject: title,
+    html: wrap(title, `<p>Hi ${name},</p><p>${body}</p>`),
+    template: 'notification',
   }),
 }

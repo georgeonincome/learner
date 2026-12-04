@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import { listMarketplaceCourses } from '@/lib/content'
-import { Marketplace } from '@/components/commerce/Marketplace'
+import { CourseCatalog } from '@/components/commerce/CourseCatalog'
 import { PublicShell } from '@/components/site/PublicShell'
 import { pageMeta } from '@/lib/page-metadata'
-import '@/styles/marketplace.css'
 
 export const revalidate = 3600
 
@@ -15,7 +14,7 @@ export default async function CoursesPage() {
   const courses = await listMarketplaceCourses()
   return (
     <PublicShell page="courses">
-      <Marketplace courses={courses} title="Courses" />
+      <CourseCatalog courses={courses} />
     </PublicShell>
   )
 }

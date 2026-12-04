@@ -26,6 +26,7 @@ export async function POST(req: NextRequest) {
       const id = await createAnnouncement({
         title: String(body.title ?? ''), body: String(body.body ?? ''),
         audience: String(body.audience ?? 'all'), author: admin.uid,
+        channel: String(body.channel ?? 'in_app'),
       })
       await logAudit(admin.uid, 'announcement.create', 'announcements', id, body)
       return NextResponse.json({ ok: true, id }, { status: 201 })
@@ -41,6 +42,7 @@ export async function POST(req: NextRequest) {
     const sent = await broadcastNotification({
       title: String(body.title ?? ''), body: String(body.body ?? ''),
       type: String(body.type ?? 'announcement'), audience: String(body.audience ?? 'all'),
+      channel: String(body.channel ?? 'in_app'),
     })
     await logAudit(admin.uid, 'notification.broadcast', 'notifications', body.audience, { sent, title: body.title })
     return NextResponse.json({ ok: true, sent }, { status: 201 })

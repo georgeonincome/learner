@@ -265,7 +265,8 @@ export function Header({ user = null, cartCount = 0, unread = 0 }: {
             </div>
           )}
 
-          {/* Hamburger (shown <1200px by the reference CSS) */}
+          {/* Hamburger (shown <1400px by the reference CSS; the full menu has
+              eight long labels and cannot fit beside the account buttons). */}
           <div className="stMenu_mbl_hmbrg !ml-1 min-[480px]:!ml-2.5">
             <button
               type="button"
@@ -284,7 +285,7 @@ export function Header({ user = null, cartCount = 0, unread = 0 }: {
         </div>
 
         {open ? (
-          <nav aria-label="Mobile" className="border-t border-gray-100 bg-white px-4 py-3 min-[1200px]:hidden">
+          <nav aria-label="Mobile" className="border-t border-gray-100 bg-white px-4 py-3 min-[1400px]:hidden">
             <ul className="m-0 flex list-none flex-col gap-1 p-0">
               {navItems.map((item) => {
                 const active = item.href === activeHref

@@ -3,9 +3,12 @@ import { query, getTursoClient } from '@/lib/turso'
 import { getPrices } from '@/lib/content'
 import { getCart, clearCart } from '@/lib/cart'
 import { getUserById } from '@/lib/auth'
+import { sendEmail, templates } from '@/lib/email'
 import { getFlutterwaveConfig, getBaseUrl, initializePayment, refundTransaction } from '@/lib/flutterwave'
 import { grantEntitlement, revokeEntitlement, assignTierEntitlements, type ResourceType } from '@/lib/entitlements'
 import { notifyFromTemplate } from '@/lib/notifications'
+import { validatePwypAmount } from '@/lib/pricing'
+import { getProductOwnership } from '@/lib/ownership'
 import { logAudit } from '@/lib/rbac'
 
 /**
@@ -23,6 +26,8 @@ export interface ResolvedPrice {
   priceType: string
   interval: string | null
   intervalCount: number | null
+  /** Floor for pay-what-you-want (0 = any amount incl. $0). */
+  minPrice: number
 }
 
 /** Resolve the server-authoritative price for an entity in a currency. */
@@ -39,7 +44,7 @@ export async function resolvePrice(entityType: EntityType, entityId: number, cur
       if (!tier) return null
       const wanted = (currency ?? 'USD').toUpperCase()
       const amount = Number(wanted === 'ZMW' ? tier.price_zmw : tier.price_usd)
-      return { priceId: 0, amount, currency: wanted, priceType: 'RECURRING', interval: tier.interval ?? 'month', intervalCount: 1 }
+      return { priceId: 0, amount, currency: wanted, priceType: 'RECURRING', interval: tier.interval ?? 'month', intervalCount: 1, minPrice: 0 }
     }
     return null
   }
@@ -53,6 +58,7 @@ export async function resolvePrice(entityType: EntityType, entityId: number, cur
     priceType: row.price_type,
     interval: row.interval,
     intervalCount: row.interval_count,
+    minPrice: Number((row as any).min_price ?? 0),
   }
 }
 
@@ -75,6 +81,8 @@ export interface CheckoutInput {
   entityId: number
   currency?: string
   couponCode?: string
+  /** Pay-what-you-want amount (major units). Only used when price_type = PWYW. */
+  amount?: number
   email?: string
   name?: string
   phone?: string
@@ -84,11 +92,29 @@ export interface CheckoutInput {
 
 export async function createCheckout(input: CheckoutInput): Promise<{ url: string; sessionId: string; orderId: string }> {
   getFlutterwaveConfig() // fail fast when payment gateway is unconfigured
+  // Never charge twice: an owned product goes to the dashboard instead.
+  const owned = await getProductOwnership(input.uid, input.entityType as 'course' | 'book' | 'program' | 'membership' | 'product', input.entityId)
+  if (owned.owned) throw new Error('You already have access to this item. Go to your dashboard instead.')
   const resolved = await resolvePrice(input.entityType, input.entityId, input.currency)
   if (!resolved) throw new Error('This item is not available for purchase.')
-  if (resolved.amount <= 0) throw new Error('This item is free — enrol instead of checking out.')
 
-  const { amount, code } = await applyCoupon(input.couponCode, resolved.amount)
+  // Resolve the charge. Fixed-price items ignore any client amount (the server
+  // is authoritative). Pay-what-you-want items take the shopper's amount,
+  // validated server-side against the configured floor.
+  let chargeAmount = resolved.amount
+  if (resolved.priceType === 'PWYW') {
+    if (input.amount == null) throw new Error('Enter the amount you want to pay.')
+    const check = validatePwypAmount(input.amount, { minAmount: resolved.minPrice, currency: resolved.currency })
+    if (!check.ok) throw new Error(check.error)
+    chargeAmount = check.amount
+    if (chargeAmount <= 0) {
+      throw new Error('Enter an amount greater than zero to check out, or use the free claim for $0.')
+    }
+  } else if (resolved.amount <= 0) {
+    throw new Error('This item is free — enrol instead of checking out.')
+  }
+
+  const { amount, code } = await applyCoupon(input.couponCode, chargeAmount)
   // Deterministic idempotency key: a repeated click (or a refreshed checkout
   // tab) cannot create a second pending order / Flutterwave charge for the
   // same user + product.
@@ -162,7 +188,13 @@ export async function createCartCheckout(input: {
 }): Promise<{ url: string; sessionId: string; orderId: string }> {
   getFlutterwaveConfig()
   const cart = await getCart(`uid:${input.uid}`)
-  const payable = cart.items.filter((i) => !i.free && i.available)
+  // Pay-what-you-want items must meet their configured floor.
+  for (const item of cart.items) {
+    if (item.pwyp && !item.free && item.price < item.minAmount) {
+      throw new Error(`${item.title}: the minimum amount is ${item.currency} ${item.minAmount.toFixed(2)}.`)
+    }
+  }
+  const payable = cart.items.filter((i) => !i.free && !i.owned && i.available)
   if (!payable.length) throw new Error('There are no paid items in your cart. Free items can be claimed directly.')
 
   const totalMinor = payable.reduce((sum, i) => sum + Math.round(i.lineTotal * 100), 0)
@@ -284,7 +316,7 @@ async function revokeEntity(uid: string, type: string, id: number, orderId: stri
 /** Claim the free items in a cart without involving the payment gateway. */
 export async function grantFreeCartItems(uid: string): Promise<number> {
   const cart = await getCart(`uid:${uid}`)
-  const free = cart.items.filter((i) => i.free && i.available)
+  const free = cart.items.filter((i) => i.free && !i.owned && i.available)
   for (const item of free) {
     await grantEntity(uid, item.productType, item.productId, `free_${uid}`, null)
   }
@@ -319,8 +351,18 @@ export async function fulfillOrder(orderId: string, opts: { transactionId?: stri
     [opts.transactionId ?? null, orderId],
   )
   if (order.coupon_code) await query('UPDATE coupons SET redeemed = redeemed + 1 WHERE code = ?', [order.coupon_code])
+  // Confirmation (in-app + email receipt) is best-effort and centralised here so
+  // BOTH the webhook and the browser return path send it exactly once (this
+  // function is idempotent — it returns early when the order is already paid).
   try {
-    await notifyFromTemplate('purchase', uid, { item: entityType === 'cart' ? 'your cart' : entityType })
+    const user = await getUserById(uid)
+    const name = user?.full_name || user?.display_name || (user?.email ? user.email.split('@')[0] : '') || 'Learner'
+    const itemLabel = entityType === 'cart' ? 'your cart' : entityType
+    await notifyFromTemplate('purchase', uid, { name, item: itemLabel })
+    if (user?.email) {
+      const amount = `${order.currency.toUpperCase()} ${(order.total / 100).toFixed(2)}`
+      await sendEmail({ to: user.email, ...templates.receipt(name, orderId, amount) })
+    }
     await logAudit(uid, 'order.fulfilled', 'orders', orderId, { entityType, total: order.total })
   } catch { /* non-fatal */ }
 }

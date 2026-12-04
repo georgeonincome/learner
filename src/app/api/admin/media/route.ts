@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { createHash } from 'node:crypto'
 import { getAdminIdentity, requireAdminPermission } from '@/lib/admin-guard'
 import { PERMISSIONS } from '@/lib/rbac'
 import { isSafeUploadName, listMedia, storeUpload, deleteMedia } from '@/lib/media'
@@ -10,7 +11,7 @@ export const dynamic = 'force-dynamic'
 // SVG is excluded: a same-origin uploaded SVG can execute script when opened
 // directly. The extension deny-list covers mislabelled uploads.
 const ALLOWED = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'application/pdf', 'audio/mpeg', 'audio/mp4', 'video/mp4', 'application/epub+zip', 'text/plain']
-const DENIED_EXT = /\.(svg|svgz|html?|xhtml|js|mjs|php|cgi)$/i
+const DENIED_EXT = /\.?(svg|svgz|html?|xhtml|js|mjs|php|cgi)$/i
 const MAX_BYTES = 50 * 1024 * 1024
 
 export async function GET(req: NextRequest) {
@@ -66,4 +67,31 @@ export async function DELETE(req: NextRequest) {
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : 'Delete failed' }, { status: 500 })
   }
+}
+
+/** Get signed Cloudinary upload parameters for direct client uploads. */
+export async function GET_SIGNED_CLOUDINARY_PARAMS(req: NextRequest) {
+  const admin = await getAdminIdentity()
+  if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+
+  const cloud = process.env.CLOUDINARY_CLOUD_NAME
+  const key = process.env.CLOUDINARY_API_KEY
+  const secret = process.env.CLOUDINARY_API_SECRET
+
+  if (!cloud || !key || !secret) {
+    return NextResponse.json({ error: 'Cloudinary not configured' }, { status: 503 })
+  }
+
+  const timestamp = Math.floor(Date.now() / 1000)
+  const signature = createHash('sha1')
+    .update(`folder=lena&timestamp=${timestamp}${secret}`)
+    .digest('hex')
+
+  return NextResponse.json({
+    cloudName: cloud,
+    apiKey: key,
+    timestamp,
+    signature,
+    folder: 'lena',
+  })
 }

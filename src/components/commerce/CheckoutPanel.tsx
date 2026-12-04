@@ -7,12 +7,14 @@ import { CONTAINER } from '@/lib/layout'
 interface PriceOption { currency: string; price: number; priceType: string; interval: string | null }
 
 /**
- * "Pay what you want" checkout (reference screenshot 032958).
- * Two columns on a light gray page: the purchaser details form on the left,
- * the product summary + voluntary contribution on the right.
+ * Checkout (reference screenshot 032958). Two columns on a light gray page: the
+ * purchaser details form on the left, the product summary + amount on the right.
  *
- * Business logic is unchanged: a voluntary amount still goes through
- * /api/checkout/session (Flutterwave), while $0 claims/enrols the free item.
+ * Pricing modes:
+ *   - free  → the item is claimed/enrolled instantly ($0).
+ *   - paid  → the fixed server-side price is charged (no amount field).
+ *   - pwyp  → the shopper types an amount; it is sent to the server, which
+ *             re-validates it against the configured floor before charging.
  */
 export function CheckoutPanel({ entityType, entityId, prices, title, description, free = false }: {
   entityType: 'course' | 'book' | 'program' | 'membership' | 'product'
@@ -26,7 +28,12 @@ export function CheckoutPanel({ entityType, entityId, prices, title, description
   const defaultPrice = prices.find((p) => p.price > 0) ?? prices[0]
   const baseAmount = Number(defaultPrice?.price ?? 0)
   const currency = defaultPrice?.currency ?? 'USD'
-  const isFree = free || baseAmount <= 0 || defaultPrice?.priceType === 'FREE'
+  const priceType = defaultPrice?.priceType ?? 'ONE_TIME'
+  // Pay-what-you-want is decided by price_type first (a $0 suggested amount is
+  // still PWYW, not free); otherwise free when there is no positive price.
+  const mode: 'free' | 'paid' | 'pwyp' = priceType === 'PWYW'
+    ? 'pwyp'
+    : free || baseAmount <= 0 || priceType === 'FREE' ? 'free' : 'paid'
 
   const [amount, setAmount] = useState('')
   const [coupon, setCoupon] = useState('')
@@ -59,22 +66,29 @@ export function CheckoutPanel({ entityType, entityId, prices, title, description
   // Captured book descriptions carry the site's CSS blob; fall back to the
   // reference copy for those so the summary reads as intended.
   const clean = raw.includes('#nprogress') || raw.includes('@media')
-    ? 'Ready to take the leap? This book equips you with the essential knowledge and tools to launch your own product or service business, using what you already have.'
+    ? 'Ready to take the leap? This resource equips you with the essential knowledge and tools to put what you already have to work.'
     : raw.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()
   const short = clean.length > 100 ? `${clean.slice(0, 100).trimEnd()}...` : clean
-  const total = isFree && !Number(amount) ? 'FREE' : `${currency} ${Number(Number(amount) || baseAmount).toFixed(2)}`
+
+  // Resolve the amount to charge. For pwyp, a blank field falls back to the
+  // suggested amount; an explicit 0 means "claim for free".
+  const entered = amount.trim() === '' ? null : Number(amount)
+  const chargeAmount = mode === 'pwyp' ? (entered == null ? baseAmount : entered) : baseAmount
+  const isZero = mode === 'free' || chargeAmount <= 0
+  const total = isZero ? 'FREE' : `${currency} ${chargeAmount.toFixed(2)}`
 
   async function complete() {
     if (loading) return
     setLoading(true)
     setError('')
     try {
-      if (Number(amount) > 0) {
+      if (!isZero) {
         const res = await fetch('/api/checkout/session', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             entityType, entityId, currency, couponCode: coupon.trim() || undefined,
+            ...(mode === 'pwyp' ? { amount: chargeAmount } : {}),
             name: firstName || undefined, email: buyerEmail || undefined, phone: phone || undefined,
           }),
         })
@@ -160,7 +174,7 @@ export function CheckoutPanel({ entityType, entityId, prices, title, description
               disabled={loading}
               className="h-[49px] w-full rounded-[5px] bg-[#6662ff] text-[15px] font-semibold text-white transition-colors hover:bg-[#5753f0] disabled:opacity-60"
             >
-              {loading ? 'Processing…' : 'Complete Purchase'}
+              {loading ? 'Processing…' : isZero ? 'Get instant access' : 'Complete Purchase'}
             </button>
             {error ? <p role="alert" className="mt-3 text-[13px] text-red-600">{error}</p> : null}
           </div>
@@ -182,28 +196,42 @@ export function CheckoutPanel({ entityType, entityId, prices, title, description
               </p>
             ) : null}
 
-            <p className="mt-2 text-[14px] font-bold text-[#6662ff]">{isFree ? 'FREE' : `${currency} ${baseAmount.toFixed(2)}`}</p>
-
-            <div className="mt-8 flex h-[49px] w-full max-w-[532px] overflow-hidden rounded-[5px] border border-[#e2e2e8] bg-white">
-              <span className="flex w-[60px] shrink-0 items-center justify-center border-r border-[#ececf0] bg-[#fafafa] text-[13px] text-[#8a8a94]">
-                {currency}
-              </span>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                inputMode="decimal"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                aria-label={`Contribution amount in ${currency}`}
-                className="h-full min-w-0 flex-1 bg-white px-4 text-[14px] text-[var(--color-text-on-light)] outline-none"
-              />
-            </div>
-
-            <p className="mt-4 max-w-[510px] text-[14px] leading-[22px] text-[var(--color-text-on-light)]">
-              Pay what you want, including $0. If this book helps you, a small contribution helps
-              SavvyPro keep publishing free resources for African entrepreneurs.
+            <p className="mt-2 text-[14px] font-bold text-[#6662ff]">
+              {mode === 'free' ? 'FREE' : mode === 'pwyp' ? `Suggested ${currency} ${baseAmount.toFixed(2)}` : `${currency} ${baseAmount.toFixed(2)}`}
             </p>
+
+            {mode === 'pwyp' ? (
+              <div className="mt-8 flex h-[49px] w-full max-w-[532px] overflow-hidden rounded-[5px] border border-[#e2e2e8] bg-white">
+                <span className="flex w-[60px] shrink-0 items-center justify-center border-r border-[#ececf0] bg-[#fafafa] text-[13px] text-[#8a8a94]">
+                  {currency}
+                </span>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  inputMode="decimal"
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                  placeholder={baseAmount ? baseAmount.toFixed(2) : '0.00'}
+                  aria-label={`Amount in ${currency}`}
+                  className="h-full min-w-0 flex-1 bg-white px-4 text-[14px] text-[var(--color-text-on-light)] outline-none"
+                />
+              </div>
+            ) : null}
+
+            {mode === 'pwyp' ? (
+              <p className="mt-4 max-w-[510px] text-[14px] leading-[22px] text-[var(--color-text-on-light)]">
+                Pay what you want, including {currency} 0. If this resource helps you, a small contribution helps
+                SavvyPro keep publishing free resources for African entrepreneurs.
+              </p>
+            ) : null}
+
+            {mode !== 'free' ? (
+              <div className="mt-6 max-w-[532px]">
+                <label htmlFor="checkout-coupon" className="mb-2 block text-[13px] text-[#5f636b]">Coupon code (optional)</label>
+                <input id="checkout-coupon" type="text" value={coupon} onChange={(e) => setCoupon(e.target.value)} placeholder="Enter code" className={inputCls} />
+              </div>
+            ) : null}
 
             <div className="my-9 max-w-[532px] border-t border-[#e3e3e8]" />
 

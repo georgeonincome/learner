@@ -45,7 +45,7 @@
 ._builderMenu ._stMenu_mdl { z-index:2 }
 ._builderMenu ._stMenu_mdl_li1 a { cursor:default }
 .stMenu_mbl_hmbrg { display:none }
-._stMenu_mdl_all { display:flex;justify-content:flex-end;align-items:center;flex:1 1 }
+._stMenu_mdl_all { display:flex;justify-content:flex-end;align-items:center;flex:1 1;min-width:0 }
 ._stMenu_mdl_li1 a { font-weight:500;font-size:16px;line-height:20px }
 ._stMenu_mdl { width:100%;display:flex;justify-content:flex-end;align-items:center;position:relative }
 ._menu_language .ant-select-selector { background-color:transparent;padding:0 4px 0 8px!important;border:0!important;box-shadow:none!important }
@@ -141,10 +141,10 @@
 @media only screen and (max-width:1199px) {
   ._landng_mobile_nav_button { background:transparent }
 }
-@media only screen and (max-width:1199px) {
+@media only screen and (max-width:1399px) {
   .stMenu_mbl_hmbrg { display:block;text-align:right }
 }
-@media only screen and (max-width:1199px) {
+@media only screen and (max-width:1399px) {
   ._stMenu_mdl_ul { display:none!important }
 }
 @media only screen and (max-width:1199px) {

@@ -1,31 +1,19 @@
 import type { Metadata } from 'next'
-import { listCourses, getCourse, getBook } from '@/lib/content'
+import { getCourse, getBook } from '@/lib/content'
 import { CourseDetail } from '@/components/commerce/CourseDetail'
 import { buildMetadata, courseLd } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
-import courseIndex from '@/content/course-index.json'
 
 type Params = Promise<{ slug: string; id: string }>
-export const revalidate = 3600
 
 /**
  * Course detail (M5). DB-driven real template (not a DOM replay). Params cover
  * every published course plus the legacy slugs the reference links to.
+ *
+ * Ownership is per-user, so this route is rendered at request time (cookies are
+ * read by CourseDetail) — never statically cached as one shared HTML page.
  */
-export async function generateStaticParams() {
-  const { courses } = await listCourses({ pageSize: 500 })
-  const seen = new Set<string>()
-  const out: { slug: string; id: string }[] = []
-  const push = (slug: string, id: string | number) => {
-    const key = `${slug}/${id}`
-    if (!slug || seen.has(key)) return
-    seen.add(key)
-    out.push({ slug, id: String(id) })
-  }
-  for (const c of courses) push(c.slug, c.id)
-  for (const c of (courseIndex as { courses: { slug: string; id: number }[] }).courses) push(c.slug, c.id)
-  return out
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const n = await params

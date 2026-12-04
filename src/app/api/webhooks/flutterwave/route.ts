@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server'
 import { query } from '@/lib/turso'
 import { claimEvent, releaseEvent, fulfillOrder, recordExternalRefund } from '@/lib/commerce'
 import { verifyWebhookHash, FLUTTERWAVE_WEBHOOK_HEADER, verifyTransaction, type FlutterwaveTransaction } from '@/lib/flutterwave'
-import { sendEmail, templates } from '@/lib/email'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -94,18 +93,8 @@ export async function POST(req: Request) {
       await releaseEvent(eventId)
       throw err
     }
-
-    // Receipt delivery is best-effort: fulfilment must never be rolled back
-    // because SMTP is unavailable.
-    const email = verified.customer?.email
-    if (email) {
-      try {
-        await sendEmail({
-          to: email,
-          ...templates.receipt(email.split('@')[0] ?? 'Learner', order.id, `${order.currency.toUpperCase()} ${(order.total / 100).toFixed(2)}`),
-        })
-      } catch { /* email failure is logged by sendEmail; order is already paid */ }
-    }
+    // Receipt + in-app confirmation are sent inside fulfillOrder (idempotent),
+    // so both the webhook and the browser return path deliver them exactly once.
     return NextResponse.json({ received: true })
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : 'Webhook failed' }, { status: 500 })

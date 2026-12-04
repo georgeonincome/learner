@@ -24,6 +24,8 @@ export interface CreateNotificationInput {
   title: string
   body?: string
   data?: Record<string, unknown>
+  /** 'in_app' (default) or 'email' — email also delivers via the outbox. */
+  channel?: string
 }
 
 export async function createNotification(uid: string, input: CreateNotificationInput): Promise<string | null> {
@@ -141,6 +143,28 @@ export async function broadcastNotification(input: CreateNotificationInput & { a
   for (const uid of uids) {
     if (await createNotification(uid, input)) sent++
   }
+  // Email channel: deliver the same message to each recipient's inbox via the
+  // auditable outbox. Fail-soft per recipient so one bad address never aborts
+  // the broadcast.
+  if (input.channel === 'email' && uids.length) {
+    try {
+      const { sendEmail, templates } = await import('@/lib/email')
+      const chunks: string[][] = []
+      for (let i = 0; i < uids.length; i += 500) chunks.push(uids.slice(i, i + 500))
+      for (const chunk of chunks) {
+        const ph = chunk.map(() => '?').join(',')
+        const rows = await query<{ auth_user_id: string; email: string; full_name: string }>(
+          `SELECT auth_user_id, email, full_name FROM profiles WHERE auth_user_id IN (${ph})`, chunk,
+        )
+        for (const r of rows) {
+          if (!r.email) continue
+          const name = r.full_name || r.email.split('@')[0] || 'there'
+          try { await sendEmail({ to: r.email, ...templates.notification(name, input.title, input.body ?? '') }) }
+          catch { /* logged by sendEmail */ }
+        }
+      }
+    } catch { /* non-fatal */ }
+  }
   return sent
 }
 
@@ -152,13 +176,13 @@ export async function listAnnouncements(limit = 30) {
   }
 }
 
-export async function createAnnouncement(input: { title: string; body?: string; audience?: string; author?: string }) {
+export async function createAnnouncement(input: { title: string; body?: string; audience?: string; author?: string; channel?: string }) {
   const id = randomUUID()
   await getTursoClient().execute({
     sql: 'INSERT INTO announcements (id, title, body, audience, author) VALUES (?, ?, ?, ?, ?)',
     args: [id, input.title, input.body ?? '', input.audience ?? 'all', input.author ?? 'system'],
   })
-  void broadcastNotification({ title: input.title, body: input.body, audience: input.audience ?? 'all', type: 'announcement' })
+  void broadcastNotification({ title: input.title, body: input.body, audience: input.audience ?? 'all', type: 'announcement', channel: input.channel })
   return id
 }
 

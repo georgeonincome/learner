@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { BookChapterMarkdownUpload } from './BookChapterMarkdownUpload'
+import { PricingModeFields, loadPricing, syncPricing, EMPTY_PRICING, type PricingValue } from './PricingModeField'
 
 /**
  * Generic CMS manager (M4). Turso-backed CRUD via /api/admin/cms/[entity] with
@@ -116,6 +117,12 @@ const btnGhost = 'rounded-[8px] border border-[var(--color-border-card)] text-[v
 // Explicit product states an administrator can switch between. Anything other
 // than 'published' is hidden from the public site.
 const STATUS_OPTIONS = ['draft', 'published', 'unpublished', 'archived', 'scheduled']
+
+// Entities that are sold (and therefore carry a pricing mode). The value is the
+// `prices.entity_type` used by the commerce engine.
+const PRICE_ENTITY_TYPE: Record<string, string> = {
+  courses: 'course', books: 'book', products: 'product', programs: 'program',
+}
 const statusSelectCls = 'rounded-[8px] border border-[var(--color-border-card)] bg-white px-2 py-1.5 text-xs font-medium text-[var(--color-text-primary)] outline-none focus:border-[var(--color-primary)] cursor-pointer disabled:opacity-60'
 function statusColor(s?: string): string {
   if (s === 'published') return 'text-[var(--color-success)]'
@@ -140,6 +147,8 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const [scheduleAt, setScheduleAt] = useState('')
+  const [pricing, setPricing] = useState<PricingValue>(EMPTY_PRICING)
+  const priceEntityType = PRICE_ENTITY_TYPE[entity]
 
   const load = useCallback(async () => {
     setLoading(true); setError('')
@@ -166,9 +175,10 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
   useEffect(() => { void load() }, [load])
   useEffect(() => { setPage(1) }, [entity, pageSize])
 
-  function startNew() { setEditing({}); setForm(toForm({}, [...fields, ...SEO_FIELDS])); setRevisions([]); setMsg('') }
+  function startNew() { setEditing({}); setForm(toForm({}, [...fields, ...SEO_FIELDS])); setRevisions([]); setMsg(''); setPricing({ ...EMPTY_PRICING }) }
   async function startEdit(item: any) {
     setEditing(item); setForm(toForm(item, [...fields, ...SEO_FIELDS])); setMsg('')
+    if (priceEntityType) setPricing(item?.id != null ? await loadPricing(priceEntityType, item.id) : { ...EMPTY_PRICING })
     const r = await fetch(`/api/admin/cms/${entity}/${item.id}`)
     if (r.ok) setRevisions((await r.json()).revisions ?? [])
   }
@@ -200,7 +210,17 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
         : await fetch(`/api/admin/cms/${entity}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       const j = await r.json()
       if (!r.ok) throw new Error(j.error || 'Save failed')
-      setMsg('Saved.'); setEditing(null); setPage(1); await load()
+      // Persist the pricing mode (paid / free / pay-what-you-want) for sellable
+      // entities. A pricing failure must not lose the saved content, so it is
+      // reported separately.
+      let pricingError = ''
+      const savedId = j.item?.id ?? editing?.id
+      if (priceEntityType && savedId != null) {
+        try { await syncPricing(priceEntityType, savedId, pricing) }
+        catch (e) { pricingError = e instanceof Error ? e.message : 'Content saved, but pricing failed.' }
+      }
+      setMsg(pricingError ? `Saved. ${pricingError}` : 'Saved.')
+      setEditing(null); setPage(1); await load()
     } catch (e) { setMsg(e instanceof Error ? e.message : 'Save failed') } finally { setBusy(false) }
   }
   async function action(id: any, action: string, extra: Record<string, any> = {}) {
@@ -262,6 +282,9 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
               </label>
             ))}
           </div>
+          {priceEntityType ? (
+            <PricingModeFields value={pricing} onChange={setPricing} />
+          ) : null}
           {entity === 'books' ? (
             <div className="mt-4">
               <BookChapterMarkdownUpload

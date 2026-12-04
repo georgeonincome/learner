@@ -3,6 +3,7 @@ import { getVerifiedUserId } from '@/lib/session'
 import { rateLimit } from '@/lib/rate-limit'
 import { checkoutSchema, safeParse } from '@/lib/validation'
 import { createCheckout } from '@/lib/commerce'
+import { getProductOwnership, dashboardHref } from '@/lib/ownership'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -21,6 +22,13 @@ export async function POST(req: Request) {
   }
   const parsed = safeParse(checkoutSchema, await req.json())
   if (!parsed.success) return NextResponse.json({ error: parsed.error }, { status: 400 })
+  const ownership = await getProductOwnership(uid, parsed.data.entityType, parsed.data.entityId)
+  if (ownership.owned) {
+    return NextResponse.json({
+      error: 'You already have access to this item — go to your dashboard instead.',
+      owned: true, dashboard: dashboardHref(parsed.data.entityType),
+    }, { status: 409 })
+  }
   try {
     const { url, sessionId, orderId } = await createCheckout({ uid, ...parsed.data })
     return NextResponse.json({ sessionId, orderId, url })

@@ -8,7 +8,7 @@ interface Template { slug: string; subject: string; body: string; channel: strin
 export function NotificationsManager() {
   const [announcements, setAnnouncements] = useState<Announcement[]>([])
   const [templates, setTemplates] = useState<Template[]>([])
-  const [broadcast, setBroadcast] = useState({ title: '', body: '', audience: 'all' })
+  const [broadcast, setBroadcast] = useState({ title: '', body: '', audience: 'all', channel: 'in_app' })
   const [message, setMessage] = useState('')
 
   async function load() {
@@ -49,6 +49,10 @@ export function NotificationsManager() {
               <option value="members">Active members</option>
               <option value="admin">Administrators</option>
               <option value="instructor">Instructors</option>
+            </select>
+            <select value={broadcast.channel} onChange={(e) => setBroadcast({ ...broadcast, channel: e.target.value })} className="rounded-md border border-border-card bg-surface px-3 py-2 text-sm text-text-primary">
+              <option value="in_app">In-app only</option>
+              <option value="email">In-app + Email</option>
             </select>
             <button type="button" onClick={() => send('broadcast', broadcast)} className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white">Send broadcast</button>
             <button type="button" onClick={() => send('announcement', broadcast)} className="rounded-md border border-border-card px-4 py-2 text-sm font-semibold text-text-primary">Publish announcement</button>

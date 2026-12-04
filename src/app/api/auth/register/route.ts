@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { registerUser, createEmailVerificationToken, toPublicUser, markEmailVerified } from '@/lib/auth'
-import { sendEmail, canExposeDevMailTokens } from '@/lib/email'
+import { sendEmail, templates, canExposeDevMailTokens } from '@/lib/email'
 import { rateLimit, clientKey } from '@/lib/rate-limit'
 import { getSettings } from '@/lib/settings'
 
@@ -50,9 +50,7 @@ export async function POST(req: NextRequest) {
       try {
         await sendEmail({
           to: user.email,
-          subject: 'Verify your SavvyPro email',
-          html: `<p>Hi ${user.full_name || user.email},</p><p>Verify your email: <a href="${verifyUrl}">${verifyUrl}</a></p>`,
-          template: 'email-verification',
+          ...templates.verification(user.full_name || user.email, verifyUrl),
         })
       } catch { /* notification failure must not block registration */ }
       // Tokens are only ever exposed on an explicitly configured local dev stack.

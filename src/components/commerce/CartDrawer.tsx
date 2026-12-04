@@ -20,7 +20,11 @@ interface CartItem {
   lineTotal: number
   href: string
   free: boolean
+  owned: boolean
   available: boolean
+  pwyp: boolean
+  minAmount: number
+  suggestedAmount: number
 }
 
 interface CartData {
@@ -43,6 +47,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
   const [busyId, setBusyId] = useState<string | null>(null)
   const [checkingOut, setCheckingOut] = useState(false)
   const [error, setError] = useState('')
+  const [drafts, setDrafts] = useState<Record<string, string>>({})
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -117,6 +122,15 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
     void mutate(`/api/cart?itemId=${encodeURIComponent(item.id)}`, { method: 'DELETE' })
   }
 
+  function setAmount(item: CartItem, value: string) {
+    const amount = value.trim() === '' ? null : Number(value)
+    void mutate('/api/cart', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ itemId: item.id, customAmount: amount }),
+    })
+  }
+
   async function checkout() {
     if (checkingOut) return
     setCheckingOut(true)
@@ -127,6 +141,12 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
       if (!res.ok) throw new Error(json.error ?? 'Could not start checkout.')
       if (json.url) {
         window.location.assign(json.url)
+        return
+      }
+      if (json.owned && json.dashboard) {
+        onClose()
+        router.push(json.dashboard)
+        router.refresh()
         return
       }
       if (json.redirect) {
@@ -144,7 +164,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
 
   if (!open || !mounted) return null
 
-  const paidItems = cart.items.filter((i) => !i.free)
+  const paidItems = cart.items.filter((i) => !i.free && !i.owned)
 
   return createPortal(
     <div className="fixed inset-0 z-[2000]" role="dialog" aria-modal="true" aria-label="Your Cart">
@@ -203,9 +223,35 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                       {item.title}
                     </Link>
                     <p className="mt-0.5 text-[11px] capitalize text-[#8b8b93]">{item.productType}</p>
+                    {item.owned ? (
+                      <div className="mt-2 rounded-[6px] border border-[#b7e4cd] bg-[#eaf8f0] px-2.5 py-2">
+                        <p className="text-[12px] font-semibold text-[#12805c]">✓ In your library</p>
+                        <Link href={item.productType === 'book' ? '/student/books' : '/dashboard/courses'} onClick={onClose} className="mt-1 inline-block text-[11px] font-semibold text-[#12805c] underline">Go to Dashboard →</Link>
+                      </div>
+                    ) : (
+                      <>
                     <p className="mt-1 text-[13px] font-bold text-[#6662ff]">
-                      {item.free ? 'FREE' : money(item.price, item.currency)}
+                      {item.free ? 'FREE' : item.pwyp && !item.price ? 'Pay what you want' : money(item.price, item.currency)}
                     </p>
+                    {item.pwyp && !item.free ? (
+                      <div className="mt-2">
+                        <label className="text-[10px] uppercase tracking-wide text-[#9ca3af]">Your amount ({item.currency})</label>
+                        <div className="mt-1 flex items-center gap-2">
+                          <input
+                            type="number"
+                            min={item.minAmount || 0}
+                            step="0.01"
+                            inputMode="decimal"
+                            value={drafts[item.id] ?? (item.price ? String(item.price) : '')}
+                            onChange={(e) => setDrafts({ ...drafts, [item.id]: e.target.value })}
+                            onBlur={(e) => setAmount(item, e.target.value)}
+                            onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }}
+                            className="h-8 w-24 rounded border border-[#d1d5db] px-2 text-[12px] text-[var(--color-text-on-light)] outline-none focus:border-[#6662ff]"
+                          />
+                          {item.minAmount > 0 ? <span className="text-[10px] text-[#9ca3af]">min {money(item.minAmount, item.currency)}</span> : null}
+                        </div>
+                      </div>
+                    ) : null}
                     <div className="mt-2 flex items-center gap-2">
                       <div className="flex items-center rounded border border-[#d1d5db]">
                         <button type="button" aria-label="Decrease quantity" disabled={busyId !== null} onClick={() => changeQuantity(item, item.quantity - 1)} className="px-2 py-1 text-[13px] text-[#5b6475] hover:text-[#6662ff] disabled:opacity-50">−</button>
@@ -214,6 +260,8 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                       </div>
                       <button type="button" disabled={busyId !== null} onClick={() => remove(item)} className="ml-auto text-[11px] text-[#9ca3af] hover:text-red-600 disabled:opacity-50">Remove</button>
                     </div>
+                      </>
+                    )}
                   </div>
                 </li>
               ))}
@@ -229,15 +277,27 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                 {paidItems.length ? money(cart.subtotal, cart.currency) : 'FREE'}
               </span>
             </div>
-            <p className="mb-3 text-[11px] text-[#9ca3af]">Free items are granted instantly at checkout.</p>
-            <button
-              type="button"
-              onClick={checkout}
-              disabled={checkingOut || busyId !== null}
-              className="h-[46px] w-full rounded-[5px] bg-[#6662ff] text-[14px] font-semibold text-white hover:bg-[#5753f0] disabled:opacity-60"
-            >
-              {checkingOut ? 'Starting checkout…' : 'Continue to checkout'}
-            </button>
+            <p className="mb-3 text-[11px] text-[#9ca3af]">
+              {paidItems.length ? 'Free items are granted instantly at checkout.' : 'Everything here is free or already in your library.'}
+            </p>
+            {paidItems.length ? (
+              <button
+                type="button"
+                onClick={checkout}
+                disabled={checkingOut || busyId !== null}
+                className="h-[46px] w-full rounded-[5px] bg-[#6662ff] text-[14px] font-semibold text-white hover:bg-[#5753f0] disabled:opacity-60"
+              >
+                {checkingOut ? 'Starting checkout…' : 'Continue to checkout'}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => { onClose(); router.push('/dashboard/courses') }}
+                className="h-[46px] w-full rounded-[5px] bg-[#12805c] text-[14px] font-semibold text-white hover:bg-[#0f6a4b]"
+              >
+                Go to Dashboard →
+              </button>
+            )}
           </div>
         ) : null}
       </div>

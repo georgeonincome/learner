@@ -1,11 +1,14 @@
 import { z } from 'zod'
 
-/** Checkout: the client names the item; the SERVER resolves the price (M7). */
+/** Checkout: the client names the item; the SERVER resolves the price (M7).
+ *  `amount` is only honoured for pay-what-you-want items and is re-validated
+ *  server-side against the configured floor. */
 export const checkoutSchema = z.object({
   entityType: z.enum(['course', 'book', 'program', 'membership', 'product']),
   entityId: z.number().int().positive(),
   currency: z.string().length(3).optional(),
   couponCode: z.string().max(60).optional(),
+  amount: z.number().nonnegative().max(1_000_000).optional(),
   name: z.string().max(120).optional(),
   email: z.string().email().optional(),
   phone: z.string().max(40).optional(),
