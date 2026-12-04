@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { LessonMarkdownUpload, type LessonMarkdownPreview } from './LessonMarkdownUpload'
+import { VideoUrlInput } from './VideoUrlInput'
 
 /**
  * Curriculum editor: full chapter + lesson management through the CMS API.
@@ -235,10 +236,7 @@ export function CurriculumEditor() {
                   </>
                 ) : null}
 
-                <label>
-                  <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">Video URL</span>
-                  <input className={inputCls + ' w-full'} value={contentForm.videoUrl ?? ''} onChange={(e) => setContentForm({ ...contentForm, videoUrl: e.target.value })} />
-                </label>
+                <VideoUrlInput value={contentForm.videoUrl} onChange={(v) => setContentForm({ ...contentForm, videoUrl: v })} />
                 <label>
                   <span className="block text-xs text-[var(--color-text-secondary-on-light)] mb-1">Audio URL</span>
                   <input className={inputCls + ' w-full'} value={contentForm.audioUrl ?? ''} onChange={(e) => setContentForm({ ...contentForm, audioUrl: e.target.value })} />

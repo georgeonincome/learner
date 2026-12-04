@@ -9,6 +9,7 @@ import { VideoNotesPanel } from './VideoNotesPanel'
 import { LessonDiscussion } from './LessonDiscussion'
 import { ShareMenu } from './ShareMenu'
 import { parseTranscript, type TranscriptCue } from '@/lib/transcript'
+import { normalizeVideoUrl } from '@/lib/video'
 export interface LessonContent {
   html?: string
   /** Raw Markdown source (text lessons) — server-rendered via markdownToSafeHtml. */
@@ -108,7 +109,9 @@ export function LessonPlayer(props: LessonPlayerProps) {
   const [speed, setSpeed] = useState(1)
   const [tab, setTab] = useState<'description' | 'discussion' | 'notes' | 'transcript' | null>(null)
   const transcriptCues = useMemo(() => parseTranscript(content.transcript), [content.transcript])
-  const isNativeVideo = lessonType === 'video' && !!content.videoUrl && !/youtube|youtu\.be|vimeo/i.test(content.videoUrl)
+  const video = useMemo(() => normalizeVideoUrl(content.videoUrl), [content.videoUrl])
+  const isEmbedVideo = lessonType === 'video' && video?.kind === 'embed'
+  const isNativeVideo = lessonType === 'video' && !!video && video.kind !== 'embed'
   const isNativeAudio = lessonType === 'audio' && !!content.audioUrl
   const canSeek = isNativeVideo || isNativeAudio
 
@@ -262,22 +265,20 @@ export function LessonPlayer(props: LessonPlayerProps) {
       <div className="rounded-xl border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] overflow-hidden">
         <div className="min-h-[260px] flex flex-col items-stretch justify-center bg-[var(--color-bg-surface-elevated)] p-4">
           {lessonType === 'video' ? (
-            content.videoUrl ? (
-              content.videoUrl.includes('youtube') || content.videoUrl.includes('youtu.be') || content.videoUrl.includes('vimeo') ? (
-                <iframe className="w-full aspect-video rounded-lg" src={content.videoUrl} title={title} allowFullScreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" />
-              ) : (
-                <div className="w-full overflow-hidden rounded-lg">
-                  <VideoPoster poster="/assets/video-poster.png" playing={playing} onPlay={() => { setPlaying(true); void videoRef.current?.play() }}>
-                    <video ref={videoRef} className="h-full w-full object-cover" controls={false} autoPlay preload="metadata" src={content.videoUrl}
-                      onLoadedMetadata={(e) => { setDuration(e.currentTarget.duration || 0); seekTo(lastPositionSec ? Math.min(lastPositionSec, e.currentTarget.duration || lastPositionSec) : 0) }}
-                      onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
-                      onTimeUpdate={(e) => trackPosition(e.currentTarget.currentTime)} />
-                  </VideoPoster>
-                  <VideoControls mediaRef={videoRef} currentTime={currentTime} duration={duration} playing={playing}
-                    muted={muted} speed={speed} onTogglePlay={togglePlay} onMute={toggleMute}
-                    onSpeed={changeSpeed} onSeek={seekTo} onFullscreen={fullscreen} />
-                </div>
-              )
+            isEmbedVideo && video ? (
+              <iframe className="w-full aspect-video rounded-lg" src={video.src} title={title} allowFullScreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" />
+            ) : isNativeVideo && video ? (
+              <div className="w-full overflow-hidden rounded-lg">
+                <VideoPoster poster="/assets/video-poster.png" playing={playing} onPlay={() => { setPlaying(true); void videoRef.current?.play() }}>
+                  <video ref={videoRef} className="h-full w-full object-cover" controls={false} autoPlay preload="metadata" src={video.src}
+                    onLoadedMetadata={(e) => { setDuration(e.currentTarget.duration || 0); seekTo(lastPositionSec ? Math.min(lastPositionSec, e.currentTarget.duration || lastPositionSec) : 0) }}
+                    onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
+                    onTimeUpdate={(e) => trackPosition(e.currentTarget.currentTime)} />
+                </VideoPoster>
+                <VideoControls mediaRef={videoRef} currentTime={currentTime} duration={duration} playing={playing}
+                  muted={muted} speed={speed} onTogglePlay={togglePlay} onMute={toggleMute}
+                  onSpeed={changeSpeed} onSeek={seekTo} onFullscreen={fullscreen} />
+              </div>
             ) : <Pending note={content.note} />
           ) : null}
 

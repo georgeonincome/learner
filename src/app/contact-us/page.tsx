@@ -35,7 +35,7 @@ export default async function ContactUsPage() {
   const waNumber = whatsapp.replace(/[^\d]/g, '') || '260777228827'
 
   return (
-    <PublicShell page="contact-us">
+    <PublicShell page="contact-us" mainClassName="landing-ref">
       <section className="bg-white py-12 md:py-16">
         <div className={CONTAINER}>
           <h1 className="font-hero text-[19px] font-bold text-[var(--color-text-on-light)]">Contact Us</h1>

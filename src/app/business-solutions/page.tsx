@@ -12,7 +12,7 @@ export async function generateMetadata() {
 
 export default function Page() {
   return (
-    <PublicShell page={"business-solutions"}>
+    <PublicShell page={"business-solutions"} mainClassName="landing-ref">
     <SiteSection id={"99936c3e-4b91-4d6d-90f4-424c8b26ad15"} className={"pb-99936c3e4b914d6d90f4424c8b26ad15 section-class"}>
       <SiteContainer className={"pb-73f0bb796b5b4d0babcd4b77fae7c0f7 container container"}>
         <SiteRow className={"pb-41e788e2a50748fa98552947b1240070 row"} horizontal={"none"} vertical={"center"}>

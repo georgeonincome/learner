@@ -7,15 +7,16 @@ import { Footer } from '@/components/layout/Footer'
  * footer copies; those sections are deliberately omitted during migration so
  * there is exactly one footer on every route.
  */
-export function PublicShell({ children, page, footer = true }: {
+export function PublicShell({ children, page, footer = true, mainClassName }: {
   children?: React.ReactNode
   page?: string
   footer?: boolean
+  mainClassName?: string
 }) {
   return (
     <>
       <SiteHeaderServer />
-      <main id="__next-content" data-page={page} className="bg-white">
+      <main id="__next-content" data-page={page} className={`bg-white${mainClassName ? ` ${mainClassName}` : ''}`}>
         {children}
       </main>
       {footer ? <Footer /> : null}
