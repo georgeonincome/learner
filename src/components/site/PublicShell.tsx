@@ -15,6 +15,12 @@ export function PublicShell({ children, page, footer = true, mainClassName }: {
 }) {
   return (
     <>
+      <a
+        href="#__next-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2100] focus:rounded-md focus:bg-[#101b2f] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Skip to content
+      </a>
       <SiteHeaderServer />
       <main id="__next-content" data-page={page} className={`bg-white${mainClassName ? ` ${mainClassName}` : ''}`}>
         {children}

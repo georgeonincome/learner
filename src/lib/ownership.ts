@@ -27,13 +27,15 @@ export async function getProductOwnership(
   if (!Number.isFinite(id)) return { owned: false }
 
   try {
-    // 1. Explicit, live entitlement.
+    // 1. Explicit, live entitlement. Normalize both sides with datetime():
+    // starts_at is written as JS ISO ('...T...Z') while CURRENT_TIMESTAMP is
+    // 'YYYY-MM-DD HH:MM:SS', so a raw text compare is unreliable.
     const ents = await query<{ source: string }>(
       `SELECT source FROM entitlements
         WHERE auth_user_id = ? AND entity_type = ? AND entity_id = ?
           AND status IN ('active', 'paid')
-          AND (starts_at IS NULL OR starts_at <= CURRENT_TIMESTAMP)
-          AND (ends_at IS NULL OR ends_at > CURRENT_TIMESTAMP)
+          AND (starts_at IS NULL OR datetime(starts_at) <= datetime('now'))
+          AND (ends_at IS NULL OR datetime(ends_at) > datetime('now'))
         LIMIT 1`,
       [uid, entityType, id],
     )
@@ -63,7 +65,7 @@ export async function getProductOwnership(
         JOIN membership_tier_entitlements e ON e.tier_id = m.tier_id
         WHERE m.auth_user_id = ? AND m.status = 'active'
           AND e.entity_type = ? AND e.entity_id = ?
-          AND (m.ends_at IS NULL OR m.ends_at > CURRENT_TIMESTAMP)
+          AND (m.ends_at IS NULL OR datetime(m.ends_at) > datetime('now'))
         LIMIT 1`,
       [uid, entityType, id],
     )

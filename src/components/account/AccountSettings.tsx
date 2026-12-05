@@ -265,7 +265,7 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
         </label>
       </div>
 
-      <button onClick={doLogout} className="self-start text-[13px] text-[#6b7280] underline">Log out</button>
+      <button type="button" onClick={doLogout} className="self-start text-[13px] text-[#6b7280] underline">Log out</button>
     </div>
   )
 }

@@ -59,7 +59,7 @@ export function AccordionTrigger({ value }: { value: string }) {
   const active =
     ctx.type === 'single' ? ctx.value === value : (ctx.value as string[]).includes(value)
   return (
-    <button
+    <button type="button"
       className={cn(
         'flex w-full items-center justify-between py-4 text-left text-sm font-medium text-text-primary transition-colors hover:text-primary',
         active ? 'font-bold' : '',

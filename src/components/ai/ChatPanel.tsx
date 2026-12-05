@@ -81,7 +81,7 @@ export function ChatPanel() {
             </p>
             <div className="flex flex-wrap gap-2 justify-center">
               {suggestions.map((s) => (
-                <button
+                <button type="button"
                   key={s}
                   onClick={() => send(s)}
                   className="px-3 py-1.5 rounded-full border border-border-card text-sm text-text-secondary hover:border-primary hover:text-primary"

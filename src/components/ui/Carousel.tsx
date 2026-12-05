@@ -44,14 +44,14 @@ export function Carousel({ children, className, showControls = true }: CarouselP
       </div>
       {showControls && children.length > 1 && (
         <div className="flex items-center justify-between mt-3 px-2">
-          <button
+          <button type="button"
             onClick={prev}
             disabled={index === 0}
             className="px-3 py-2 rounded-md border border-border text-text-primary disabled:opacity-50 disabled:pointer-events-none hover:bg-surface-elevated"
           >
             Prev
           </button>
-          <button
+          <button type="button"
             onClick={next}
             disabled={index === children.length - 1}
             className="px-3 py-2 rounded-md border border-border text-text-primary disabled:opacity-50 disabled:pointer-events-none hover:bg-surface-elevated"

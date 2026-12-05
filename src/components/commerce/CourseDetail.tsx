@@ -279,7 +279,11 @@ export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
                               {l.is_free ? <span className="_curriculam5_lesson_prev">Preview</span> : null}
                             </li>
                           ))}
-                          {!lessons.length ? <li className="_curriculam5_lesson">Lessons coming soon.</li> : null}
+                          {!lessons.length ? (
+                            <li className="_curriculam5_lesson" style={{ opacity: 0.7 }}>
+                              No lessons published yet — the full {entityType === 'book' ? 'book' : 'curriculum'} will appear here once it’s ready.
+                            </li>
+                          ) : null}
                         </ul>
                       </details>
                     </div>

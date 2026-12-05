@@ -388,7 +388,7 @@ export function LessonPlayer(props: LessonPlayerProps) {
               )) : <Pending note={content.note || 'Quiz questions have not been added yet.'} />}
               {content.questions?.length ? (
                 <div>
-                  <button className={BTN} onClick={submitQuiz}>Submit answers</button>
+                  <button type="button" className={BTN} onClick={submitQuiz}>Submit answers</button>
                   {quiz ? <p className="mt-2 text-sm text-[var(--color-text-primary)]">Score: {quiz.score}% — {quiz.passed ? 'Passed' : `You need ${content.passMark ?? 70}% to pass`}.</p> : null}
                 </div>
               ) : null}
@@ -415,7 +415,7 @@ export function LessonPlayer(props: LessonPlayerProps) {
           <div className="bg-[var(--color-primary)] h-2 rounded-full transition-all" style={{ width: `${percent}%` }} />
         </div>
         <div className="flex gap-3 mt-5">
-          <button className={BTN} onClick={markComplete} disabled={completed || saving || !!lockedReason}>
+          <button type="button" className={BTN} onClick={markComplete} disabled={completed || saving || !!lockedReason}>
             {saving ? 'Saving…' : completed ? '✓ Completed' : 'Mark complete'}
           </button>
           {prevHref ? <Link href={prevHref} className="no-underline rounded-[10px] border border-[var(--color-border-card)] px-4 py-2.5 text-sm text-[var(--color-text-primary)]">← Previous</Link> : null}

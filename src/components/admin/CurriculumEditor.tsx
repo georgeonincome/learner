@@ -172,14 +172,14 @@ export function CurriculumEditor() {
         <>
           <div className="flex gap-2 mb-4 flex-wrap">
             <input className={inputCls + ' flex-1 min-w-[200px]'} placeholder="New chapter title" value={newChapter} onChange={(e) => setNewChapter(e.target.value)} />
-            <button className={btnPrimary} onClick={addChapter}>+ Chapter</button>
+            <button type="button" className={btnPrimary} onClick={addChapter}>+ Chapter</button>
           </div>
           <div className="space-y-3 mb-6">
             {chapters.map((ch) => (
               <div key={ch.id} className="rounded-[8px] border border-[var(--color-border-card)] p-3">
                 <div className="flex items-center gap-2 mb-2">
                   <p className="text-sm font-medium text-[var(--color-text-primary)] flex-1">{ch.position + 1}. {ch.title}</p>
-                  <button className={btnGhost} onClick={() => renameChapter(ch)}>Rename</button>
+                  <button type="button" className={btnGhost} onClick={() => renameChapter(ch)}>Rename</button>
                 </div>
                 <ul className="space-y-1 list-none p-0 m-0 mb-2">
                   {lessons.filter((l) => l.chapter_id === ch.id).map((l) => (
@@ -187,11 +187,11 @@ export function CurriculumEditor() {
                       <span className="uppercase text-[var(--color-text-muted)] w-16">{l.lesson_type}</span>
                       <span className="flex-1 truncate">{l.title}</span>
                       {l.is_published === 0 ? <span className="text-[var(--color-danger)]">draft</span> : null}
-                      <button className={btnGhost} onClick={() => openLesson(l)}>Edit</button>
-                      <button className={btnGhost} onClick={() => toggleFree(l)}>{l.is_free ? 'Free ✓' : 'Locked'}</button>
-                      <button className={btnGhost} onClick={() => moveLesson(l.id, -1)}>↑</button>
-                      <button className={btnGhost} onClick={() => moveLesson(l.id, 1)}>↓</button>
-                      <button className={btnGhost} onClick={() => delLesson(l.id)}>✕</button>
+                      <button type="button" className={btnGhost} onClick={() => openLesson(l)}>Edit</button>
+                      <button type="button" className={btnGhost} onClick={() => toggleFree(l)}>{l.is_free ? 'Free ✓' : 'Locked'}</button>
+                      <button type="button" className={btnGhost} onClick={() => moveLesson(l.id, -1)}>↑</button>
+                      <button type="button" className={btnGhost} onClick={() => moveLesson(l.id, 1)}>↓</button>
+                      <button type="button" className={btnGhost} onClick={() => delLesson(l.id)}>✕</button>
                     </li>
                   ))}
                 </ul>
@@ -200,7 +200,7 @@ export function CurriculumEditor() {
                     {LESSON_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
                   <input className={inputCls + ' flex-1 min-w-[160px]'} placeholder="New lesson title" value={newLesson.chapter_id === String(ch.id) ? newLesson.title : ''} onChange={(e) => setNewLesson({ ...newLesson, chapter_id: String(ch.id), title: e.target.value })} />
-                  <button className={btnPrimary} onClick={addLesson}>+ Lesson</button>
+                  <button type="button" className={btnPrimary} onClick={addLesson}>+ Lesson</button>
                 </div>
               </div>
             ))}
@@ -211,7 +211,7 @@ export function CurriculumEditor() {
             <div className="mb-6 rounded-[10px] border border-[var(--color-primary)] bg-white p-4">
               <div className="mb-3 flex items-center justify-between">
                 <h4 className="font-heading text-sm font-bold text-[var(--color-text-on-light)]">Edit lesson — #{editingLesson.id}</h4>
-                <button className={btnGhost} onClick={() => setEditingLesson(null)}>Close</button>
+                <button type="button" className={btnGhost} onClick={() => setEditingLesson(null)}>Close</button>
               </div>
               <div className="grid gap-3 md:grid-cols-2">
                 <label>
@@ -295,7 +295,7 @@ export function CurriculumEditor() {
                   </select>
                 </label>
               </div>
-              <button className={btnPrimary + ' mt-4'} disabled={saving} onClick={saveLessonContent}>{saving ? 'Saving…' : 'Save lesson content'}</button>
+              <button type="button" className={btnPrimary + ' mt-4'} disabled={saving} onClick={saveLessonContent}>{saving ? 'Saving…' : 'Save lesson content'}</button>
             </div>
           ) : null}
         </>

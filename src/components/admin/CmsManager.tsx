@@ -259,7 +259,7 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
     <div>
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <h2 className="font-heading font-bold text-2xl text-[var(--color-text-on-light)]">{title} <span className="text-sm text-[var(--color-text-muted)]">({total})</span></h2>
-        <button className={btnPrimary} onClick={startNew}>+ New</button>
+        <button type="button" className={btnPrimary} onClick={startNew}>+ New</button>
       </div>
       {msg ? <p role="status" className="text-sm text-[var(--color-primary-text)] mb-4">{msg}</p> : null}
 
@@ -307,7 +307,7 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
             </div>
           </details>
           <div className="flex gap-2 flex-wrap mt-6 items-center">
-            <button className={btnPrimary} disabled={busy} onClick={save}>Save draft</button>
+            <button type="button" className={btnPrimary} disabled={busy} onClick={save}>Save draft</button>
             {editing.id ? (
               <>
                 <label className="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
@@ -321,14 +321,14 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
                     {STATUS_OPTIONS.map((o) => <option key={o} value={o}>{statusLabel(o)}</option>)}
                   </select>
                 </label>
-                <button className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'publish')}>Publish</button>
+                <button type="button" className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'publish')}>Publish</button>
                 <input type="datetime-local" className={inputCls + ' max-w-[220px]'} value={scheduleAt} onChange={(e) => setScheduleAt(e.target.value)} />
-                <button className={btnGhost} disabled={busy || !scheduleAt} onClick={() => action(editing.id, 'schedule', { publishAt: new Date(scheduleAt).toISOString() })}>Schedule</button>
-                <button className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'duplicate')}>Duplicate</button>
-                <button className={btnGhost} disabled={busy} onClick={() => remove(editing.id)}>Delete</button>
+                <button type="button" className={btnGhost} disabled={busy || !scheduleAt} onClick={() => action(editing.id, 'schedule', { publishAt: new Date(scheduleAt).toISOString() })}>Schedule</button>
+                <button type="button" className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'duplicate')}>Duplicate</button>
+                <button type="button" className={btnGhost} disabled={busy} onClick={() => remove(editing.id)}>Delete</button>
               </>
             ) : null}
-            <button className={btnGhost} onClick={() => setEditing(null)}>Cancel</button>
+            <button type="button" className={btnGhost} onClick={() => setEditing(null)}>Cancel</button>
           </div>
           {revisions.length ? (
             <div className="mt-6">
@@ -337,7 +337,7 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
                 {revisions.map((rv) => (
                   <li key={rv.id} className="flex items-center gap-3 text-sm text-[var(--color-text-muted)]">
                     <span>v{rv.version} · {rv.author} · {new Date(rv.created_at).toLocaleString()}</span>
-                    <button className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'restore', { version: rv.version })}>Restore</button>
+                    <button type="button" className={btnGhost} disabled={busy} onClick={() => action(editing.id, 'restore', { version: rv.version })}>Restore</button>
                   </li>
                 ))}
               </ul>
@@ -360,7 +360,7 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
                   <p className="text-xs text-[var(--color-text-muted)] truncate">#{it.id} · {it.slug ?? ''} · <span className={statusColor(it.status)}>{it.status ?? '—'}</span></p>
                 </div>
                 <div className="flex gap-2 shrink-0 items-center">
-                  <button className={btnGhost} onClick={() => startEdit(it)}>Edit</button>
+                  <button type="button" className={btnGhost} onClick={() => startEdit(it)}>Edit</button>
                   <select
                     aria-label={`Status for ${it.title ?? it.name ?? it.id}`}
                     className={statusSelectCls}

@@ -106,7 +106,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
     >
       {toast.title && <h4 className="font-semibold">{toast.title}</h4>}
       {toast.description && <p className="text-xs opacity-90">{toast.description}</p>}
-      <button
+      <button type="button"
         onClick={onDismiss}
         className="ml-auto shrink-0 opacity-70 hover:opacity-100 transition-opacity p-1"
         aria-label="Dismiss"

@@ -1,11 +1,16 @@
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * Image with a graceful fallback. Some captured CDN covers no longer resolve;
- * without this they collapse to a 2px line. A failed image becomes a tidy,
- * consistently sized branded placeholder instead of a broken layout.
+ * Image with a graceful fallback and automatic optimization.
+ *
+ * - Same-origin `/media/...` files go through next/image (responsive srcset,
+ *   lazy-loading, WebP/AVIF) for real bandwidth/LCP wins.
+ * - External covers (ezycourse CDN, etc.) use a plain <img>: many no longer
+ *   resolve or hang, so a failed/slow image becomes a tidy branded placeholder
+ *   instead of a broken 2px line or a broken layout.
  */
 export function SmartImage({
   src, alt = '', className = '', fallbackClassName = 'aspect-[4/3]', label, eager = false,
@@ -19,10 +24,10 @@ export function SmartImage({
 }) {
   const [failed, setFailed] = useState(false)
   const ref = useRef<HTMLImageElement>(null)
+  const isLocal = typeof src === 'string' && src.startsWith('/media/')
 
-  // CDN images can fail before React hydrates, so onError never fires. Catch
-  // that case on mount as well.
   useEffect(() => {
+    if (isLocal) return
     const img = ref.current
     if (!img) return
     if (img.complete && img.naturalWidth === 0) { setFailed(true); return }
@@ -30,7 +35,7 @@ export function SmartImage({
     // short grace period if the image still has no dimensions.
     const timer = setTimeout(() => { if (img.naturalWidth === 0) setFailed(true) }, 2500)
     return () => clearTimeout(timer)
-  }, [src])
+  }, [src, isLocal])
 
   if (failed || !src) {
     return (
@@ -48,6 +53,21 @@ export function SmartImage({
           {label ? <span className="mt-2 block text-[11px] font-bold uppercase leading-4 tracking-wide text-[#7a7fa8]">{label}</span> : null}
         </div>
       </div>
+    )
+  }
+
+  if (isLocal) {
+    return (
+      <Image
+        src={src}
+        alt={alt}
+        className={className}
+        width={1200}
+        height={900}
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        loading={eager ? 'eager' : 'lazy'}
+        onError={() => setFailed(true)}
+      />
     )
   }
 

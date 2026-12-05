@@ -49,7 +49,7 @@ export function TabsTrigger({ children, value }: { children: ReactNode; value: s
   if (!ctx) throw new Error('TabsTrigger must be used within Tabs')
   const active = ctx.value === value
   return (
-    <button
+    <button type="button"
       role="tab"
       aria-selected={active}
       className={cn(

@@ -128,7 +128,7 @@ export default function Page() {
       </SiteContainer>
         <SiteHeading as={"h1"} html={"Find your next move."} className={"pb-61d94c7e85554789816b8002f792d082 heading_test"} />
       <SiteText html={"You don’t have to figure everything out before you get started. Tell us where you are, and we’ll help you find your path."} className={"pb-778147a076fe4ce1af6dbb5139fa63ec"} />
-      <SiteButton href={"/home"} className={"pb-8cfb8901f2df4e768ccee7dcf016e5c4 _btn1"}>{"Find My Path"}</SiteButton>
+      <SiteButton href={"/learning-hub"} className={"pb-8cfb8901f2df4e768ccee7dcf016e5c4 _btn1"}>{"Find My Path"}</SiteButton>
     </SiteSection>
     <SiteSection id={"0b5cbfe0-0ee1-4249-ab83-a695cfa322ab"} className={"pb-0b5cbfe00ee14249ab83a695cfa322ab section-class"}>
       <SiteContainer className={"pb-ffdbf08a883a4a66b425e0a27da35d99 container container"}>

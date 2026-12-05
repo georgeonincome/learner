@@ -44,7 +44,7 @@ export interface ButtonProps
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, ...props }, ref) => {
     return (
-      <button
+      <button type="button"
         ref={ref}
         className={cn(buttonVariants({ variant, size }), className)}
         {...props}
