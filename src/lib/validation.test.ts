@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   aiChatSchema,
   appointmentSchema,
+  checkoutSchema,
   formSchema,
   leadSchema,
   progressSchema,
@@ -47,5 +48,16 @@ describe('validation schemas', () => {
       content: 'hello',
     }))
     expect(safeParse(aiChatSchema, { messages }).success).toBe(false)
+  })
+
+  it('accepts checkout with a positive pay-what-you-want amount', () => {
+    expect(safeParse(checkoutSchema, {
+      entityType: 'course', entityId: 49798, amount: 12.5,
+    }).success).toBe(true)
+  })
+
+  it('rejects negative or absurd pay-what-you-want amounts', () => {
+    expect(safeParse(checkoutSchema, { entityType: 'course', entityId: 1, amount: -5 }).success).toBe(false)
+    expect(safeParse(checkoutSchema, { entityType: 'course', entityId: 1, amount: 2_000_000 }).success).toBe(false)
   })
 })

@@ -18,6 +18,8 @@ export interface DashboardStats {
   memberships: { totalSubscribers: number; active: number; expiringSoon: number }
   payments: { revenueCents: number; pending: number; successful: number; refunded: number }
   content: { publishedPosts: number; mediaAssets: number }
+  /** Live catalogue counts by pricing mode, from the prices table. */
+  pricing: { paid: number; free: number; pwyp: number }
 }
 
 type SqlArg = string | number | bigint | Uint8Array | null
@@ -39,7 +41,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
   const [userTotal, activeStudents, newUsers, bookTotal, bookPublished, bookDraft,
     courseTotal, coursePublished, courseDraft, activeEnrollments, lessonCompletions,
     memberTotal, memberActive, memberExpiring, revenue, pending, successful, refunded,
-    posts, media] = await Promise.all([
+    posts, media, pricingPaid, pricingFree, pricingPwyp] = await Promise.all([
     count('SELECT COUNT(*) n FROM profiles'),
     count(`SELECT COUNT(DISTINCT auth_user_id) n FROM (
         SELECT auth_user_id FROM enrollments WHERE status = 'active'
@@ -64,6 +66,9 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     count("SELECT COUNT(*) n FROM orders WHERE status = 'refunded'"),
     count("SELECT COUNT(*) n FROM blog_posts WHERE status = 'published'"),
     count('SELECT COUNT(*) n FROM media'),
+    count("SELECT COUNT(DISTINCT entity_type || ':' || entity_id) n FROM prices WHERE price_type = 'ONE_TIME' AND price > 0"),
+    count("SELECT COUNT(DISTINCT entity_type || ':' || entity_id) n FROM prices WHERE price_type = 'FREE' OR price <= 0"),
+    count("SELECT COUNT(DISTINCT entity_type || ':' || entity_id) n FROM prices WHERE price_type = 'PWYW'"),
   ])
 
   return {
@@ -74,6 +79,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     memberships: { totalSubscribers: memberTotal, active: memberActive, expiringSoon: memberExpiring },
     payments: { revenueCents: revenue, pending, successful, refunded },
     content: { publishedPosts: posts, mediaAssets: media },
+    pricing: { paid: pricingPaid, free: pricingFree, pwyp: pricingPwyp },
   }
 }
 

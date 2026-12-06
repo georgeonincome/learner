@@ -21,22 +21,31 @@ export async function GET(req: NextRequest) {
   const isAdmin = await hasPermission(user.uid, PERMISSIONS.ORDERS_VIEW)
   const url = new URL(req.url)
   const status = (url.searchParams.get('status') ?? '').trim()
+  const q = (url.searchParams.get('q') ?? '').trim()
   const { page, pageSize, offset } = paging(url)
-  const where = `${isAdmin ? '' : 'auth_user_id = ?'}${status ? `${isAdmin ? '' : ' AND '}status = ?` : ''}`
-  const args: (string | number)[] = [
-    ...(!isAdmin ? [user.uid] : []),
-    ...(status ? [status] : []),
-  ]
+  const where: string[] = []
+  const args: (string | number)[] = []
+  if (!isAdmin) where.push('o.auth_user_id = ?'), args.push(user.uid)
+  if (status) { where.push('o.status = ?'); args.push(status) }
+  if (q && isAdmin) {
+    where.push('(u.email LIKE ? OR u.full_name LIKE ? OR o.id LIKE ?)')
+    args.push(`%${q}%`, `%${q}%`, `%${q}%`)
+  }
+  const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : ''
   try {
-    const countRows = await query<{ n: number }>(`SELECT COUNT(*) AS n FROM orders ${where ? `WHERE ${where}` : ''}`, args)
+    const countRows = await query<{ n: number }>(
+      `SELECT COUNT(*) AS n FROM orders o LEFT JOIN users u ON u.id = o.auth_user_id ${whereSql}`, args)
     const total = Number(countRows[0]?.n ?? 0)
     const orders = await query<{
-      id: string; auth_user_id: string; flutterwave_tx_ref: string | null
+      id: string; auth_user_id: string; user_email: string | null; user_name: string | null
+      flutterwave_tx_ref: string | null
       status: string; total: number; currency: string; created_at: string
       paid_at: string | null; entity_type: string | null; entity_id: number | null
     }>(
-      `SELECT id, auth_user_id, flutterwave_tx_ref, status, total, currency, created_at, paid_at, entity_type, entity_id
-         FROM orders ${where ? `WHERE ${where}` : ''} ORDER BY created_at DESC LIMIT ? OFFSET ?`,
+      `SELECT o.id, o.auth_user_id, u.email AS user_email, u.full_name AS user_name,
+              o.flutterwave_tx_ref, o.status, o.total, o.currency, o.created_at, o.paid_at, o.entity_type, o.entity_id
+         FROM orders o LEFT JOIN users u ON u.id = o.auth_user_id
+         ${whereSql} ORDER BY o.created_at DESC LIMIT ? OFFSET ?`,
       [...args, pageSize, offset],
     )
     return NextResponse.json({ orders, total, page, pageSize, pages: Math.ceil(total / pageSize) })

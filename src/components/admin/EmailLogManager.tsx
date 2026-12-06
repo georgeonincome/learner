@@ -15,6 +15,7 @@ export function EmailLogManager() {
   const [page, setPage] = useState(1)
   const [pages, setPages] = useState(1)
   const [status, setStatus] = useState('')
+  const [q, setQ] = useState('')
   const [smtp, setSmtp] = useState<boolean | null>(null)
   const [loading, setLoading] = useState(true)
   const [msg, setMsg] = useState('')
@@ -24,7 +25,7 @@ export function EmailLogManager() {
   const load = useCallback(async () => {
     setLoading(true)
     try {
-      const res = await fetch(`/api/admin/emails?page=${page}&pageSize=50${status ? `&status=${status}` : ''}`, { cache: 'no-store' })
+      const res = await fetch(`/api/admin/emails?page=${page}&pageSize=50${status ? `&status=${status}` : ''}${q ? `&q=${encodeURIComponent(q)}` : ''}`, { cache: 'no-store' })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) { setMsg(data.error ?? 'Could not load the email log.'); return }
       setRows(data.emails ?? []); setTotal(Number(data.total ?? 0)); setPages(Number(data.pages ?? 1)); setSmtp(Boolean(data.smtpConfigured))
@@ -33,9 +34,24 @@ export function EmailLogManager() {
     } finally {
       setLoading(false)
     }
-  }, [page, status])
+  }, [page, status, q])
 
   useEffect(() => { void load() }, [load])
+
+  async function resend(row: EmailRow) {
+    setSending(true); setMsg('')
+    try {
+      const res = await fetch('/api/admin/emails', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'resend', id: row.id }),
+      })
+      const data = await res.json().catch(() => ({}))
+      setMsg(res.ok ? data.message : (data.error ?? 'Failed to resend.'))
+      if (res.ok) await load()
+    } catch {
+      setMsg('Network error while resending.')
+    } finally { setSending(false) }
+  }
 
   async function sendTest(e: React.FormEvent) {
     e.preventDefault()
@@ -79,17 +95,20 @@ export function EmailLogManager() {
       <section className="rounded-xl border border-border-card p-5">
         <div className="mb-3 flex items-center justify-between">
           <h3 className="font-semibold text-text-primary">Log <span className="text-sm text-text-muted">({total})</span></h3>
-          <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1) }} className="rounded border border-border-card bg-surface px-2 py-1 text-xs text-text-primary">
-            <option value="">All statuses</option>
-            <option value="sent">Sent</option>
-            <option value="outbox">Outbox</option>
-          </select>
+          <div className="flex flex-wrap gap-2">
+            <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1) }} className="rounded border border-border-card bg-surface px-2 py-1 text-xs text-text-primary">
+              <option value="">All statuses</option>
+              <option value="sent">Sent</option>
+              <option value="outbox">Outbox</option>
+            </select>
+            <input value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }} placeholder="Search recipient or subject…" className="min-w-[220px] rounded border border-border-card bg-surface px-2 py-1 text-xs text-text-primary" />
+          </div>
         </div>
         {loading ? <p className="py-6 text-center text-sm text-text-muted">Loading…</p> : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-border-card text-text-muted">
-                <tr><th className="py-1 pr-3">To</th><th className="py-1 pr-3">Subject</th><th className="py-1 pr-3">Template</th><th className="py-1 pr-3">Status</th><th className="py-1 pr-3">When</th></tr>
+                <tr><th className="py-1 pr-3">To</th><th className="py-1 pr-3">Subject</th><th className="py-1 pr-3">Template</th><th className="py-1 pr-3">Status</th><th className="py-1 pr-3">When</th><th /></tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
@@ -99,6 +118,7 @@ export function EmailLogManager() {
                     <td className="py-1 pr-3 font-mono text-xs text-text-muted">{r.template}</td>
                     <td className={`py-1 pr-3 font-medium ${statusStyle(r.status)}`}>{r.status}</td>
                     <td className="py-1 pr-3 text-xs text-text-muted">{r.created_at}</td>
+                    <td><button type="button" onClick={() => void resend(r)} disabled={sending} className="text-xs text-primary hover:underline disabled:opacity-50">Resend</button></td>
                   </tr>
                 ))}
                 {!rows.length ? <tr><td colSpan={5} className="py-6 text-center text-text-muted">No emails recorded yet.</td></tr> : null}

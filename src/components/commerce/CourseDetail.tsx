@@ -1,3 +1,4 @@
+import { SmartImage } from '@/components/site/SmartImage'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getCourse, getBook, getCurriculum, getPrices, parseJson } from '@/lib/content'
@@ -190,7 +191,7 @@ export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
                       <div className="_crseDtls1_bnr_usr_crd d-flex">
                         <div className="_crseDtls1_bnr_usr">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={DEFAULT_INSTRUCTOR.avatar} className="_crseDtls1_bnr_usr_img" alt="Course instructor profile picture" />
+                          <SmartImage src={DEFAULT_INSTRUCTOR.avatar} className="_crseDtls1_bnr_usr_img" alt="Course instructor profile picture" fallbackClassName="h-12 w-12 rounded-full border-0" />
                         </div>
                         <h2 className="_crseDtls1_bnr_usr_crd_titl _bnr_titl">{authorName}</h2>
                       </div>
@@ -329,7 +330,7 @@ export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
                 <div className="_course_details_cnt_tabs_r8_video">
                   <div className="_course_details_cnt_tabs_r8_video_tag _mar_b22">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={thumb} className="_crseDtls1_cntnt_r8Crd1_bnr_img" alt="Course thumbnail" />
+                    <SmartImage src={thumb} className="_crseDtls1_cntnt_r8Crd1_bnr_img" alt="Course thumbnail" />
                   </div>
                   {ownership.owned ? (
                     <div className="_course_details_cnt_tabs_r8_video_btns _mar_b14" data-owned="true">

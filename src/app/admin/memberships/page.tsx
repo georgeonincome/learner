@@ -12,13 +12,15 @@ function SubscriptionsListWithActions() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const [status, setStatus] = useState('')
+  const [q, setQ] = useState('')
 
   // Admin-scoped view: /api/memberships is deliberately user-scoped and
   // would only list the signed-in administrator's own subscriptions.
   const load = useCallback(async () => {
     setLoading(true); setError('')
     try {
-      const res = await fetch(`/api/admin/memberships?page=${page}&pageSize=${pageSize}`, { cache: 'no-store' })
+      const res = await fetch(`/api/admin/memberships?page=${page}&pageSize=${pageSize}${status ? `&status=${status}` : ''}${q ? `&q=${encodeURIComponent(q)}` : ''}`, { cache: 'no-store' })
       const d = await res.json()
       if (res.status === 403) {
         setError('You do not have permission to view subscriptions.')
@@ -36,7 +38,7 @@ function SubscriptionsListWithActions() {
     } finally {
       setLoading(false)
     }
-  }, [page, pageSize])
+  }, [page, pageSize, status, q])
 
   useEffect(() => { void load() }, [load])
 
@@ -51,6 +53,15 @@ function SubscriptionsListWithActions() {
   return (
     <div className="rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-6 mt-8">
       <h3 className="font-heading font-bold text-lg text-[var(--color-text-primary)] mb-4">Manage subscriptions ({total})</h3>
+      <div className="mb-4 flex flex-wrap gap-2">
+        <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1) }} className="rounded border border-border-card bg-surface px-2 py-1 text-xs text-text-primary">
+          <option value="">All statuses</option>
+          <option value="active">Active</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="expired">Expired</option>
+        </select>
+        <input value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }} placeholder="Search customer…" className="min-w-[200px] rounded border border-border-card bg-surface px-2 py-1 text-xs text-text-primary" />
+      </div>
       {message ? <p className="mb-2 text-xs text-[var(--color-primary-text)]" role="status">{message}</p> : null}
       {loading ? (
         <p className="text-sm text-[var(--color-text-muted)]">Loading…</p>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { getCourse, getBook } from '@/lib/content'
+import { getCourse, getBook, getPrices } from '@/lib/content'
 import { CourseDetail } from '@/components/commerce/CourseDetail'
-import { buildMetadata, courseLd } from '@/lib/seo'
+import { buildMetadata, courseLd, productLd } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
 
 type Params = Promise<{ slug: string; id: string }>
@@ -50,9 +50,34 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function Page({ params }: { params: Params }) {
   const n = await params
   const course = (await getCourse(n.slug)) ?? (await getCourse(n.id))
+  const book = course ? null : ((await getBook(n.slug)) ?? (await getBook(n.id)))
+  const entityType = course ? 'course' : 'book'
+  const entityId = course?.id ?? book?.id
+  const title = course?.title ?? book?.title ?? ''
+  const description = course?.short_description || course?.description || book?.description || ''
+  const path = `/course-detail/${course?.slug ?? book?.slug}/${entityId}`
+  const prices = entityId ? await getPrices(entityType, entityId) : []
+  const price = prices.find((p) => p.is_default) ?? prices[0]
+  const priceType = price?.price_type ?? 'FREE'
+  const isPwyp = priceType === 'PWYW'
+  const amount = Number(price?.price ?? 0)
+
+  const ld: any[] = []
+  if (course) ld.push(courseLd(course))
+  if (title && entityId) {
+    ld.push(productLd({
+      name: title,
+      description,
+      path,
+      ...(isPwyp || priceType === 'FREE' || amount <= 0
+        ? { price: 0, currency: price?.currency ?? 'USD' }
+        : { price: amount, currency: price?.currency ?? 'USD' }),
+    }))
+  }
+
   return (
     <>
-      {course ? <JsonLd data={courseLd(course)} /> : null}
+      {ld.length ? <JsonLd data={ld} /> : null}
       <CourseDetail slug={n.slug} id={n.id} />
     </>
   )

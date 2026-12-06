@@ -1,5 +1,6 @@
 'use client'
 
+import { SmartImage } from '@/components/site/SmartImage'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
@@ -213,7 +214,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                 <li key={item.id} className="flex gap-3 rounded-lg border border-[#e6e6ea] p-3">
                   <Link href={item.href} onClick={onClose} className="shrink-0">
                     {item.image ? (
-                      <img src={item.image} alt="" className="h-[70px] w-[70px] rounded-md object-cover" />
+                      <SmartImage src={item.image} alt="" className="h-[70px] w-[70px] rounded-md object-cover" fallbackClassName="h-[70px] w-[70px] rounded-md border-0" />
                     ) : (
                       <span className="flex h-[70px] w-[70px] items-center justify-center rounded-md bg-[#f1f2f6] text-[11px] font-semibold uppercase text-[#8b8b93]">{item.productType}</span>
                     )}

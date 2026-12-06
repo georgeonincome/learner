@@ -189,9 +189,9 @@ export function CurriculumEditor() {
                       {l.is_published === 0 ? <span className="text-[var(--color-danger)]">draft</span> : null}
                       <button type="button" className={btnGhost} onClick={() => openLesson(l)}>Edit</button>
                       <button type="button" className={btnGhost} onClick={() => toggleFree(l)}>{l.is_free ? 'Free ✓' : 'Locked'}</button>
-                      <button type="button" className={btnGhost} onClick={() => moveLesson(l.id, -1)}>↑</button>
-                      <button type="button" className={btnGhost} onClick={() => moveLesson(l.id, 1)}>↓</button>
-                      <button type="button" className={btnGhost} onClick={() => delLesson(l.id)}>✕</button>
+                      <button type="button" aria-label="Move lesson up" className={btnGhost} onClick={() => moveLesson(l.id, -1)}>↑</button>
+                      <button type="button" aria-label="Move lesson down" className={btnGhost} onClick={() => moveLesson(l.id, 1)}>↓</button>
+                      <button type="button" aria-label="Delete lesson" className={btnGhost} onClick={() => delLesson(l.id)}>✕</button>
                     </li>
                   ))}
                 </ul>

@@ -1,3 +1,4 @@
+import { SmartImage } from '@/components/site/SmartImage'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
@@ -111,7 +112,7 @@ export default async function DashboardPage() {
                             <div className="_stdntPrfl_crseCrd_inr">
                               <div className="_stdntPrfl_crseCrd_pic">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={course.cover} alt="" className="_stdntPrfl_crseCrd_img" />
+                                <SmartImage src={course.cover ?? ''} alt="" className="_stdntPrfl_crseCrd_img" fallbackClassName="h-28 w-full" />
                               </div>
                               <div className="_stdntPrfl_crseCrd_dtls">
                                 <ul className="_stdntPrfl_crseCrd_ul1 flex">
@@ -168,7 +169,7 @@ export default async function DashboardPage() {
                             <div className="_stdntPrfl_crseCrd_inr _position_relative">
                               <div className="_stdntPrfl_crseCrd_pic">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={courseStart} alt="" className="_stdntPrfl_crseCrd_img" />
+                                <SmartImage src={courseStart ?? ''} alt="" className="_stdntPrfl_crseCrd_img" fallbackClassName="h-28 w-full" />
                               </div>
                               <div className="_stdntPrfl_crseCrd_dtls">
                                 <ul className="_stdntPrfl_crseCrd_ul1 _mar_b8 flex">

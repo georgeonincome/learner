@@ -1,3 +1,4 @@
+import { SmartImage } from '@/components/site/SmartImage'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { listPosts, listCategories } from '@/lib/content'
@@ -87,7 +88,7 @@ export default async function BlogListPage({ searchParams }: { searchParams: Pro
                 <Link href={`/blog/${featured.slug}`} className="no-underline">
                   <article className="mb-8 grid overflow-hidden rounded-[12px] border border-[var(--color-border)] bg-white transition-shadow hover:shadow-[0_8px_30px_rgba(16,27,47,0.09)] md:grid-cols-[1.05fr_1fr]">
                     {featured.cover_media_id && covers.get(String(featured.cover_media_id)) ? (
-                      <img src={covers.get(String(featured.cover_media_id))} alt="" className="h-64 w-full object-cover md:h-full" loading="lazy" />
+                      <SmartImage src={covers.get(String(featured.cover_media_id)) ?? ''} alt="" className="h-64 w-full object-cover md:h-full" fallbackClassName="h-64 w-full" />
                     ) : (
                       <div className="flex h-64 items-center justify-center bg-gradient-to-br from-[#eef0ff] to-[#f8f8ff] font-hero text-5xl font-bold text-[#c7c9f5] md:h-full">{catName(featured.category_id).slice(0, 1)}</div>
                     )}
@@ -111,7 +112,7 @@ export default async function BlogListPage({ searchParams }: { searchParams: Pro
                     return (
                       <Link key={p.id} href={`/blog/${p.slug}`} className="no-underline">
                         <article className="flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--color-border)] bg-white transition-all hover:-translate-y-0.5 hover:border-[#6662ff] hover:shadow-[0_8px_24px_rgba(16,27,47,0.08)]">
-                          {cover ? <img src={cover} alt="" className="h-44 w-full object-cover" loading="lazy" /> : <div className="h-44 w-full bg-gradient-to-br from-[#eef0ff] to-[#f8f8ff]" />}
+                          {cover ? <SmartImage src={cover} alt="" className="h-44 w-full object-cover" fallbackClassName="h-44 w-full" /> : <div className="h-44 w-full bg-gradient-to-br from-[#eef0ff] to-[#f8f8ff]" />}
                           <div className="flex flex-1 flex-col p-5">
                             <span className="text-[11px] font-bold uppercase tracking-wide text-[#6662ff]">{catName(p.category_id)}</span>
                             <h3 className="mt-2 font-heading text-[17px] font-bold leading-snug text-[var(--color-text-on-light)]">{p.title}</h3>

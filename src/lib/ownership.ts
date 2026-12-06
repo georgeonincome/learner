@@ -81,3 +81,35 @@ export async function getProductOwnership(
 export function dashboardHref(entityType: ResourceType): string {
   return entityType === 'book' ? '/student/books' : '/dashboard/courses'
 }
+
+/** Bulk ownership lookup for catalog grids: one query per source instead of
+ *  one per card, so the page can proactively hide purchase actions. */
+export async function listOwnedIds(
+  uid: string | null | undefined,
+  entityType: ResourceType,
+  ids: number[],
+): Promise<number[]> {
+  if (!uid || !ids.length) return []
+  const placeholders = ids.map(() => '?').join(',')
+  const owned = new Set<number>()
+  try {
+    const args: any[] = [uid, entityType, ...ids]
+    const ents = await query<{ entity_id: number }>(
+      `SELECT entity_id FROM entitlements WHERE auth_user_id=? AND entity_type=? AND entity_id IN (${placeholders})
+        AND status IN ('active','paid')
+        AND (starts_at IS NULL OR datetime(starts_at)<=datetime('now'))
+        AND (ends_at IS NULL OR datetime(ends_at)>datetime('now'))`, args)
+    ents.forEach((r) => owned.add(Number(r.entity_id)))
+    if (entityType === 'course' || entityType === 'program') {
+      const strIds = ids.map(String)
+      const enr = await query<{ course_id: string }>(
+        `SELECT course_id FROM enrollments WHERE auth_user_id=? AND status IN ('active','paid') AND course_id IN (${strIds.map(() => '?').join(',')})`,
+        [uid, ...strIds])
+      enr.forEach((r) => owned.add(Number(r.course_id)))
+    }
+    const grants = await query<{ entity_id: number }>(
+      `SELECT entity_id FROM access_grants WHERE auth_user_id=? AND entity_type=? AND entity_id IN (${placeholders})`, args)
+    grants.forEach((r) => owned.add(Number(r.entity_id)))
+  } catch { /* fail closed */ }
+  return [...owned]
+}

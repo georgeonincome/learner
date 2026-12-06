@@ -7,6 +7,8 @@ import { formatPrice } from '@/lib/catalog'
 interface Order {
   id: string
   auth_user_id: string
+  user_email: string | null
+  user_name: string | null
   status: string
   total: number
   currency: string
@@ -25,6 +27,8 @@ export default function AdminOrdersPage() {
   // Administrator-configured default currency, used only as a display fallback
   // when an order row has no currency recorded. Authoritative order currency wins.
   const [defaultCurrency, setDefaultCurrency] = useState('USD')
+  const [status, setStatus] = useState('')
+  const [q, setQ] = useState('')
 
   useEffect(() => {
     fetch('/api/admin/settings', { cache: 'no-store' })
@@ -38,7 +42,7 @@ export default function AdminOrdersPage() {
   const load = useCallback(async () => {
     setLoading(true); setError('')
     try {
-      const res = await fetch(`/api/orders?page=${page}&pageSize=${pageSize}`, { cache: 'no-store' })
+      const res = await fetch(`/api/orders?page=${page}&pageSize=${pageSize}${status ? `&status=${status}` : ''}${q ? `&q=${encodeURIComponent(q)}` : ''}`, { cache: 'no-store' })
       const data = await res.json()
       if (res.status === 403) {
         setError('You do not have permission to view orders.')
@@ -56,7 +60,7 @@ export default function AdminOrdersPage() {
     } finally {
       setLoading(false)
     }
-  }, [page, pageSize])
+  }, [page, pageSize, status, q])
 
   useEffect(() => { void load() }, [load])
 
@@ -65,6 +69,16 @@ export default function AdminOrdersPage() {
       <h2 className="font-heading font-bold text-2xl text-text-primary mb-6">Orders</h2>
       <Card className="p-5">
         <h3 className="font-heading font-bold text-text-primary mb-4">Orders ({total})</h3>
+        <div className="mb-4 flex flex-wrap gap-2">
+          <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1) }} className="rounded border border-border-card bg-surface px-2 py-1 text-xs text-text-primary">
+            <option value="">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="paid">Paid</option>
+            <option value="refunded">Refunded</option>
+            <option value="failed">Failed</option>
+          </select>
+          <input value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }} placeholder="Search customer or order…" className="min-w-[220px] rounded border border-border-card bg-surface px-2 py-1 text-xs text-text-primary" />
+        </div>
         {message ? <p role="status" className="mb-3 text-xs text-primary">{message}</p> : null}
         {loading ? (
           <p className="text-text-muted text-sm">Loading…</p>
@@ -89,7 +103,10 @@ export default function AdminOrdersPage() {
                 {orders.map((o) => (
                   <tr key={o.id} className="border-b border-border-card">
                     <td className="py-2 pr-4 text-text-primary">{o.id}</td>
-                    <td className="py-2 pr-4 text-text-secondary">{o.auth_user_id}</td>
+                    <td className="py-2 pr-4 text-text-secondary">
+                      <span className="block font-medium text-text-primary">{o.user_name || o.user_email || o.auth_user_id}</span>
+                      {o.user_email && o.user_name ? <span className="block text-xs text-text-muted">{o.user_email}</span> : null}
+                    </td>
                     <td className="py-2 pr-4 text-text-secondary">{formatPrice(o.total / 100, o.currency || defaultCurrency)}</td>
                     <td className="py-2 pr-4 text-primary">{o.status}</td>
                     <td className="py-2 text-text-muted">{new Date(o.created_at).toLocaleDateString()}</td>

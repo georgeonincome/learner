@@ -37,6 +37,23 @@ export default async function AnalyticsPage() {
       </div>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 className="font-heading text-[15px] font-semibold text-slate-900">Pricing mix</h2>
+        <p className="mt-1 text-[13px] text-slate-500">Catalogue items by pricing mode (live from the prices table).</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {[
+            { label: 'Paid', value: stats.pricing.paid, color: 'bg-indigo-500' },
+            { label: 'Free', value: stats.pricing.free, color: 'bg-emerald-500' },
+            { label: 'Pay what you want', value: stats.pricing.pwyp, color: 'bg-pink-500' },
+          ].map((m) => (
+            <div key={m.label} className="flex items-center gap-3 rounded-lg border border-slate-100 p-3">
+              <span className={`h-3 w-3 rounded-full ${m.color}`} />
+              <div><p className="text-[12px] text-slate-500">{m.label}</p><p className="font-heading text-lg font-bold text-slate-900">{m.value}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="font-heading text-[15px] font-semibold text-slate-900">Daily revenue</h2>
         <div className="mt-5 flex h-56 items-end gap-1">
           {revenue.length ? revenue.map((point) => (

@@ -1,3 +1,4 @@
+import { SmartImage } from '@/components/site/SmartImage'
 import Link from 'next/link'
 import { listCourses, listBooksPaged } from '@/lib/content'
 import { query } from '@/lib/turso'
@@ -113,7 +114,7 @@ export async function CatalogGrid({
                 <Link key={item.id} href={item.href} className="group flex h-full flex-col overflow-hidden rounded-[10px] bg-white shadow-[0_1px_3px_rgba(16,27,47,0.08)] ring-1 ring-[var(--color-border)] transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,27,47,0.12)] hover:ring-[#6662ff] no-underline">
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#e8edf3]">
                     {(item.cover && coverUrls[item.cover]) || item.artwork ? (
-                      <img src={(item.cover && coverUrls[item.cover]) || item.artwork || ''} alt="" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />
+                      <SmartImage src={(item.cover && coverUrls[item.cover]) || item.artwork || ''} alt="" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" fallbackClassName="h-full w-full" />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#101b2f] to-[#16243e] text-2xl font-bold text-[#00a3ff]">
                         {item.title.slice(0, 1)}

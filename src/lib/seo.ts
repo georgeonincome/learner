@@ -95,13 +95,14 @@ export function collectionPageLd(c: { name: string; description: string; path: s
   }
 }
 
-export function courseLd(c: { title: string; description: string; slug: string; id: number; provider?: string }) {
+export function courseLd(c: { title: string; description: string; slug: string; id: number; provider?: string; image?: string | null }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Course',
     name: c.title,
     description: c.description,
     url: absUrl(`/course-detail/${c.slug}/${c.id}`),
+    ...(c.image ? { image: c.image } : {}),
     provider: { '@type': 'Organization', name: c.provider || BRAND_NAME, sameAs: absUrl('/') },
   }
 }

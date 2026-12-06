@@ -149,6 +149,24 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
   const [scheduleAt, setScheduleAt] = useState('')
   const [pricing, setPricing] = useState<PricingValue>(EMPTY_PRICING)
   const priceEntityType = PRICE_ENTITY_TYPE[entity]
+  const [selected, setSelected] = useState<Set<any>>(new Set())
+
+  async function bulkStatus(status: string) {
+    if (!selected.size) return
+    setBusy(true); setMsg('')
+    try {
+      let done = 0
+      for (const id of selected) {
+        const r = await fetch(`/api/admin/cms/${entity}/${id}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'set-status', status }),
+        })
+        if (r.ok) done++
+      }
+      setMsg(`${done} of ${selected.size} item(s) set to ${status}.`)
+      setSelected(new Set()); await load()
+    } finally { setBusy(false) }
+  }
 
   const load = useCallback(async () => {
     setLoading(true); setError('')
@@ -262,6 +280,15 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
         <button type="button" className={btnPrimary} onClick={startNew}>+ New</button>
       </div>
       {msg ? <p role="status" className="text-sm text-[var(--color-primary-text)] mb-4">{msg}</p> : null}
+      {!editing && selected.size > 0 ? (
+        <div className="mb-4 flex flex-wrap items-center gap-2 rounded-[8px] border border-[var(--color-primary)] bg-[#efefff] px-3 py-2 text-sm">
+          <span className="font-medium text-[var(--color-text-on-light)]">{selected.size} selected</span>
+          <button type="button" disabled={busy} onClick={() => void bulkStatus('published')} className={btnGhost}>Publish</button>
+          <button type="button" disabled={busy} onClick={() => void bulkStatus('draft')} className={btnGhost}>Draft</button>
+          <button type="button" disabled={busy} onClick={() => void bulkStatus('archived')} className={btnGhost}>Archive</button>
+          <button type="button" onClick={() => setSelected(new Set())} className="ml-auto text-xs text-[var(--color-text-muted)]">Clear</button>
+        </div>
+      ) : null}
 
       {editing ? (
         <div className="rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-6 mb-8">
@@ -355,7 +382,12 @@ export function CmsManager({ entity, title }: { entity: string; title: string })
           <div className="space-y-2">
             {items.map((it) => (
               <div key={it.id} className="flex items-center justify-between gap-3 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-bg-surface)] p-4">
-                <div className="min-w-0">
+                <input type="checkbox" aria-label={`Select ${it.title ?? it.name ?? it.id}`} checked={selected.has(it.id)} onChange={() => {
+                  const next = new Set(selected)
+                  next.has(it.id) ? next.delete(it.id) : next.add(it.id)
+                  setSelected(next)
+                }} className="accent-[var(--color-primary)]" />
+                <div className="min-w-0 flex-1">
                   <p className="text-[var(--color-text-primary)] font-medium truncate">{it.title ?? it.name ?? it.question ?? `#${it.id}`}</p>
                   <p className="text-xs text-[var(--color-text-muted)] truncate">#{it.id} · {it.slug ?? ''} · <span className={statusColor(it.status)}>{it.status ?? '—'}</span></p>
                 </div>

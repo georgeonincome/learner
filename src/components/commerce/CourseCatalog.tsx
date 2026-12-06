@@ -35,7 +35,7 @@ function LayersIcon() {
  * Modern course catalog: server-resolved catalogue data, all filtering and
  * sorting client-side, with a clean responsive card grid and PWYW-aware pricing.
  */
-export function CourseCatalog({ courses }: { courses: MarketplaceCourse[] }) {
+export function CourseCatalog({ courses, ownedIds: initialOwnedIds = [] }: { courses: MarketplaceCourse[]; ownedIds?: number[] }) {
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState('newest')
   const [price, setPrice] = useState<PriceFilter>('all')
@@ -43,7 +43,7 @@ export function CourseCatalog({ courses }: { courses: MarketplaceCourse[] }) {
   const [level, setLevel] = useState('all')
   const [page, setPage] = useState(1)
   const [cartId, setCartId] = useState<number | null>(null)
-  const [ownedIds, setOwnedIds] = useState<Set<number>>(new Set())
+  const [ownedIds, setOwnedIds] = useState<Set<number>>(() => new Set(initialOwnedIds))
 
   const categoryCounts = useMemo(() => {
     const m = new Map<string, number>()

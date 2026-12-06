@@ -87,7 +87,7 @@ export default async function CertificatesPage() {
                     <ul className="ant-pagination" unselectable="off">
                       <li className="ant-pagination-total-text">0-{certificates.length} of {certificates.length} table</li>
                       <li title="Previous Page" className="ant-pagination-prev ant-pagination-disabled" aria-disabled="true">
-                        <button className="ant-pagination-item-link" type="button" tabIndex={-1} disabled>
+                        <button aria-label="Previous page" className="ant-pagination-item-link" type="button" tabIndex={-1} disabled>
                           <span role="img" aria-label="left" className="anticon anticon-left">‹</span>
                         </button>
                       </li>
@@ -95,7 +95,7 @@ export default async function CertificatesPage() {
                         <a rel="nofollow">1</a>
                       </li>
                       <li title="Next Page" className="ant-pagination-next ant-pagination-disabled" aria-disabled="true">
-                        <button className="ant-pagination-item-link" type="button" tabIndex={-1} disabled>
+                        <button aria-label="Next page" className="ant-pagination-item-link" type="button" tabIndex={-1} disabled>
                           <span role="img" aria-label="right" className="anticon anticon-right">›</span>
                         </button>
                       </li>

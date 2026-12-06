@@ -1,5 +1,6 @@
 'use client'
 
+import { SmartImage } from '@/components/site/SmartImage'
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import type { MarketplaceCourse } from '@/lib/content'
@@ -191,7 +192,7 @@ export function Marketplace({ courses, title = 'Courses' }: { courses: Marketpla
                           <span className="marketplace_crd_tag">{c.category}</span>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           {c.image
-                            ? <img src={c.image} alt={c.title} className="marketplace_crd_img" loading="lazy" />
+                            ? <SmartImage src={c.image} alt={c.title} className="marketplace_crd_img" fallbackClassName="h-full w-full" />
                             : <div className="marketplace_crd_img" style={{ background: '#f3f4f6' }} />}
                         </div>
                         <div className="marketplace_crd_dtls">
@@ -229,7 +230,7 @@ export function Marketplace({ courses, title = 'Courses' }: { courses: Marketpla
 
             {totalPages > 1 ? (
               <div className="mp_pgntn">
-                <button type="button" disabled={current === 1} onClick={() => setPage(current - 1)}>‹</button>
+                <button type="button" aria-label="Previous page" disabled={current === 1} onClick={() => setPage(current - 1)}>‹</button>
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                   <button
                     key={p}
@@ -240,7 +241,7 @@ export function Marketplace({ courses, title = 'Courses' }: { courses: Marketpla
                     {p}
                   </button>
                 ))}
-                <button type="button" disabled={current === totalPages} onClick={() => setPage(current + 1)}>›</button>
+                <button type="button" aria-label="Next page" disabled={current === totalPages} onClick={() => setPage(current + 1)}>›</button>
               </div>
             ) : null}
           </div>

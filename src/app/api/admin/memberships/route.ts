@@ -19,19 +19,23 @@ export async function GET(req: NextRequest) {
   if (!admin) return NextResponse.json({ error: 'Forbidden', memberships: [], total: 0 }, { status: 403 })
   const url = new URL(req.url)
   const status = url.searchParams.get('status')
+  const q = (url.searchParams.get('q') ?? '').trim()
   const { page, pageSize, offset } = paging(url)
-  const where = status ? 'WHERE m.status = ?' : ''
-  const args: (string | number)[] = status ? [status] : []
+  const where: string[] = []
+  const args: (string | number)[] = []
+  if (status) { where.push('m.status = ?'); args.push(status) }
+  if (q) { where.push('(u.email LIKE ? OR u.full_name LIKE ? OR m.auth_user_id LIKE ?)'); args.push(`%${q}%`, `%${q}%`, `%${q}%`) }
+  const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : ''
   try {
     const countRows = await query<{ n: number }>(
-      `SELECT COUNT(*) AS n FROM memberships m ${where}`, args,
+      `SELECT COUNT(*) AS n FROM memberships m LEFT JOIN users u ON u.id = m.auth_user_id ${whereSql}`, args,
     )
     const total = Number(countRows[0]?.n ?? 0)
     const rows = await query<any>(
       `SELECT m.id, m.auth_user_id, m.tier, m.tier_id, m.status, m.starts_at, m.ends_at, m.auto_renew,
               u.email, u.full_name
          FROM memberships m LEFT JOIN users u ON u.id = m.auth_user_id
-         ${where}
+         ${whereSql}
         ORDER BY m.starts_at DESC LIMIT ? OFFSET ?`,
       [...args, pageSize, offset],
     )

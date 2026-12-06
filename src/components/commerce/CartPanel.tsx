@@ -1,5 +1,6 @@
 'use client'
 
+import { SmartImage } from '@/components/site/SmartImage'
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -92,7 +93,7 @@ export function CartPanel() {
       {cart.items.map((item) => (
         <div key={item.id} className="flex flex-wrap items-center gap-4 rounded-[10px] border border-[#e6e6ea] bg-white p-4">
           <Link href={item.href} className="shrink-0">
-            {item.image ? <img src={item.image} alt="" className="h-20 w-20 rounded-md object-cover" /> : <span className="flex h-20 w-20 items-center justify-center rounded-md bg-[#f1f2f6] text-[11px] font-semibold uppercase text-[#8b8b93]">{item.productType}</span>}
+            {item.image ? <SmartImage src={item.image} alt="" className="h-20 w-20 rounded-md object-cover" fallbackClassName="h-20 w-20 rounded-md border-0" /> : <span className="flex h-20 w-20 items-center justify-center rounded-md bg-[#f1f2f6] text-[11px] font-semibold uppercase text-[#8b8b93]">{item.productType}</span>}
           </Link>
           <div className="min-w-[180px] flex-1">
             <Link href={item.href} className="text-[15px] font-semibold text-[var(--color-text-on-light)] no-underline hover:text-[#6662ff]">{item.title}</Link>

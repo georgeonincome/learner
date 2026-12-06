@@ -121,7 +121,7 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
       <div className="_stdntPrfl_r8_content student-personal-details-box">
         <div className="_stdntPrfl_edit_user_pic realtive">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={banner} alt="" className="h-40 object-cover" />
+          <img src={banner} alt="Your profile cover" className="h-40 object-cover" />
           <div className="absolute bottom-3 right-3">
             <span className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-ezy-gray-100 !bg-white text-lg transition duration-300 hover:!bg-ezy-gray-100">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M4 7h4l2-3h4l2 3h4v12H4z" /><circle cx="12" cy="13" r="3" /></svg>
@@ -131,7 +131,7 @@ export function AccountSettings({ profile, email, emailVerified }: { profile: Pr
         <div className="_stdntPrfl_edit_user_pic_upld _dis_flex_all">
           <div className="_stdntPrfl_edit_user_pic realtive">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={banner} alt="" className="_stdntPrfl_edit_user_img -mt-10 border !border-ezy-gray-100" />
+            <img src={banner} alt="Your profile avatar" className="_stdntPrfl_edit_user_img -mt-10 border !border-ezy-gray-100" />
             <div className="_stdntPrfl_edit_user_upld">
               <span className="_stdntPrfl_edit_user_upld_icon _dis_flex_all">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="feather feather-camera" aria-hidden><path d="M4 7h4l2-3h4l2 3h4v12H4z" /><circle cx="12" cy="13" r="3" /></svg>
