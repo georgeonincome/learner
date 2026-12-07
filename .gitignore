@@ -53,3 +53,4 @@ tsconfig.tsbuildinfo
 
 # Raw captured third-party downloads (may contain secrets; not needed at runtime)
 captures/saved/files/
+.env*

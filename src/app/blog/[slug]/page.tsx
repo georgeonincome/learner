@@ -12,8 +12,14 @@ export const revalidate = 3600
 export const dynamicParams = true
 
 export async function generateStaticParams() {
-  const { posts } = await listPosts({ pageSize: 500 })
-  return posts.map((p) => ({ slug: p.slug }))
+  // DB may be unavailable at build time (e.g. an env var is scoped to runtime
+  // only). With dynamicParams = true the pages render on demand instead.
+  try {
+    const { posts } = await listPosts({ pageSize: 500 })
+    return posts.map((p) => ({ slug: p.slug }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

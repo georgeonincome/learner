@@ -12,8 +12,13 @@ export const revalidate = 3600
 export const dynamicParams = true
 
 export async function generateStaticParams() {
-  const cats = await listCategories()
-  return cats.map((c) => ({ cat: c.slug, id: String(c.id) }))
+  // Fail soft when the database isn't reachable during the build.
+  try {
+    const cats = await listCategories()
+    return cats.map((c) => ({ cat: c.slug, id: String(c.id) }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ cat: string; id: string }> }): Promise<Metadata> {
