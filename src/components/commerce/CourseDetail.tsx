@@ -115,6 +115,20 @@ export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
     notFound()
   }
 
+  // Bundles have no lessons of their own: their value is the published
+  // courses they contain. Surface those members so a bundle detail page has
+  // real, navigable content instead of an empty curriculum.
+  let bundleMembers: { id: number; slug: string; title: string }[] = []
+  if (course?.course_type === 'BUNDLE' && course.bundle_course_ids) {
+    const memberIds = parseJson<number[]>(course.bundle_course_ids, [])
+    if (memberIds.length) {
+      bundleMembers = await query<{ id: number; slug: string; title: string }>(
+        `SELECT id, slug, title FROM courses WHERE id IN (${memberIds.map(() => '?').join(',')}) AND status='published' ORDER BY id`,
+        memberIds.map(String),
+      ).catch(() => [])
+    }
+  }
+
   const totalLessons = curriculum.reduce((n, c) => n + c.lessons.length, 0)
   const ownership = await getProductOwnership(uid, entityType, entityId)
 
@@ -164,7 +178,7 @@ export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
                         </Link>
                       </li>
                       <li className="_course_details_path_list">
-                        <Link href="/all-products?tab=course" className="_course_details_path_list_link _bnr_titl">
+                        <Link href={entityType === 'book' ? '/books' : '/all-products?tab=course'} className="_course_details_path_list_link _bnr_titl">
                           {entityType === 'book' ? 'Book' : 'Course'}
                           <svg width="6" height="12" viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <path d="M0.666687 1.33332L5.33335 5.99999L0.666687 10.6667" stroke="#CAC7C7" strokeLinecap="round" strokeLinejoin="round" />
@@ -290,7 +304,22 @@ export async function CourseDetail({ slug, id }: { slug: string; id: string }) {
                     </div>
                   ))}
 
-                  {!curriculum.length ? (
+                  {bundleMembers.length ? (
+                    <div className="mt-5 border-t border-gray-200 pt-5">
+                      <p className="mb-3 font-heading text-[15px] font-bold">Courses included in this bundle</p>
+                      <ul className="m-0 list-none space-y-2 p-0">
+                        {bundleMembers.map((m) => (
+                          <li key={m.id}>
+                            <Link href={`/course-detail/${m.slug}/${m.id}`} className="flex items-center gap-2 text-[14px] text-[#6662ff] no-underline hover:underline">
+                              <span aria-hidden="true">→</span>{m.title}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+
+                  {!curriculum.length && !bundleMembers.length ? (
                     <p className="_curriculam5_info_left" style={{ fontSize: 14, opacity: 0.7 }}>
                       The full {entityType === 'book' ? 'book' : 'curriculum'} is unlocked on enrolment.
                     </p>

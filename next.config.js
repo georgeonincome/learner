@@ -84,6 +84,29 @@ const redirects = [
   { source: '/payments', destination: '/signin?ref=payments&callbackUrl=/checkout', permanent: true },
   { source: '/testkcpayment', destination: '/signin?ref=testkcpayment&callbackUrl=/checkout', permanent: true },
   { source: '/payforcontentcreationschool', destination: '/signin?ref=payforcontentcreationschool&callbackUrl=/checkout', permanent: true },
+
+  // Legacy captured routes. These URLs still appear in the reference captures,
+  // navigation items, form redirects and sitemap; without aliases they 404.
+  { source: '/learn-digital-skills-now', destination: '/learn-digital-skills', permanent: true },
+  { source: '/pay-for-the-freelance-bundle', destination: '/freelancer-bundle', permanent: true },
+  { source: '/payfordigitalskillsclass', destination: '/digital-skills-class', permanent: true },
+  { source: '/en/learning-with-a-coach', destination: '/learning-with-a-coach', permanent: true },
+  { source: '/learn-digital-marketing', destination: '/blog/learn-digital-marketing', permanent: true },
+  { source: '/savvypro-business-academy', destination: '/learning-with-a-coach', permanent: true },
+  { source: '/student/books', destination: '/dashboard/library', permanent: true },
+  { source: '/student/dashboard/certificates', destination: '/dashboard/certificates', permanent: true },
+  { source: '/student/dashboard/courses', destination: '/dashboard/courses', permanent: true },
+  { source: '/student/dashboard/memberships', destination: '/dashboard/memberships', permanent: true },
+  { source: '/student/dashboard/profile', destination: '/dashboard/profile', permanent: true },
+  { source: '/student/dashboard/bundled-courses/:id', destination: '/student/courses/:id/watch', permanent: true },
+  { source: '/community-detail/vip/:id', destination: '/community/:id', permanent: true },
+  { source: '/community-detail/content-creation-school-chatgroup/:id', destination: '/community/:id', permanent: true },
+  { source: '/community/:name-:id', destination: '/community/:id', permanent: true },
+  { source: '/course-detail/digital-marketing-101/5922', destination: '/courses', permanent: true },
+  { source: '/course-detail/digital-entreprenuership-program-copy-1792218146944/49803', destination: '/checkout?product_id=49802&product_type=course', permanent: true },
+  { source: '/course-detail/how-to-make-your-first-k10,000-online/16858', destination: '/courses', permanent: true },
+  { source: '/blog/the-beginner-freelancer-blueprint-how-to-make-your-first-dollar100-using-just-your-phone', destination: '/blog', permanent: true },
+  { source: '/share/:token', destination: '/learning-hub', permanent: true },
 ]
 
 const nextConfig = {

@@ -37,7 +37,7 @@ export default function Page() {
         </SiteRow>
       </SiteContainer>
       <SiteBox className={"pb-ccdf9da18e34477aa62f075eb6e37f7e"}>
-        <SiteImage src={"https://letcheck.b-cdn.net/2318/clmfvceb301jf209n3da31j2v.svg"} alt={""} className={"pb-021e4290a2ea4533967b01db02f94b87 img-fuid"} />
+        <SiteImage src={"/media/cdn/08b93c383060.svg"} alt={""} className={"pb-021e4290a2ea4533967b01db02f94b87 img-fuid"} />
       </SiteBox>
     </SiteSection>
     <SiteSection id={"ac486138-ae4f-40ae-b65e-caeee7b4f1ab"} className={"pb-ac486138ae4f40aeb65ecaeee7b4f1ab"}>

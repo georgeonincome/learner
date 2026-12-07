@@ -17,7 +17,7 @@ export default function Page() {
       <SiteContainer className={"pb-0e64fe7356c946dda0505d6f504086ce container container"}>
         <SiteRow className={"pb-18c9911b4d8f4e5197a35e2ce79dfed1 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-d299d45c54b84a6f9f0b9a2d1a2e3640 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm89opboq0p3kps8zhi9z19o5.png"} alt={""} className={"pb-58a98eb844724189b15b3aa62ec5e2ef img-fluid"} />
+            <SiteImage src={"/media/cdn/a4fc4b1d7a54.webp"} alt={""} className={"pb-58a98eb844724189b15b3aa62ec5e2ef img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>

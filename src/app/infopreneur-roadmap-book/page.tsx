@@ -37,7 +37,7 @@ export default function Page() {
           <SiteCol className={"pb-d8036dd90fa0434586cd8998b526e16f 3"}>
           </SiteCol>
           <SiteCol className={"pb-2ce490fa1cf64fcda1cd582b1b47cc2a auto"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmdl0zoph04wy3d9ncms85pps.png"} alt={""} className={"pb-8229f8580ad245bba1cb30f4b36e5935 img-fluid"} />
+            <SiteImage src={"/media/cdn/0849490ab81e.webp"} alt={""} className={"pb-8229f8580ad245bba1cb30f4b36e5935 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-e9438aaa6aaa49c2924ac3cef323b816 3"}>
           </SiteCol>
@@ -103,7 +103,7 @@ export default function Page() {
       <SiteContainer className={"pb-d9f198d74efa4d81b624c07f71a5ddf9 container container"}>
         <SiteRow className={"pb-4eada648cccc4ccbbad9e6a1d8c8ea38 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-837e66c6af754e2db790361b5a3903e2 12"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmdl2sc9u06wg4t9nf10s7sge.png"} alt={""} className={"pb-b3b70d5c3e8c4017a1f8d11a24e0780c img-fluid"} />
+            <SiteImage src={"/media/cdn/1e8ed1f99277.webp"} alt={""} className={"pb-b3b70d5c3e8c4017a1f8d11a24e0780c img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -139,7 +139,7 @@ export default function Page() {
       <SiteContainer className={"pb-196db95e4816414faf44a498a17a45c0 container container"}>
         <SiteRow className={"pb-b8b0ffa564d2418fada40f492b5f0bbf row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-787af1ce4da44321864870286a8a54c1 12"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmdl2djz2090od68z7m00cj2i.png"} alt={""} className={"pb-5f597a7cde004c199e182c738d434ef0 img-fluid"} />
+            <SiteImage src={"/media/cdn/65eb5cb82781.webp"} alt={""} className={"pb-5f597a7cde004c199e182c738d434ef0 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -274,7 +274,7 @@ export default function Page() {
           <SiteCol className={"pb-e75d4306fb3d4afdabf6aac4d7f5e429 4"}>
           </SiteCol>
           <SiteCol className={"pb-c292510438a342bbbcaaa86942e20fd9 auto"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm9f7nvnm013x739ndl6p1l71.jpg"} alt={""} className={"pb-9a17cb6a21cf450e95667927cda9e053 img-fluid"} />
+            <SiteImage src={"/media/cdn/1841c21bbd0e.webp"} alt={""} className={"pb-9a17cb6a21cf450e95667927cda9e053 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-f84475556e6f4f9da351f9c68762c47f 4"}>
           </SiteCol>
@@ -311,13 +311,13 @@ export default function Page() {
       <SiteContainer className={"pb-7c2edd2a1b85432ba1727dfeb26b56f2 container container"}>
         <SiteRow className={"pb-71fa5988c1654262b281e1a2dab5aa98 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-261bb63eb9244cd0835b1385d3672c28 4"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmdl5tiy60d5wi88z85u84svh.png"} alt={""} className={"pb-6df78ba8e29541b5999b26383305783b img-fluid"} />
+            <SiteImage src={"/media/cdn/369669892b8e.webp"} alt={""} className={"pb-6df78ba8e29541b5999b26383305783b img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-2c78e100d9c24580b5790d3a2460341f 4"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmdl6ch790dsfd68z7b7u0ggi.png"} alt={""} className={"pb-fffdcf09727c49f8bec908f959a52042 img-fluid"} />
+            <SiteImage src={"/media/cdn/377f3813da90.webp"} alt={""} className={"pb-fffdcf09727c49f8bec908f959a52042 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-a9f42d8d09b04b5193249dc5c683cd43 4"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmdl6e1mm0bc8959n0x6z636o.png"} alt={""} className={"pb-357c6f7568ce427ebbd00ba693fdf088 img-fluid"} />
+            <SiteImage src={"/media/cdn/df2127588eb3.webp"} alt={""} className={"pb-357c6f7568ce427ebbd00ba693fdf088 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>

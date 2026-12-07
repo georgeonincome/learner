@@ -2,18 +2,20 @@
 
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 
 /**
  * Image with a graceful fallback and automatic optimization.
  *
- * - Same-origin `/media/...` files go through next/image (responsive srcset,
- *   lazy-loading, WebP/AVIF) for real bandwidth/LCP wins.
- * - External covers (ezycourse CDN, etc.) use a plain <img>: many no longer
- *   resolve or hang, so a failed/slow image becomes a tidy branded placeholder
- *   instead of a broken 2px line or a broken layout.
+ * - Same-origin `/media/...`, `/assets/...` and `/placeholder.svg` files go
+ *   through next/image (responsive srcset, lazy-loading, WebP/AVIF).
+ * - External covers (legacy CDN hosts) use a plain <img> and fall back only
+ *   when the browser actually reports an error. A timed fallback was removed:
+ *   CDN responses commonly take 3-20s and were being replaced after 2.5s even
+ *   though the download was succeeding.
  */
 export function SmartImage({
-  src, alt = '', className = '', fallbackClassName = 'aspect-[4/3]', label, eager = false,
+  src, alt = '', className = '', fallbackClassName = 'aspect-[4/3]', label, eager = false, style,
 }: {
   src: string
   alt?: string
@@ -21,49 +23,44 @@ export function SmartImage({
   fallbackClassName?: string
   label?: string
   eager?: boolean
+  style?: CSSProperties
 }) {
   const [failed, setFailed] = useState(false)
   const ref = useRef<HTMLImageElement>(null)
-  const isLocal = typeof src === 'string' && src.startsWith('/media/')
+  const isLocal = typeof src === 'string' && (
+    src.startsWith('/media/') || src.startsWith('/assets/') || src === '/placeholder.svg'
+  )
+
+  useEffect(() => { setFailed(false) }, [src])
 
   useEffect(() => {
     if (isLocal) return
     const img = ref.current
     if (!img) return
-    let timer: ReturnType<typeof setTimeout> | undefined
-
-    const startGracePeriod = () => {
-      if (img.complete && img.naturalWidth === 0) { setFailed(true); return }
-      // A blocked CDN request can hang rather than error: fall back after a
-      // short grace period if the image still has no dimensions.
-      if (img.naturalWidth === 0) {
-        timer = setTimeout(() => { if (img.naturalWidth === 0) setFailed(true) }, 2500)
-      }
+    // An image that failed before hydration (or while off-screen) has
+    // complete=true and naturalWidth=0; catch it when it approaches view.
+    const checkFailed = () => {
+      if (img.complete && img.naturalWidth === 0) setFailed(true)
     }
-
-    // Lazy images are not fetched until they approach the viewport. Starting
-    // the grace period on mount made every below-the-fold image fall back to
-    // the placeholder before it had even been requested.
-    if (!eager && 'IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           observer.disconnect()
-          startGracePeriod()
+          checkFailed()
         }
       }, { rootMargin: '200px' })
       observer.observe(img)
-      return () => { observer.disconnect(); if (timer) clearTimeout(timer) }
+      return () => observer.disconnect()
     }
-
-    startGracePeriod()
-    return () => { if (timer) clearTimeout(timer) }
-  }, [src, isLocal, eager])
+    checkFailed()
+  }, [src, isLocal])
 
   if (failed || !src) {
     return (
       <div
         role="img"
         aria-label={alt || label || 'Image'}
+        style={style}
         className={`flex items-center justify-center overflow-hidden rounded-[10px] border border-[#e4e6fb] bg-gradient-to-br from-[#e6e9ff] via-[#eef0ff] to-[#f7f8ff] ${fallbackClassName}`}
       >
         <div className="px-3 text-center">
@@ -72,7 +69,7 @@ export function SmartImage({
             <circle cx="8.5" cy="8.5" r="1.5" />
             <path d="m21 15-5-5L5 21" />
           </svg>
-          {label ? <span className="mt-2 block text-[11px] font-bold uppercase leading-4 tracking-wide text-[#7a7fa8]">{label}</span> : null}
+          {label || alt ? <span className="mt-2 block text-[11px] font-bold uppercase leading-4 tracking-wide text-[#7a7fa8]">{label || alt}</span> : null}
         </div>
       </div>
     )
@@ -84,6 +81,7 @@ export function SmartImage({
         src={src}
         alt={alt}
         className={className}
+        style={style}
         width={1200}
         height={900}
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -99,6 +97,7 @@ export function SmartImage({
       src={src}
       alt={alt}
       className={className}
+      style={style}
       loading={eager ? 'eager' : 'lazy'}
       onError={() => setFailed(true)}
     />

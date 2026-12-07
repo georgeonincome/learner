@@ -46,7 +46,7 @@ export default function Page() {
                     <SiteHeading as={"h3"} html={"<span style=\"color:rgb(0, 163, 255)\">SALES &amp; MARKETING</span>"} className={"pb-0575c6cbdd4648208058a94c5de87f0c heading_test"} />
                 </SiteCol>
               </SiteRow>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmuuymebe1jqu01z2cay9hbfu.png"} alt={""} className={"pb-f8fcb0ca0e08478a8d56188a87c637fd img-fluid"} />
+              <SiteImage src={"/media/cdn/6a9d06810560.webp"} alt={""} className={"pb-f8fcb0ca0e08478a8d56188a87c637fd img-fluid"} />
                 <SiteHeading as={"h1"} html={"7 Steps to Better Sales Results"} className={"pb-3775bb518d674f44899e2d5f3f55c43f heading_test"} />
               <SiteRichText html={"<p>Build a sales and marketing system that brings more inquiries, converts them into sales, and keeps customers coming back. One of my best-selling books: simple principles, practical steps, real results.</p><p></p>"} className={"pb-5be0cd0d5d4f4adc802423c911205fd4"} />
               <SiteButton href={"/checkout?product_id=49863&product_type=course"} className={"pb-9aaad5281410405f815caefafa6ada71"}>{"Read Online Free"}</SiteButton>
@@ -60,7 +60,7 @@ export default function Page() {
                     <SiteHeading as={"h3"} html={"<span style=\"color:rgb(0, 163, 255)\">SOCIAL MEDIA STRATEGY</span>"} className={"pb-624957687516476e927794c12b232915 heading_test"} />
                 </SiteCol>
               </SiteRow>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmuuypbh81miw01zdgo9ycu2t.png"} alt={""} className={"pb-57c72e4f9b044b9c92fec26ec546e4d0 img-fluid"} />
+              <SiteImage src={"/media/cdn/996de67eb5ff.webp"} alt={""} className={"pb-57c72e4f9b044b9c92fec26ec546e4d0 img-fluid"} />
                 <SiteHeading as={"h1"} html={"Social Media Marketing Strategy"} className={"pb-a0de35a65a95483293a354508e865780 heading_test"} />
               <SiteRichText html={"<p>Are you getting results from your social media? Stop posting without a plan. Learn how to get started and find customers with a strategy built around your business goals.</p><p></p>"} className={"pb-450434d10c71420588710384b032c672"} />
               <SiteButton href={"/checkout?product_id=49865&product_type=course"} className={"pb-d6afad9204dd493eb8983ea19c830d7b"}>{"Read Online Free"}</SiteButton>
@@ -74,7 +74,7 @@ export default function Page() {
                     <SiteHeading as={"h3"} html={"<span style=\"color:rgb(0, 163, 255)\">SELLING SKILLS</span>"} className={"pb-a8efdc407775477eba0a6b8e7297bb2d heading_test"} />
                 </SiteCol>
               </SiteRow>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmuuyr8gb1lqx01z2bqzld6sq.png"} alt={""} className={"pb-05f5477bb8cb4556bc108879d1370c25 img-fluid"} />
+              <SiteImage src={"/media/cdn/f84e16dae644.webp"} alt={""} className={"pb-05f5477bb8cb4556bc108879d1370c25 img-fluid"} />
                 <SiteHeading as={"h1"} html={"7 Steps to Becoming a Great Salesperson"} className={"pb-c97bc390fcc445e093685ff4869f99b2 heading_test"} />
               <SiteRichText html={"<p>Good at what you do but not naturally good at sales? Anyone can learn to sell without becoming someone else. Discover your natural selling strength and use it to win more customers.</p>"} className={"pb-83efda55c6324e29b6ab2c55e01a15f5"} />
               <SiteButton href={"/checkout?product_id=49867&product_type=course"} className={"pb-c44719248fd6418fa08a96a9c46e8c0d"}>{"Read Online Free"}</SiteButton>
@@ -93,7 +93,7 @@ export default function Page() {
         <SiteRow className={"pb-20eb356d0000496c89c0dbb04e65ff13 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-b914c34fb2ad4389b2b6344844807c1b 4"}>
             <SiteContainer className={"pb-e03be9af04df425c905cb3a9e787347b container container"}>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmup8f3p708k501xqa1d00pf3.png"} alt={""} className={"pb-36acca4f9a73418eaa77bb1f289575df img-fluid"} />
+              <SiteImage src={"/media/cdn/e801279d1278.webp"} alt={""} className={"pb-36acca4f9a73418eaa77bb1f289575df img-fluid"} />
             </SiteContainer>
             <SiteRichText html={"<p><span style=\"color:rgb(217, 217, 217)\">If you are a complete beginner ready to learn how to start and grow a business, start here.</span></p>"} className={"pb-9d7fb49adabb4eca849208701f2bca9b"} />
             <SiteButton href={"/course-detail/start-smallthink-big/49186"} className={"pb-21a2ce9245704707bb9f54328ad3ce77 _btn1"}>{"Enroll for Free"}</SiteButton>
@@ -101,7 +101,7 @@ export default function Page() {
           </SiteCol>
           <SiteCol className={"pb-632ff8bbfc594327aa99557b916d2f75 4"}>
             <SiteContainer className={"pb-adc05ed491654528a3f2a27784ea1bfc container container"}>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmup935550igq01y3efim4r9w.png"} alt={""} className={"pb-cae0ab037ab9468ca7ae628c64d5649f img-fluid"} />
+              <SiteImage src={"/media/cdn/3ece5ec930c0.webp"} alt={""} className={"pb-cae0ab037ab9468ca7ae628c64d5649f img-fluid"} />
             </SiteContainer>
             <SiteRichText html={"<p><span style=\"color:rgb(217, 217, 217)\">Learn hands-on digital skills to start freelancing, grow your career, or build your brand.</span></p>"} className={"pb-0305a69da9a4471cbbeca645468fa26b"} />
             <SiteButton href={"/course-detail/content-creation-school-2026-copy-1790672869460/49068"} className={"pb-4f9667cec7414a21b49d5fd366a72d9f _btn1"}>{"Enroll for Free"}</SiteButton>
@@ -110,7 +110,7 @@ export default function Page() {
           </SiteCol>
           <SiteCol className={"pb-cac6e1bce3c645cba39787375dc5f630 auto"}>
             <SiteContainer className={"pb-e0fa90df17ad4ee689cdaffaebe41157 container container"}>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmuuzadjm1yjs01z75hk98k95.png"} alt={""} className={"pb-36d67bb75a8544728bfce2d58cbe91bb img-fluid"} />
+              <SiteImage src={"/media/cdn/3b41f5e811f4.webp"} alt={""} className={"pb-36d67bb75a8544728bfce2d58cbe91bb img-fluid"} />
               <SiteRichText html={"<p><span style=\"color:rgb(217, 217, 217)\">You already have a business. How do you apply digital strategy, tools and systems to grow it? Learn everything is this program that students have found transformative.</span></p>"} className={"pb-6d9ec869fac24e52ab96337eca8e3bd7"} />
               <SiteButton href={"/checkout?product_id=49803&product_type=course"} className={"pb-a9a6dfff6e6748758937ff214d9ba5d5 _btn1"}>{"Enroll for Free"}</SiteButton>
               <SiteButton href={"/learning-with-a-coach"} className={"pb-1ef7f9d5eac44a848ba1f68c457b146b _btn1"}>{"Learn with a coach - $250"}</SiteButton>

@@ -42,7 +42,7 @@ export default function Page() {
         </SiteRow>
       </SiteContainer>
       <SiteBox className={"pb-d9150b48dccc4e859ac9431f82dbc6db"}>
-        <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmmn16w425okaapqtcd043yjt.jpg"} alt={""} className={"pb-294543840a04403ba877358745351c5a img-fuid"} />
+        <SiteImage src={"/media/cdn/1140321bd089.webp"} alt={""} className={"pb-294543840a04403ba877358745351c5a img-fuid"} />
       </SiteBox>
     </SiteSection>
     <SiteSection id={"90d0c849-7801-4300-9f13-e6e46855912d"} className={"pb-90d0c849780143009f13e6e46855912d section-class"}>
@@ -65,7 +65,7 @@ export default function Page() {
       <SiteContainer className={"pb-0688f22740724c0aa8b9b40a1234862f container container"}>
         <SiteRow className={"pb-0a3878484e224968bc34dccff72ccf60 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-b48b52f3070f482b80cde9a312b19ea0 6"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmj2kxotu4ivw7z9n5vmn0l6a.png"} alt={""} className={"pb-88ca616937f44f16a6ba3e79d0a654b7 img-fluid"} />
+            <SiteImage src={"/media/cdn/ebd4f6c69bc2.webp"} alt={""} className={"pb-88ca616937f44f16a6ba3e79d0a654b7 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-5ce03d55fae44d00aa1f676a14a71044 6"}>
             <SiteRichText html={"<p><span style=\"color:rgb(26, 26, 26);font-size:14pt;font-family:Arial, sans-serif;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre-wrap\"><strong>Built by someone who has lived this problem.</strong></span></p><p><br /></p><p style=\"line-height:1.2;margin-top:4pt;margin-bottom:4pt\"><span style=\"color:rgb(26, 26, 26);font-size:11pt;font-family:Arial, sans-serif;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre-wrap\">Susan Lumba Mwenda is the founder of SavvyPro and the Content Creation School — a program that has trained over 327 African entrepreneurs in digital business systems.</span></p><p><br /></p><p style=\"line-height:1.2;margin-top:4pt;margin-bottom:4pt\"><span style=\"color:rgb(26, 26, 26);font-size:11pt;font-family:Arial, sans-serif;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre-wrap\">She has run WhatsApp marketing campaigns that generated hundreds of messages a day. She has lost leads to slow response times. She has woken up to an inbox she could not clear. And she has built her way out of that chaos — using ChakraHQ and the 7-step system inside this guide.</span></p><p><br /></p><p style=\"line-height:1.2;margin-top:4pt;margin-bottom:4pt\"><span style=\"color:rgb(26, 26, 26);font-size:11pt;font-family:Arial, sans-serif;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre-wrap\">Today her chatbot handles first responses, delivers content automatically, and has closed sales while she slept. This guide is that system — documented, simplified, and free.</span></p><p><br /></p>"} className={"pb-280d0289122641a3837081b91a83a9da"} />

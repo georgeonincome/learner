@@ -19,14 +19,14 @@ export default function Page() {
           <SiteCol className={"pb-c5695c5b386d4395982eb7fa5e080899 12"}>
             <SiteBox className={"pb-0f224fab72bb49de82a6a0940db6884c"}>
                 <SiteHeading as={"h2"} html={"I have something for you!  Pick the option that describes where you are right now!"} className={"pb-cd48f707face43bea4f9471db0d45139 heading_test"} />
-              <SiteImage src={"https://letcheck.b-cdn.net/1/clbxfbijs00fwjf1zegfshagm.svg"} alt={""} className={"pb-a6d3f57690af460c8718b075ba91ca96 img-fuid"} />
+              <SiteImage src={"/media/cdn/e5135aa60cec.svg"} alt={""} className={"pb-a6d3f57690af460c8718b075ba91ca96 img-fuid"} />
             </SiteBox>
           </SiteCol>
         </SiteRow>
         <SiteRow className={"pb-424d3147cf0b40baa034b7df2295fa71 row"} horizontal={"center"} vertical={"start"}>
           <SiteCol className={"pb-1db77a6c7d734359a9776a89a6c1d087 12"}>
             <SiteBox className={"pb-04ad96af63d24882a53b676f4f739b43"}>
-              <SiteImage src={"https://f.ezycourse.net/1887/cm9ebq9pv00140e8z83akbzqz.jpg"} alt={""} className={"pb-54e5fddc27604df799b33633ff665c4d img-fuid"} />
+              <SiteImage src={"/media/cdn/4db4f8563abb.webp"} alt={""} className={"pb-54e5fddc27604df799b33633ff665c4d img-fuid"} />
               <SiteBox className={"pb-36c7be2b4d6140b585a542c307a17961"}>
                 <SiteBox className={"pb-be83b3a23d15439fbc26418076cfb7ce"}>
                     <SiteHeading as={"h4"} html={"Total beginner Googling “how to make money online”?"} className={"pb-d4f9de669ec546e284bdc935853badaf heading_test"} />
@@ -37,7 +37,7 @@ export default function Page() {
           </SiteCol>
           <SiteCol className={"pb-5359281ee5b64964a77b7a25d4aad25a 12"}>
             <SiteBox className={"pb-51d87f0748824857bdc930fb056f9873"}>
-              <SiteImage src={"https://f.ezycourse.net/1887/cm9ebu0cl002rze8z0eav0sku.jpg"} alt={""} className={"pb-9d46cbbd02004414aeb267002399bf11 img-fuid"} />
+              <SiteImage src={"/media/cdn/e7c756996abc.webp"} alt={""} className={"pb-9d46cbbd02004414aeb267002399bf11 img-fuid"} />
               <SiteBox className={"pb-dcbb807674024be888838d2f8896d9f1"}>
                 <SiteBox className={"pb-c66954320f424132986ef0936b20beab"}>
                     <SiteHeading as={"h4"} html={"Started a digital business but not getting clients?"} className={"pb-e760249f0ef54897a759dc151a0e5f8c heading_test"} />
@@ -48,7 +48,7 @@ export default function Page() {
           </SiteCol>
           <SiteCol className={"pb-08993d200662494d97ecc46ddbd7d61e 12"}>
             <SiteBox className={"pb-eba814b5bee946b5822b2a72ebd15cee"}>
-              <SiteImage src={"https://f.ezycourse.net/1887/cm9ebxono06u6649n8mxc67ko.jpg"} alt={""} className={"pb-cfb433545e9341138729a3a6cf9e517f img-fuid"} />
+              <SiteImage src={"/media/cdn/6c7428e4eb8d.webp"} alt={""} className={"pb-cfb433545e9341138729a3a6cf9e517f img-fuid"} />
               <SiteBox className={"pb-78d548b3c30f44ddaaa237de012c427c"}>
                 <SiteBox className={"pb-fdda04e21a304f5bbcb3f0d156040715"}>
                     <SiteHeading as={"h4"} html={"Business owner who wants to use digital skills and tools for growth?"} className={"pb-ab932757cb394e7ab3872868b87fb0b4 heading_test"} />

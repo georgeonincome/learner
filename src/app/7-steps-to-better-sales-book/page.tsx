@@ -29,7 +29,7 @@ export default function Page() {
             <SiteRichText html={"<p>You know your product works.</p><p>You've seen it help people. You believe in it. And when someone actually sits down and listens to you explain it — they get it too.</p><p>But getting people to that point?</p><p>That's where things fall apart.</p><p>They ask for the price and disappear. They say \"let me think about it\" and you never hear from them again. You follow up and feel like you're begging. You lower your price and still — nothing.</p><p>It's not your product. It's not your market. And it's definitely not your prices.</p><p></p><p></p><p><strong>It's your sales system. Or rather — the absence of one.</strong></p><hr /><p>Most small business owners in Zambia (and across Africa) are running their businesses on hope marketing. Post something on Facebook. Wait. Hope someone buys.</p><p>That's not a sales strategy. That's a lottery ticket.</p><p></p><p><strong>7 Steps to Better Sales Results</strong> is the system you've been missing.</p><p>Written by Susan Mwenda-Mulongoti — engineer, entrepreneur, and digital marketing consultant who has built, broken, and rebuilt multiple businesses — this book gives you a practical, step-by-step process for selling more without pressure tactics, without begging, and without guessing.</p>"} className={"pb-531468ddb0084d0d87957b0ac841a85d"} />
           </SiteCol>
           <SiteCol className={"pb-2ce490fa1cf64fcda1cd582b1b47cc2a 6"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo4187n8q70nltqr9ls1gfzb.png"} alt={""} className={"pb-8229f8580ad245bba1cb30f4b36e5935 img-fluid"} />
+            <SiteImage src={"/media/cdn/28c049b0d76b.webp"} alt={""} className={"pb-8229f8580ad245bba1cb30f4b36e5935 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -53,7 +53,7 @@ export default function Page() {
       <SiteContainer className={"pb-8b0de9541fcc444394c82c142b83fbc3 container container"}>
         <SiteRow className={"pb-7810071b5dc2474dbf37c5f7bbe93e62 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-38fc9c6904ac44ffbf3586c65f3c13c3 12"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo41fqhjqz3ry5qrfs40f5yt.png"} alt={""} className={"pb-4112f2874f8948b69e8d85ce715c90e0 img-fluid"} />
+            <SiteImage src={"/media/cdn/d65ed63345ba.webp"} alt={""} className={"pb-4112f2874f8948b69e8d85ce715c90e0 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -102,13 +102,13 @@ export default function Page() {
       <SiteContainer className={"pb-7c2edd2a1b85432ba1727dfeb26b56f2 container container"}>
         <SiteRow className={"pb-71fa5988c1654262b281e1a2dab5aa98 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-261bb63eb9244cd0835b1385d3672c28 4"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo418smarqotyfqs7xaafzf7.png"} alt={""} className={"pb-6df78ba8e29541b5999b26383305783b img-fluid"} />
+            <SiteImage src={"/media/cdn/a7927feac65d.webp"} alt={""} className={"pb-6df78ba8e29541b5999b26383305783b img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-6eb54e2db3394b5ebbdef9bf2fc05310 4"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo41mj0rr0qskkqr3gzs22t7.png"} alt={""} className={"pb-9c2a62a764d04cf1b86dd181a8c30948 img-fluid"} />
+            <SiteImage src={"/media/cdn/4789987a49ea.webp"} alt={""} className={"pb-9c2a62a764d04cf1b86dd181a8c30948 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-9c5782ce264345529a80392d78daebeb 4"}>
-            <SiteImage src={"https://letcheck.b-cdn.net/1887/clsypf9tj08ewi19nds2lfncm.jpg"} alt={""} className={"pb-b5cecc905db847539d39bb7fa4565473 img-fluid"} />
+            <SiteImage src={"/media/cdn/3a5838405711.webp"} alt={""} className={"pb-b5cecc905db847539d39bb7fa4565473 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>

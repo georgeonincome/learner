@@ -17,10 +17,10 @@ export default function Page() {
       <SiteContainer className={"pb-8c70688cfc25483b8fd10c540b2fcb07 container container"}>
         <SiteRow className={"pb-a9de66ddbcbe416496176523772a42c1 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-5ecd4bcc6d714baca6f109ca88f38083 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fatrms084fmw9nddh092xb.png"} alt={""} className={"pb-bcfc2b0a88f94b8ea0f55d50448d2281 img-fluid"} />
+            <SiteImage src={"/media/cdn/3b6988cd090c.webp"} alt={""} className={"pb-bcfc2b0a88f94b8ea0f55d50448d2281 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-2a2be3e08bbf474d987e1e67460a35f7 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fawhf307selp9n5e3zg2ct.png"} alt={""} className={"pb-4abb8b6f4a0f4703adc47317444b6d66 img-fluid"} />
+            <SiteImage src={"/media/cdn/fe0f3f19283e.webp"} alt={""} className={"pb-4abb8b6f4a0f4703adc47317444b6d66 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -37,10 +37,10 @@ export default function Page() {
       <SiteContainer className={"pb-f1e4b99e54e04c5ab455793d413f8bc8 container container"}>
         <SiteRow className={"pb-28556c26244e4acf9242534946393383 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-07e7281b600e4dc4bb3eac7446fb0679 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fb0ia407b77j8z1p5ehf1l.png"} alt={""} className={"pb-6de02b9708f54f1d9b78bcc24709ea43 img-fluid"} />
+            <SiteImage src={"/media/cdn/615221f615c7.webp"} alt={""} className={"pb-6de02b9708f54f1d9b78bcc24709ea43 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-89767350a1fd442cb8b41f9b72b71fff 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fb18yz0801kl9ncfk9ao7c.png"} alt={""} className={"pb-fd2ceb1ff30b46398d896a6d86f9cbbd img-fluid"} />
+            <SiteImage src={"/media/cdn/975846ad855b.webp"} alt={""} className={"pb-fd2ceb1ff30b46398d896a6d86f9cbbd img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -49,10 +49,10 @@ export default function Page() {
       <SiteContainer className={"pb-e19978e5a9604f2daffcb03b8ee7bd93 container container"}>
         <SiteRow className={"pb-7a9ff45ea0c64953a7ebb351689716c9 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-7f5b5b31c68d4aa5bb03c2c85bc4dc3a 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fazcsx07z1kx9n00fv9vor.png"} alt={""} className={"pb-9520bd88d82f4f238701de81dff31154 img-fluid"} />
+            <SiteImage src={"/media/cdn/ae30ac39ae5f.webp"} alt={""} className={"pb-9520bd88d82f4f238701de81dff31154 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-0f8917b5a2c94151bf8c466878b744ad 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fayfbt0706dd8zgeqv9365.png"} alt={""} className={"pb-0d76ef82fe774b4fb74d5b89f9162c86 img-fluid"} />
+            <SiteImage src={"/media/cdn/88fc474baf82.webp"} alt={""} className={"pb-0d76ef82fe774b4fb74d5b89f9162c86 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -61,10 +61,10 @@ export default function Page() {
       <SiteContainer className={"pb-1d36ea5aad89434ea1dd65aa61fa8ee5 container container"}>
         <SiteRow className={"pb-52a4c28eefe4467397a66074ae450f35 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-2e95010f23df4f3e8de7a338f8c0b723 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fb36vm0896hs9neznnca18.png"} alt={""} className={"pb-59121d52808f41379efa7af102c656f8 img-fluid"} />
+            <SiteImage src={"/media/cdn/bf979485bc3d.webp"} alt={""} className={"pb-59121d52808f41379efa7af102c656f8 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-2d037b91425644a598c568bb8fdf2743 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fb4eto080lk19n8mr39kft.png"} alt={""} className={"pb-f2ef4df5ea144a69b500c39160578005 img-fluid"} />
+            <SiteImage src={"/media/cdn/65a31b619e0a.webp"} alt={""} className={"pb-f2ef4df5ea144a69b500c39160578005 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>

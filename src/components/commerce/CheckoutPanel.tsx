@@ -118,7 +118,8 @@ export function CheckoutPanel({ entityType, entityId, prices, title, description
         setLoading(false)
         return
       }
-      router.push('/dashboard/courses')
+      // Books/products land in the library; courses in the course dashboard.
+      router.push(entityType === 'course' ? '/dashboard/courses' : '/dashboard/library')
       router.refresh()
     } catch {
       setError('Network error. Please try again.')

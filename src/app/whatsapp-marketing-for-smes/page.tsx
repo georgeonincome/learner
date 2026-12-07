@@ -37,7 +37,7 @@ export default function Page() {
           <SiteCol className={"pb-d8036dd90fa0434586cd8998b526e16f 3"}>
           </SiteCol>
           <SiteCol className={"pb-2ce490fa1cf64fcda1cd582b1b47cc2a auto"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo427kgdrge1y5qr4zxods6r.png"} alt={""} className={"pb-8229f8580ad245bba1cb30f4b36e5935 img-fluid"} />
+            <SiteImage src={"/media/cdn/878480232300.webp"} alt={""} className={"pb-8229f8580ad245bba1cb30f4b36e5935 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-e9438aaa6aaa49c2924ac3cef323b816 3"}>
           </SiteCol>
@@ -85,7 +85,7 @@ export default function Page() {
       <SiteContainer className={"pb-d9f198d74efa4d81b624c07f71a5ddf9 container container"}>
         <SiteRow className={"pb-4eada648cccc4ccbbad9e6a1d8c8ea38 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-837e66c6af754e2db790361b5a3903e2 12"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo427kgdrge1y5qr4zxods6r.png"} alt={""} className={"pb-b3b70d5c3e8c4017a1f8d11a24e0780c img-fluid"} />
+            <SiteImage src={"/media/cdn/878480232300.webp"} alt={""} className={"pb-b3b70d5c3e8c4017a1f8d11a24e0780c img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -115,10 +115,10 @@ export default function Page() {
       <SiteContainer className={"pb-7c2edd2a1b85432ba1727dfeb26b56f2 container container"}>
         <SiteRow className={"pb-71fa5988c1654262b281e1a2dab5aa98 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-261bb63eb9244cd0835b1385d3672c28 4"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo4272grrrmhx5qs7zvr0gxr.png"} alt={""} className={"pb-6df78ba8e29541b5999b26383305783b img-fluid"} />
+            <SiteImage src={"/media/cdn/8514a19bd677.webp"} alt={""} className={"pb-6df78ba8e29541b5999b26383305783b img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-5c95cb10240f4dbfb26e1aea5ca9ab6d auto"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo426auu0f4kdbqrcldr5z59.png"} alt={""} className={"pb-420435597208450bba5d91e5852d9f21 img-fluid"} />
+            <SiteImage src={"/media/cdn/507ae3881bd2.webp"} alt={""} className={"pb-420435597208450bba5d91e5852d9f21 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-f26fd7e374254c61944c0b95e0fff4e3 auto"}>
           </SiteCol>

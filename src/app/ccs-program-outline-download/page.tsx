@@ -21,7 +21,7 @@ export default function Page() {
         <SiteCol className={"pb-3d4dccd7b87d4567b3e397f3b62c9214 auto"}>
         </SiteCol>
         <SiteCol className={"pb-a1a5de999c27486e86603fb94db2b6d8 auto"}>
-          <SiteImage src={"https://f.ezycourse.net/1887/cm6j3jkc401005p9n6twa78ha.png"} alt={""} className={"pb-d6122787709f42b49a52dba9904a35f4 img-fluid"} />
+          <SiteImage src={"/media/cdn/4b792fcb23e8.webp"} alt={""} className={"pb-d6122787709f42b49a52dba9904a35f4 img-fluid"} />
         </SiteCol>
         <SiteCol className={"pb-97f3dba231d2437bb15a301a8ffeefcf auto"}>
         </SiteCol>

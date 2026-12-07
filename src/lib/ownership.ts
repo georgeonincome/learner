@@ -79,7 +79,9 @@ export async function getProductOwnership(
 
 /** Dashboard destination for an owned entity. */
 export function dashboardHref(entityType: ResourceType): string {
-  return entityType === 'book' ? '/student/books' : '/dashboard/courses'
+  // `/student/books` was a captured route that had no index page in this app;
+  // the real library lives at `/dashboard/library`.
+  return entityType === 'book' ? '/dashboard/library' : '/dashboard/courses'
 }
 
 /** Bulk ownership lookup for catalog grids: one query per source instead of

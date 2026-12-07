@@ -27,10 +27,10 @@ export default function Page() {
           <SiteCol className={"pb-bf411392e1e84c6e87e05e2555505004 12"}>
             <SiteBox className={"pb-718c63c7d91d4f2ca44d82fb36edd220"}>
               <SiteBox className={"pb-00955f57046b4ad28a315f2916428f99"}>
-                <SiteImage src={"https://f.ezycourse.net/1887/cmarv4hlv08bvzq8zfvv0d8yf.jpg"} alt={""} className={"pb-fe4f7ae813504b47bc17cfffe1844cf0 img-fuid"} />
+                <SiteImage src={"/media/cdn/8a7f1063cf42.webp"} alt={""} className={"pb-fe4f7ae813504b47bc17cfffe1844cf0 img-fuid"} />
               </SiteBox>
               <SiteBox className={"pb-45ffbdeed12b478791ab337b17160707"}>
-                <SiteImage src={"https://letcheck.b-cdn.net/1/clcr6wg9m00soyr1z9v3q08qc.png"} alt={""} className={"pb-ac57c36208504046acddd42cc8ba17cf img-fuid"} />
+                <SiteImage src={"/media/cdn/2cf669f3320f.webp"} alt={""} className={"pb-ac57c36208504046acddd42cc8ba17cf img-fuid"} />
               </SiteBox>
             </SiteBox>
           </SiteCol>

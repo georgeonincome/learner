@@ -112,7 +112,11 @@ export default async function BlogListPage({ searchParams }: { searchParams: Pro
                     return (
                       <Link key={p.id} href={`/blog/${p.slug}`} className="no-underline">
                         <article className="flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--color-border)] bg-white transition-all hover:-translate-y-0.5 hover:border-[#6662ff] hover:shadow-[0_8px_24px_rgba(16,27,47,0.08)]">
-                          {cover ? <SmartImage src={cover} alt="" className="h-44 w-full object-cover" fallbackClassName="h-44 w-full" /> : <div className="h-44 w-full bg-gradient-to-br from-[#eef0ff] to-[#f8f8ff]" />}
+                          {cover ? (
+                            <SmartImage src={cover} alt="" className="h-44 w-full object-cover" fallbackClassName="h-44 w-full" />
+                          ) : (
+                            <div className="flex h-44 items-center justify-center bg-gradient-to-br from-[#eef0ff] to-[#f8f8ff] font-hero text-5xl font-bold text-[#c7c9f5]">{p.title.slice(0, 1)}</div>
+                          )}
                           <div className="flex flex-1 flex-col p-5">
                             <span className="text-[11px] font-bold uppercase tracking-wide text-[#6662ff]">{catName(p.category_id)}</span>
                             <h3 className="mt-2 font-heading text-[17px] font-bold leading-snug text-[var(--color-text-on-light)]">{p.title}</h3>

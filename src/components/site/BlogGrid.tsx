@@ -3,6 +3,14 @@ import { listPosts, type PostRow } from '@/lib/content'
 import { query } from '@/lib/turso'
 import { CONTAINER } from '@/lib/layout'
 
+/** A few captured excerpts are stylesheet blobs, not copy. */
+function cleanExcerpt(raw: string): string {
+  const s = String(raw || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()
+  const marker = Math.min(...['#nprogress', '@media'].map((m) => s.indexOf(m)).filter((n) => n >= 0))
+  const clean = (Number.isFinite(marker) ? s.slice(0, marker) : s).replace(/[{}]/g, ' ').replace(/\s+/g, ' ').trim()
+  return clean.length > 190 ? `${clean.slice(0, 187).trimEnd()}…` : clean
+}
+
 /** DB-backed blog list. Drafts are excluded by `listPosts`. */
 export async function BlogGrid({ heading, pageSize = 12 }: { heading?: string; pageSize?: number }) {
   const { posts } = await listPosts({ page: 1, pageSize }).catch(() => ({ posts: [] as PostRow[] }))
@@ -36,7 +44,7 @@ export async function BlogGrid({ heading, pageSize = 12 }: { heading?: string; p
                     {new Date(post.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </p>
                   <h3 className="mt-2 line-clamp-2 text-[18px] font-bold leading-snug text-[var(--color-text-on-light)]">{post.title}</h3>
-                  {post.excerpt ? <p className="mt-2 line-clamp-3 text-[13px] leading-6 text-[#5b6475]">{post.excerpt}</p> : null}
+                  {cleanExcerpt(post.excerpt) ? <p className="mt-2 line-clamp-3 text-[13px] leading-6 text-[#5b6475]">{cleanExcerpt(post.excerpt)}</p> : null}
                   <span className="mt-4 inline-block text-[13px] font-semibold text-[#6662ff]">Read article →</span>
                 </div>
               </Link>

@@ -11,7 +11,9 @@ export async function generateMetadata() {
   return pageMeta("all-products")
 }
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+  const { tab } = await searchParams
+  const kind = tab === 'book' ? 'book' : 'course'
   return (
     <PublicShell page={"all-products"}>
     <SiteSection id={"60224b03-c6dc-4437-bcbc-467f29da936c"} className={"pb-60224b03c6dc4437bcbc467f29da936c section-class"}>
@@ -22,7 +24,7 @@ export default function Page() {
               <SiteBox className={"pb-8a4eb59ec8364c768f7bc2f633f15f5b"}>
                   <SiteHeading as={"h3"} html={""} className={"pb-dfb6b30ee9f04709bcc6043b19fe767a heading_test"} />
                 <SiteBox className={"pb-b222d84ac0d842ecb91d67213351920c"}>
-                  <SiteImage src={"https://letcheck.b-cdn.net/salman-cademys/cl9p8ww2w005kpk1z7d8910dr.png"} alt={""} className={"pb-7d4988b27c8f446bb76c1332121b1058 img-fuid"} />
+                  <SiteImage src={"/media/cdn/3132f856e67d.webp"} alt={""} className={"pb-7d4988b27c8f446bb76c1332121b1058 img-fuid"} />
                 </SiteBox>
               </SiteBox>
                 <SiteHeading as={"h2"} html={""} className={"pb-7510ca6e2229440e96c46550758ca688 heading_test"} />
@@ -30,19 +32,19 @@ export default function Page() {
             </SiteBox>
           </SiteCol>
           <SiteCol className={"pb-25ac6a180245420a8f00d7e42025ef0b auto"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cmarv4hlv08bvzq8zfvv0d8yf.jpg"} alt={""} className={"pb-8e3e04d04d2b4594823e70eb738aeff7 img-fluid"} />
+            <SiteImage src={"/media/cdn/8a7f1063cf42.webp"} alt={""} className={"pb-8e3e04d04d2b4594823e70eb738aeff7 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
       <SiteBox className={"pb-e9475c98ead84ca78ced93f165b16e91"}>
-        <SiteImage src={"https://letcheck.b-cdn.net/salman-cademys/cl9pbkbtd001zl71zb78r5g5t.png"} alt={""} className={"pb-8725bd411ade4e889139fbbec008b5bf img-fuid"} />
+        <SiteImage src={"/media/cdn/b526c7a1a74c.webp"} alt={""} className={"pb-8725bd411ade4e889139fbbec008b5bf img-fuid"} />
       </SiteBox>
     </SiteSection>
     <SiteSection id={"93769849-06e5-4fae-b9ae-325851993759"} className={"pb-9376984906e54faeb9ae325851993759 section-class"}>
       <SiteContainer className={"pb-5188b3d45f0342ab9f783e249cbeef66 container container"}>
         <SiteRow className={"pb-347d8b19357c4494a61417e97d58d6cb row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-2bb9b24fdb0a4451ba880737f5953501 12"}>
-            <CatalogGrid kind="course" />
+            <CatalogGrid kind={kind} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>

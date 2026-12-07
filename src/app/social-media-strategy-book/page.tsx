@@ -46,13 +46,13 @@ export default function Page() {
       <SiteContainer className={"pb-2735b485b5f645508e3f6f600251c61c container container"}>
         <SiteRow className={"pb-174a6cc15bcc4ff796a481f06edbe895 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-ef5802f5ae92415bae528fb56b712621 4"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo434qb9sbedx5qs6oar4dea.png"} alt={""} className={"pb-41803ec810924adab56de3c1d54f992a img-fluid"} />
+            <SiteImage src={"/media/cdn/9018f39c78ca.webp"} alt={""} className={"pb-41803ec810924adab56de3c1d54f992a img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-b2107b1dfb584e75b0009e4ad0242176 4"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo43575cs1zoy5qr5dxz3wyi.png"} alt={""} className={"pb-ed979715bd20489db908da0e9aac59f4 img-fluid"} />
+            <SiteImage src={"/media/cdn/4adee1c74e81.webp"} alt={""} className={"pb-ed979715bd20489db908da0e9aac59f4 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-e968c592a2ef4857891ef3d4531bb75f 4"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo436fblsc2cx5qshtmi90r9.png"} alt={""} className={"pb-98171d20e3414c6fa6a888d3ad923fd2 img-fluid"} />
+            <SiteImage src={"/media/cdn/a148f5b5d4b2.webp"} alt={""} className={"pb-98171d20e3414c6fa6a888d3ad923fd2 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -72,7 +72,7 @@ export default function Page() {
           <SiteCol className={"pb-38fc9c6904ac44ffbf3586c65f3c13c3 3"}>
           </SiteCol>
           <SiteCol className={"pb-7d58d01f13384cfaaf45963649e245fd 6"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo435ik911fidbqrb2y2dv9f.png"} alt={""} className={"pb-4112f2874f8948b69e8d85ce715c90e0 img-fluid"} />
+            <SiteImage src={"/media/cdn/262bd4e8afb1.webp"} alt={""} className={"pb-4112f2874f8948b69e8d85ce715c90e0 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-1e26e6cc48904f0da7516186666e6fdd 3"}>
           </SiteCol>

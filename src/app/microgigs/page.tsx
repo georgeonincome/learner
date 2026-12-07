@@ -287,7 +287,7 @@ export default function Page() {
         </SiteRow>
       </SiteContainer>
       <SiteBox className={"pb-d00e701ee0824e24b857c4398671b217"}>
-        <SiteImage src={"https://letcheck.b-cdn.net/2318/clmfvceb301jf209n3da31j2v.svg"} alt={""} className={"pb-15ad70f798b14f2aa1e11c42204a0a67 img-fuid"} />
+        <SiteImage src={"/media/cdn/08b93c383060.svg"} alt={""} className={"pb-15ad70f798b14f2aa1e11c42204a0a67 img-fuid"} />
       </SiteBox>
     </SiteSection>
     <SiteSection id={"6ea2f99d-2fe3-43d2-92ce-1cd6f197322f"} className={"pb-6ea2f99d2fe343d292ce1cd6f197322f section-class"}>

@@ -89,13 +89,22 @@ export default async function ReadBookPage({ params }: { params: Promise<{ slug:
           <div className="space-y-8">
             {visible.map((chapter, i) => {
               const html = safeChapterHtml(chapter)
+              // A few captured chapters hold stylesheet blobs instead of prose.
+              // Never print raw CSS to the reader.
+              const body = String(chapter.body || '')
+              const cssAt = Math.min(
+                ...['#nprogress', '@media'].map((marker) => body.indexOf(marker)).filter((n) => n >= 0),
+              )
+              const plainBody = Number.isFinite(cssAt) ? body.slice(0, cssAt).trim() : body
               return (
                 <section key={i} id={`chapter-${i}`} className="scroll-mt-24">
                   <h2 className="mb-[10px] border-b border-[#d4d4d4] pb-2 text-[20px] font-semibold text-[var(--color-text-on-light)]">Chapter {i + 1}: {chapter.title}</h2>
                   {html ? (
                     <div className="lena-prose reader-prose" dangerouslySetInnerHTML={{ __html: html }} />
+                  ) : plainBody ? (
+                    <p className="whitespace-pre-line text-[15px] leading-[32px] text-[var(--color-text-on-light)]">{plainBody}</p>
                   ) : (
-                    <p className="whitespace-pre-line text-[15px] leading-[32px] text-[var(--color-text-on-light)]">{chapter.body}</p>
+                    <p className="text-[14px] italic text-[#5b6475]">Chapter text is being prepared.</p>
                   )}
                 </section>
               )

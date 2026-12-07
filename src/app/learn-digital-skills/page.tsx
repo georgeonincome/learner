@@ -18,7 +18,7 @@ const skills = [
     eyebrow: 'Content Creation',
     title: 'Content Creation',
     description: 'Learn how to build a social media following that trusts you and buys from you. Practical content ideas you can start using today — 300+ ideas ready to use.',
-    image: 'https://ezycourse.b-cdn.net/1887/cmuuwvrvg0sqw01z71ecca883.png',
+    image: '/media/cdn/a4385a6bda71.webp',
     ctas: [
       { label: 'Read Online Free', href: '/course-detail/social-media-content-creation-ebook-copy-1792214265244/49796', variant: 'primary' as const },
       { label: 'Listen Online Free', href: '/course-detail/audiobook-social-media-content-creation-copy-1792214327806/49797', variant: 'dark' as const },
@@ -28,7 +28,7 @@ const skills = [
     eyebrow: 'WhatsApp Marketing',
     title: 'WhatsApp Marketing',
     description: 'Turn WhatsApp into a sales tool for your business. Learn how to use status, broadcasts and catalogues to reach customers and close more sales.',
-    image: 'https://ezycourse.b-cdn.net/1887/cmuuxowwl153501z2b8amca7x.png',
+    image: '/media/cdn/3fdf5078e9f0.webp',
     ctas: [
       { label: 'Read Online Free', href: '/checkout?product_id=49798&product_type=course', variant: 'primary' as const },
       { label: 'Listen Online Free', href: '/checkout?product_id=49799&product_type=course', variant: 'dark' as const },
@@ -38,10 +38,10 @@ const skills = [
     eyebrow: 'Paid Ads',
     title: 'Paid Ads',
     description: 'Learn how to get new customers consistently and profitably with online ads, even on a small budget. A beginner-friendly step-by-step guide.',
-    image: 'https://ezycourse.b-cdn.net/1887/cmuuwyilp0ude01zd1j0iaoh9.png',
+    image: '/media/cdn/a4995d1ee362.webp',
     ctas: [
       { label: 'Read Online Free', href: '/checkout?product_id=49800&product_type=course', variant: 'primary' as const },
-      { label: 'Listen Online Free', href: '/checkout?product_id=49800&product_type=course', variant: 'dark' as const },
+      { label: 'Listen Online Free', href: '/checkout?product_id=49801&product_type=course', variant: 'dark' as const },
     ],
   },
 ]
@@ -51,7 +51,7 @@ const paths = [
     eyebrow: 'Start Here',
     title: 'Starting a business',
     description: 'If you are a complete beginner ready to learn how to start and grow a business, start here.',
-    image: 'https://ezycourse.b-cdn.net/1887/cmup8f3p708k501xqa1d00pf3.png',
+    image: '/media/cdn/e801279d1278.webp',
     ctas: [
       { label: 'Enroll for Free', href: '/course-detail/start-smallthink-big/49186', variant: 'primary' as const },
       { label: 'Learn with a coach · $250', href: '/learning-with-a-coach', variant: 'outline' as const },
@@ -61,7 +61,7 @@ const paths = [
     eyebrow: 'Build Digital Skills',
     title: 'Freelance, career or brand',
     description: 'Learn hands-on digital skills to start freelancing, grow your career, or build your brand.',
-    image: 'https://ezycourse.b-cdn.net/1887/cmup935550igq01y3efim4r9w.png',
+    image: '/media/cdn/3ece5ec930c0.webp',
     ctas: [
       { label: 'Enroll for Free', href: '/course-detail/content-creation-school-2026-copy-1790672869460/49068', variant: 'primary' as const },
       { label: 'Learn with a tutor · $75', href: '/payforcontentcreationschool', variant: 'outline' as const },
@@ -72,7 +72,7 @@ const paths = [
     eyebrow: 'Share Your Expertise',
     title: 'Teach, coach or build',
     description: 'Good at something? Learn to teach, coach, or build a business around your expertise.',
-    image: 'https://ezycourse.b-cdn.net/1887/cmup8my0f0d5f01y33jsthcj9.png',
+    image: '/media/cdn/94f6d815d63a.webp',
     ctas: [
       { label: 'Enroll for Free', href: '/checkout?product_id=49802&product_type=course', variant: 'primary' as const },
       { label: 'Learn with a coach · $250', href: '/learning-with-a-coach', variant: 'outline' as const },

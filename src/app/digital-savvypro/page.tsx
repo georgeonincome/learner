@@ -105,53 +105,53 @@ export default function Page() {
             <SiteRow className={"pb-7751ecde8c90456f9f1c1ab843c19013 row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-766e33f4b629403c878c03580d166d8e 4"}>
                 <SiteText html={"Zambia."} className={"pb-83cb080418f940d1864ac30a7b74a4e8"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmi8s98rn0383rw8z04bu9hhu.png"} alt={""} className={"pb-40502969d4df41c387cba32f327fa263 img-fluid"} />
+                <SiteImage src={"/media/cdn/9ade86cee499.webp"} alt={""} className={"pb-40502969d4df41c387cba32f327fa263 img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-e375d97c8cf243d4ae187d0f456a4bdd 4"}>
                 <SiteRichText html={"<p>Malawi</p>"} className={"pb-cf857391c130406bbb83ac12d3b0df43"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmi8s9t9g0392zi8zfy5cdu55.png"} alt={""} className={"pb-3de10edf8a634f3f80f8d53a67953f5c img-fluid"} />
+                <SiteImage src={"/media/cdn/48deb724e570.webp"} alt={""} className={"pb-3de10edf8a634f3f80f8d53a67953f5c img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-cb3bee7c419a49dfaf3337ec2f9063da 4"}>
                 <SiteRichText html={"<p>Netherlands</p>"} className={"pb-4234885535354d6597623ae49decd3ec"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmi8t48al03wqsz8z5lo7b0yi.png"} alt={""} className={"pb-2e36b04ddb8e4fce802b9a06a2796ab2 img-fluid"} />
+                <SiteImage src={"/media/cdn/855ae77ce8b5.webp"} alt={""} className={"pb-2e36b04ddb8e4fce802b9a06a2796ab2 img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-4bb9e46b56174224aad20e679a11ad9d 4"}>
                 <SiteRichText html={"<p>Ghana</p>"} className={"pb-b91365bc86e24b2db1f47326c622ab43"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmi8t4xit03zdvy8z8blx6gfp.png"} alt={""} className={"pb-2dd80b452c6648b0bd78bc28dbb48acb img-fluid"} />
+                <SiteImage src={"/media/cdn/5d3c8aee278a.webp"} alt={""} className={"pb-2dd80b452c6648b0bd78bc28dbb48acb img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-100e27c53b794bbe88c8741a038d7007 4"}>
                 <SiteRichText html={"<p>Nigeria</p>"} className={"pb-f9fe778bc9bd4a0fa685b9d8a89f7f8e"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmi8t5mfk03wruv9n1m58h0h3.png"} alt={""} className={"pb-57f876110d624869b8c2e6af5e6cc88d img-fluid"} />
+                <SiteImage src={"/media/cdn/60c42006bcd2.webp"} alt={""} className={"pb-57f876110d624869b8c2e6af5e6cc88d img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-46d48aa0621a4ac3973be3edba5dead7 4"}>
                 <SiteRichText html={"<p>Botswana</p>"} className={"pb-641ddf0022de4b1d8cc646d62ed78d38"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmi8tqktl047r1t9ng80gcmtr.png"} alt={""} className={"pb-bf822dcee0e54bf397931cc6d0684391 img-fluid"} />
+                <SiteImage src={"/media/cdn/13828cb7eb82.webp"} alt={""} className={"pb-bf822dcee0e54bf397931cc6d0684391 img-fluid"} />
               </SiteCol>
             </SiteRow>
             <SiteRow className={"pb-0e700f2558a2487497c30a60ed5a5ef2 row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-c9e83d79e2df4cb7949ebea1df5760ef 2"}>
                 <SiteRichText html={"<p>The United Kingdom</p>"} className={"pb-dcb66f198c4d4803a776fbf707960b82"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmiaie0d00gnctq9n63r306i6.png"} alt={""} className={"pb-091a0080c45b42c9942bdb37d6218c84 img-fluid"} />
+                <SiteImage src={"/media/cdn/b36935172a50.webp"} alt={""} className={"pb-091a0080c45b42c9942bdb37d6218c84 img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-231cec4a92c745328129cbc59a5e0a6f 2"}>
                 <SiteRichText html={"<p>Cameroon</p>"} className={"pb-34dc4edad4084cc2bd69b76ad11693e6"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmiaowrry0lu7te9n3zvrdtw7.png"} alt={""} className={"pb-a62571b327494284b11e1aeba6df966a img-fluid"} />
+                <SiteImage src={"/media/cdn/69f8be6a26ee.webp"} alt={""} className={"pb-a62571b327494284b11e1aeba6df966a img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-74575a3053a543b1b3aff3a641747c35 2"}>
                 <SiteRichText html={"<p>Kenya</p>"} className={"pb-2c08b64817904ff0b8fd94378b5109a7"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmiajukmy0i1sig8zd2uz9ucn.png"} alt={""} className={"pb-04190ec351fe45d5ad4e161de70f4b57 img-fluid"} />
+                <SiteImage src={"/media/cdn/f16de6b75377.webp"} alt={""} className={"pb-04190ec351fe45d5ad4e161de70f4b57 img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-c6d7606cf66b41c3b7c6906d8c7331aa 2"}>
                 <SiteRichText html={"<p>USA</p>"} className={"pb-e5b9ef828ee4415abd059ede09e8a57d"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmiaj6d9y0hmdec8ze31c6uuq.png"} alt={""} className={"pb-9fb62389a8064e00bae0a7fefdb72074 img-fluid"} />
+                <SiteImage src={"/media/cdn/f30cac65e86a.webp"} alt={""} className={"pb-9fb62389a8064e00bae0a7fefdb72074 img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-770f54d3b47f402f8077c61906985056 2"}>
                 <SiteRichText html={"<p><strong>Côte d'Ivoire</strong></p>"} className={"pb-56e6499ceade4d5face2a82b521d889f"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmiaktvd20iu9bu8zb58dbiq3.png"} alt={""} className={"pb-4ac74a9839c54d7680487d77e0b9074e img-fluid"} />
+                <SiteImage src={"/media/cdn/d2ddd864bf21.webp"} alt={""} className={"pb-4ac74a9839c54d7680487d77e0b9074e img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-4aec73bbd7aa461ba401a5b3cfcb38b9 2"}>
                 <SiteRichText html={"<p>Australia </p>"} className={"pb-4660b9b2278a4986abfe7e4667ee9808"} />
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmiaiekqc0gvnir8z9z8qgrdv.png"} alt={""} className={"pb-ca6424a1c6f84af18192986df02258b5 img-fluid"} />
+                <SiteImage src={"/media/cdn/0415b47a61ec.webp"} alt={""} className={"pb-ca6424a1c6f84af18192986df02258b5 img-fluid"} />
               </SiteCol>
             </SiteRow>
           </SiteCol>
@@ -198,7 +198,7 @@ export default function Page() {
           <SiteCol className={"pb-87c18170f1454b9491dfb71a5a198003 6"}>
             <SiteRow className={"pb-738ea4f2dada4898a1bbfc3e41ed48a2 row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-53896a70658941f6b5ac1dcbd655efd5 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmln6uavtvz63jd8z9s629hyl.jpeg"} alt={""} className={"pb-cf425eab29954230b3db30af9c6b81cf img-fluid"} />
+                <SiteImage src={"/media/cdn/5fd92ab13dc7.webp"} alt={""} className={"pb-cf425eab29954230b3db30af9c6b81cf img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-281d6e57049e49919351eb0cfc484300 6"}>
                 <SiteRichText html={"<p><br /><br /><strong><em>Ken Gunsalu </em>did this.</strong> He's a nutritionist and agribusiness expert in MALAWI. His business is called NITRICARE. Now he designs his own product packaging and stopped paying designer fees.</p>"} className={"pb-8f2963e4360a4a0689edc0cd0d139569"} />
@@ -208,7 +208,7 @@ export default function Page() {
           <SiteCol className={"pb-31a62a3526db4a1581bf945107a1ac79 auto"}>
             <SiteRow className={"pb-942e43df06374203bd771666b2a27454 row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-0a71033f6bb4451182bd0d5310a15424 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmln72kq7w18rjd8z0ht9bmwn.jpg"} alt={""} className={"pb-3254582ac2aa423486f33d29d5c094fb img-fluid"} />
+                <SiteImage src={"/media/cdn/abff643d91c6.webp"} alt={""} className={"pb-3254582ac2aa423486f33d29d5c094fb img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-7a0fe9acb0ad41298de72b66122bfa16 6"}>
                 <SiteRichText html={"<p><br /><br /><strong>Salome Mbai did this.</strong> A seasoned teacher and cake baker. Now she has a mini website, Google Business Profile, and a WhatsApp group full of customers.</p>"} className={"pb-0045acb2e12b4a929723b2539797708f"} />
@@ -235,7 +235,7 @@ export default function Page() {
           <SiteCol className={"pb-0348ed686e3d401ebcbd3d2560bababa 6"}>
             <SiteRow className={"pb-500ecc2f3a94474f95e3cb2366a2743c row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-6ba52c0b9db34775b756b6bc82d089bc 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmln7uyw1weokjd8z1i235z60.jpg"} alt={""} className={"pb-e4aaac369c164ed4bc760415ce82b42e img-fluid"} />
+                <SiteImage src={"/media/cdn/af4f4f5d1e8a.webp"} alt={""} className={"pb-e4aaac369c164ed4bc760415ce82b42e img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-2cd456fafe2241a089c274b22caa6ffb 6"}>
                 <SiteRichText html={"<p><br /><strong>Susan Mwenda</strong><br /><strong>I did this.</strong> I built a 6-figure business from my home office — with my kids climbing on me. I've been a solo parent for 6 years while building SavvyPro, training 3,860+ students, and creating Content Creation School.</p><p><strong>If I can do it from this desk, you can too.</strong></p><p>CCS gives you the skills to earn from home — on your phone, in the gaps between everything else you're doing.  </p>"} className={"pb-1aad288117d34b12bc50888726acfd91"} />
@@ -245,7 +245,7 @@ export default function Page() {
           <SiteCol className={"pb-f3626f4d1f9b43e59394503b6ae957e7 6"}>
             <SiteRow className={"pb-d15283a95959470f88a0069e896bc739 row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-77c6fcb8c1724292a980e42d2567cd1f 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmln7viuw0dbp409nbaou2qtr.jpg"} alt={""} className={"pb-6ee764bbb8b04252acd078b1ef6e73fd img-fluid"} />
+                <SiteImage src={"/media/cdn/739581763705.webp"} alt={""} className={"pb-6ee764bbb8b04252acd078b1ef6e73fd img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-1a806c1b08114417909373e79bd256b1 6"}>
                 <SiteRichText html={"<p><br /><strong>Emma Katuka did this.</strong> She started a freelancing side hustle through CCS and is now turning it into a full career. She's one of our star students — We even refer clients to her now.</p>"} className={"pb-414f34b988a24f99a4ec89aeffaf8ad9"} />
@@ -272,7 +272,7 @@ export default function Page() {
           <SiteCol className={"pb-498ae69b7d98440792dc7067d93f36b1 6"}>
             <SiteRow className={"pb-38013a9fc8ef46b5a94053af708ec301 row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-4af8c4d453f648afa81113a7aa809e08 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmln8azh3wjukjd8z63eja0ks.jpg"} alt={""} className={"pb-71fc44673e434d4b83138ab4ac4ab2f2 img-fluid"} />
+                <SiteImage src={"/media/cdn/9d41af8302a3.webp"} alt={""} className={"pb-71fc44673e434d4b83138ab4ac4ab2f2 img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-11c60323c1b841a7b29c2a45478ae0fd 6"}>
                 <SiteRichText html={"<p><br /><br /><strong>Timothy Choongo did this.</strong> A teacher and Education Standards Officer. He started using AI in his daily work — and grew his Facebook from 4,000 to 6,000 followers in the process</p>"} className={"pb-bd37dcaaaa434741addbd2327e06aa54"} />
@@ -282,7 +282,7 @@ export default function Page() {
           <SiteCol className={"pb-96bf9dd4b962490d846216a376f09cbf 6"}>
             <SiteRow className={"pb-53a60180ad2842daa71da18f378dc842 row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-6ecf5b9f463b428f82b60485e03a80ae 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmln8kdwc0ixk4b9n8tvcd2e4.png"} alt={""} className={"pb-15f5c9b37d7a48d9983bde88616fab76 img-fluid"} />
+                <SiteImage src={"/media/cdn/961f5734dba5.webp"} alt={""} className={"pb-15f5c9b37d7a48d9983bde88616fab76 img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-c5be31f552bb4f78aa644b2a4639f942 6"}>
                 <SiteRichText html={"<p><br /><br /><strong>Suwilanji Phiri did this.</strong>A clinician in the civil service. She learned digital skills.<br />Started managing social media on the side. And landed international clients. She didn’t start as a “social media manager.”</p><p>She built the skill. Then the opportunity followed.</p>"} className={"pb-e26916316c094853a8244cb0a83d465b"} />
@@ -316,7 +316,7 @@ export default function Page() {
           <SiteCol className={"pb-60e98d10850848e8b410cdedbc7c5a28 6"}>
             <SiteRow className={"pb-6501130b7de94b8bb2cbc20d9cb6477b row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-60cc8bfbb3ea419999c822014fb52f80 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmln98pv7yfq6l58z5yvd9hqu.jpeg"} alt={""} className={"pb-658af2ac14014e808415c2c7adbbb2fa img-fluid"} />
+                <SiteImage src={"/media/cdn/ee8fffc4cd60.webp"} alt={""} className={"pb-658af2ac14014e808415c2c7adbbb2fa img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-fd7105e1f4604afc86fb8abad2ca7d52 6"}>
                 <SiteRichText html={"<p><br /><strong>This is what Wyonna did.</strong> A cosmetic scientist and CEO in Zimbabwe.</p><p>She strengthened her online presence — and now helps other small businesses improve theirs.</p><p>She didn’t just post more.</p><p>She positioned herself better.</p>"} className={"pb-67c00ee5ec17420b8d1a0b7f4b8e93dc"} />
@@ -326,7 +326,7 @@ export default function Page() {
           <SiteCol className={"pb-913a15b28af6449c949a3b2ba539b081 6"}>
             <SiteRow className={"pb-6dc4257af57543e6bcf3c39aafb7ab4a row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-8fbaeb59018249fbb46b36c63ca06688 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmln8uhglwreqjd8zfpy529ai.jpg"} alt={""} className={"pb-cd737bab3b0045919c39142a177534bf img-fluid"} />
+                <SiteImage src={"/media/cdn/82e9268efb0d.webp"} alt={""} className={"pb-cd737bab3b0045919c39142a177534bf img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-35ffcb1319d248d6bf8cfb2ee7baa9d8 6"}>
                 <SiteRichText html={"<p><br /><strong>This is what Marian Alexander Shevtsov did.</strong> An economist and parenting coach.</p><p>She used digital skills to build the foundation of her coaching business. Clearer branding.<br />Better content. Stronger presence.</p><p></p>"} className={"pb-70557d56fb1e40729d8f11259246efb9"} />
@@ -456,10 +456,10 @@ export default function Page() {
       <SiteContainer className={"pb-39b4bcaad10d4e1895257a9b7fbbf368 container container"}>
         <SiteRow className={"pb-aab1f587c04642aea175474197e47c6c row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-805c292987264aa4931f99f03ce1c470 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fb18yz0801kl9ncfk9ao7c.png"} alt={""} className={"pb-600c088d17914a7a8c19e792c8df6a11 img-fluid"} />
+            <SiteImage src={"/media/cdn/975846ad855b.webp"} alt={""} className={"pb-600c088d17914a7a8c19e792c8df6a11 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-3fdf7d5288dd4f8b9bb9d693f2d90e3b 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fayfbt0706dd8zgeqv9365.png"} alt={""} className={"pb-a9529065ebde45a7a1ec4bdeca3ac5bc img-fluid"} />
+            <SiteImage src={"/media/cdn/88fc474baf82.webp"} alt={""} className={"pb-a9529065ebde45a7a1ec4bdeca3ac5bc img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -474,7 +474,7 @@ export default function Page() {
       <SiteContainer className={"pb-bce737a4146e4f2ba3c210b54cc4b7f6 container container"}>
         <SiteRow className={"pb-cbaf86709f9a4a60b1654519f9030226 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-0e4b841a61d74ec78f945ee13d727175 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4pc15ko00cjgv8zhtsialpq.png"} alt={""} className={"pb-c0bba1df36414be299aace468c7366ff img-fluid"} />
+            <SiteImage src={"/media/cdn/cf06d7ec4189.webp"} alt={""} className={"pb-c0bba1df36414be299aace468c7366ff img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -501,7 +501,7 @@ export default function Page() {
       <SiteContainer className={"pb-c00f1e476dc145d2886c89962640fb71 container container"}>
         <SiteRow className={"pb-018e4bf211154cea950753b164bfa2c7 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-a417247154b14ec1b01bc17e23450398 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm8bi39di05qwiw9n5ad89dn1.png"} alt={""} className={"pb-abff9ee8480a4fe685ef38aad1e03745 img-fluid"} href={"/digital-skills-class"} />
+            <SiteImage src={"/media/cdn/0cd9c4d451fa.webp"} alt={""} className={"pb-abff9ee8480a4fe685ef38aad1e03745 img-fluid"} href={"/digital-skills-class"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -521,7 +521,7 @@ export default function Page() {
       <SiteContainer className={"pb-9edb28c8a1f44e47aa3e4f316fca38b0 container container"}>
         <SiteRow className={"pb-10fce30ee6c841109425b4b84ea1b7d3 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-e2d98125546646f5a9eadda82a48fca8 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4p7hg3d000prs9n7kcj6xfw.png"} alt={""} className={"pb-ef53e1db44834b3eb6e2196aaeda998e img-fluid"} />
+            <SiteImage src={"/media/cdn/a43df712cdb8.webp"} alt={""} className={"pb-ef53e1db44834b3eb6e2196aaeda998e img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -530,7 +530,7 @@ export default function Page() {
       <SiteContainer className={"pb-0acbebf4c0214d9ca8c4afddec57ed9f container container"}>
         <SiteRow className={"pb-fa5ec8c9eb254e6c9e00d7c040a2d9c9 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-cc9b33ee4af2406dbc126476070b4a1f 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4pbvear009zj78zdvmt5v1x.png"} alt={""} className={"pb-4f2f12d2b6d24de39cf089f426155fbb img-fluid"} href={"/savvypro-mobile-apps"} />
+            <SiteImage src={"/media/cdn/0b46d4678ec8.webp"} alt={""} className={"pb-4f2f12d2b6d24de39cf089f426155fbb img-fluid"} href={"/savvypro-mobile-apps"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>

@@ -16,7 +16,7 @@ const whatsapp = 'https://wa.me/260777228827'
 const contents = [
   {
     title: 'Freelancing — from basics to well-paid',
-    image: 'https://f.ezycourse.net/1887/cm4phoavg001rem8zfpx78ded.png',
+    image: '/media/cdn/a42c3e75b67a.webp',
     groups: [
       { heading: 'Section 1 · Beginner Basics', items: ['Chapter 1: Do You Have What It Takes?', 'Chapter 2: Must-Have Knowledge To Make You Stand Out'] },
       { heading: 'Section 2 · Time To Get Your First Client', items: ['Chapter 5: How to Get Your First Client'] },
@@ -26,7 +26,7 @@ const contents = [
   },
   {
     title: 'Content Creation',
-    image: 'https://f.ezycourse.net/1887/cm4pl97xa00sb789n2g6bhogh.jpg',
+    image: '/media/cdn/341d742294a1.webp',
     groups: [
       { heading: 'Foundations', items: ['Introduction', 'Chapter 1: How Many Followers Do You Need?', 'Chapter 2: Why Should They Follow You?', 'Chapter 3: A Powerful Weapon Used by All Great Content Creators'] },
       { heading: 'The Content Pillars', items: ['Chapter 4: Expert Content Pillar', 'Chapter 5: Engagement Content Pillar', 'Chapter 6: Bonding Content Pillar', 'Chapter 7: Uplifting Content Pillar', 'Chapter 8: Sales Content'] },
@@ -35,7 +35,7 @@ const contents = [
   },
   {
     title: 'WhatsApp Marketing',
-    image: 'https://f.ezycourse.net/1887/cm4pgxltc02tejs9nf0sk6asn.png',
+    image: '/media/cdn/47ac429168d2.webp',
     groups: [
       { heading: 'The essentials', items: ['Introduction', 'Chapter 1: A Brief History', 'Chapter 2: Some Statistics', 'Chapter 3: Challenges of WhatsApp', 'Chapter 4: WhatsApp Business Features'] },
       { heading: 'Scale & automation', items: ['Chapter 5: How to Send One Message to Ten Thousand Customers', 'Chapter 6: Five Ways to Share Your WhatsApp Inbox', 'Chapter 7: WhatsApp Business Platform and API', 'Chapter 8: Why and How We Use The WhatsApp Business API', 'Chapter 9: How To Get The Official WhatsApp API', 'Chapter 10: Seven WhatsApp Automations You Can Use'] },
@@ -58,7 +58,7 @@ export default function Page() {
         eyebrow="Freelancer Bundle"
         title={<>Become a <span className="text-[#00a3ff]">Social Media Manager</span><span className="text-[#ff007a]">.</span></>}
         description="A beginner-friendly set of books to help you learn the skill of social media in order to become a freelancer or to learn the skills for employment. Use the skills in your own business, a client’s business or at your place of work."
-        image="https://f.ezycourse.net/1887/cm4qr0b3a0n0ywd8z4e8d3dag.png"
+        image="/media/cdn/ad1bf44d4c78.webp"
         imageAlt="Freelancer Bundle"
         ctas={[
           { label: 'Buy The Bundle', href: buy, variant: 'pink' },
@@ -72,7 +72,7 @@ export default function Page() {
           <p>It is a beginner-friendly set of books to help someone who wants to learn the skill of social media in order to become a freelancer or to learn the skills for employment.</p>
           <p>You can use the skills in your own business, a client’s business or at your place of work.</p>
         </div>
-        <div className="mt-10"><LandingImage src="https://f.ezycourse.net/1887/cm4pfadqf01vnk39nf87s3go5.png" alt="Inside the bundle" /></div>
+        <div className="mt-10"><LandingImage src="/media/cdn/c36417aee467.webp" alt="Inside the bundle" /></div>
       </LandingSection>
 
       <LandingSection>
@@ -93,12 +93,12 @@ export default function Page() {
 
       <LandingSection tone="gray">
         <SectionIntro eyebrow="Your trainer" title="I teach and have written over 12 published books" center />
-        <div className="mx-auto max-w-3xl"><LandingImage src="https://f.ezycourse.net/1887/cm4p4nu6o0b2v8v8zemwe6n37.png" alt="Published books" /></div>
+        <div className="mx-auto max-w-3xl"><LandingImage src="/media/cdn/bba7f3e8fe2f.webp" alt="Published books" /></div>
       </LandingSection>
 
       <LandingSection>
         <SectionIntro eyebrow="Access" title="Where will you access the books?" description="Our learning system." center />
-        <div className="mx-auto max-w-3xl"><LandingImage src="https://f.ezycourse.net/1887/cm4p7hg3d000prs9n7kcj6xfw.png" alt="Access books on any device" /></div>
+        <div className="mx-auto max-w-3xl"><LandingImage src="/media/cdn/a43df712cdb8.webp" alt="Access books on any device" /></div>
         <div className="mt-12">
           <SectionIntro eyebrow="Keep learning" title="Explore the catalogue" description="Browse the other courses and books available on SavvyPro." center />
           <CatalogGrid kind="book" pageSize={6} />

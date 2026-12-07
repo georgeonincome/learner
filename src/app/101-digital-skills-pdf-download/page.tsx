@@ -42,7 +42,7 @@ export default function Page() {
                       <SiteText html={"\"In a digital world, you don't need permission to succeed — you just need skills and a strategy\"."} className={"pb-9bbb8a1365594b57be816642f41e3f07"} />
                       <SiteBox className={"pb-254275e7fa02410d947020d8861abd8e"}>
                         <SiteBox className={"pb-1b73fcb2479249baa1143ce1d4b84d22"}>
-                          <SiteImage src={"https://f.ezycourse.net/1887/cm9f7pp5y016f6s9n20x03lkm.jpg"} alt={""} className={"pb-40642dac9a794134989651afea01ad8f img-fuid"} />
+                          <SiteImage src={"/media/cdn/53938ecf9764.webp"} alt={""} className={"pb-40642dac9a794134989651afea01ad8f img-fuid"} />
                         </SiteBox>
                         <SiteBox className={"pb-785f8d717cf94019b6b7ebe0df646c17"}>
                             <SiteHeading as={"h3"} html={"Susan Mwenda-Mulongoti"} className={"pb-a40532d3fa154029ae5e139b392a4a23 heading_test"} />
@@ -54,7 +54,7 @@ export default function Page() {
                 </SiteCol>
                 <SiteCol className={"pb-a900eb6b33b44fc6ada6208f3d7e968d 12"}>
                   <SiteBox className={"pb-d9150b48dccc4e859ac9431f82dbc6db"}>
-                    <SiteImage src={"https://f.ezycourse.net/1887/cmaruht0q04oqq19n88gx01mh.png"} alt={""} className={"pb-294543840a04403ba877358745351c5a img-fuid"} />
+                    <SiteImage src={"/media/cdn/dffd5b66d9d9.webp"} alt={""} className={"pb-294543840a04403ba877358745351c5a img-fuid"} />
                   </SiteBox>
                 </SiteCol>
               </SiteRow>

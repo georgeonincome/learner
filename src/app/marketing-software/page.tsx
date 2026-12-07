@@ -31,7 +31,7 @@ export default function Page() {
       <SiteContainer className={"pb-b9618b9dbe2d4bf09a414e0a8c8e0c39 container container"}>
         <SiteRow className={"pb-150f9306bc5c4e3f8d695866b5765339 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-9abe87074bb4437e8fa40391b3dba296 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm39pjcco07knzh9n5rgtf0b6.png"} alt={""} className={"pb-1d3e8a3f171142b3ac992e50bba9779e img-fluid"} />
+            <SiteImage src={"/media/cdn/b2531892a2a0.webp"} alt={""} className={"pb-1d3e8a3f171142b3ac992e50bba9779e img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-246bbdf401044854885643eea500846a 6"}>
               <SiteHeading as={"h1"} html={"Buy the Book"} className={"pb-8ca9f2c718fb4c9e9de9717b4ec4d1da heading_test"} />

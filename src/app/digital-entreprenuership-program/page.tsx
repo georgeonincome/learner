@@ -31,7 +31,7 @@ export default function Page() {
             <SiteBox className={"pb-4fbce8e2b841406ca45831af2abd7a58"}>
             </SiteBox>
               <SiteHeading as={"h1"} html={""} className={"pb-d37276aeb3804cefa1d8eda61d880c04 heading_test"} />
-            <SiteImage src={"https://letcheck.b-cdn.net/1887/clneb651y02ox869na44121t2.jpg"} alt={""} className={"pb-02d2f7c0b257495981d40add98831116 img-fluid"} />
+            <SiteImage src={"/media/cdn/90a13acbb43a.webp"} alt={""} className={"pb-02d2f7c0b257495981d40add98831116 img-fluid"} />
             <SiteContainer className={"pb-ce09d680eb734b56a384a72794d0cde3 container container"}>
               <SiteText html={""} className={"pb-163e79041a5842bb9572731575f9c3f4"} />
             </SiteContainer>

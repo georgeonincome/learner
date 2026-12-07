@@ -32,7 +32,7 @@ export default function Page() {
                 <SiteCol className={"pb-304d34e691d84f48a3eec196aeee2e06 12"}>
                   <SiteBox className={"pb-86d1e775ffb843768b181ec8fee8d30d"}>
                     <SiteBox className={"pb-0ef7a7cbf5cc4bccb2bfd7e9f154719f"}>
-                      <SiteImage src={"https://f.ezycourse.net/1887/cmadfn5lu01r35x9nefd5f8mc.png"} alt={""} className={"pb-321fbaf26e2b4927be242b1ec9cf532c img-fuid"} />
+                      <SiteImage src={"/media/cdn/e3dd99a65aef.webp"} alt={""} className={"pb-321fbaf26e2b4927be242b1ec9cf532c img-fuid"} />
                     </SiteBox>
                     <SiteBox className={"pb-1029af4ff533441e93398aa3830b77cf"}>
                       <SiteBox className={"pb-4a41b958804147a89fd4c66682d97f6f"}>
@@ -61,7 +61,7 @@ export default function Page() {
                 <SiteCol className={"pb-9dcc322e34274476a108d0db3e2dec36 12"}>
                   <SiteBox className={"pb-5bf5487da8ed445b977846880968d715"}>
                     <SiteBox className={"pb-df317d6d0dc94b84be59fd76e1390b3a"}>
-                      <SiteImage src={"https://letcheck.b-cdn.net/1887/expert-business-webinar-1724219039944.png"} alt={""} className={"pb-3f700d3b2c064172ad323217c3a0210c img-fuid"} />
+                      <SiteImage src={"/media/cdn/daf0debb6087.webp"} alt={""} className={"pb-3f700d3b2c064172ad323217c3a0210c img-fuid"} />
                     </SiteBox>
                     <SiteBox className={"pb-a717ff1eaf5c4b1aa853d000e83bdd6b"}>
                       <SiteBox className={"pb-b51d04cee2f045248099729f4e95358e"}>
@@ -90,7 +90,7 @@ export default function Page() {
                 <SiteCol className={"pb-440cf7e4396444d690dea166b95501eb 12"}>
                   <SiteBox className={"pb-ec1259e46b044023b602aab09461d9e2"}>
                     <SiteBox className={"pb-55d85fed1a1444e69608cf70eb4ee073"}>
-                      <SiteImage src={"https://letcheck.b-cdn.net/1/cld06zijj008ve51zhrav7fvn.jpg"} alt={""} className={"pb-10a457583c7444a7b16f08540223659b img-fuid"} />
+                      <SiteImage src={"/media/cdn/a573458be73e.webp"} alt={""} className={"pb-10a457583c7444a7b16f08540223659b img-fuid"} />
                     </SiteBox>
                     <SiteBox className={"pb-62c62d3e91c9413689278056a7587230"}>
                       <SiteBox className={"pb-e46b140c1e4e46008df797ce889d1b5b"}>
@@ -127,7 +127,7 @@ export default function Page() {
         <SiteRow className={"pb-216a094168bc41e8b94d73d47b8f0ac5 row"} horizontal={"start"} vertical={"center"}>
           <SiteCol className={"pb-a4362313f9154dea91e398653b085a98 12"}>
             <SiteBox className={"pb-f2803e3d2271487a9998f1bfebeb1f1a"}>
-              <SiteImage src={"https://letcheck.b-cdn.net/1887/clslfjiif00db949n3xvu9g0b.png"} alt={""} className={"pb-07465f4c8cf84df89c9e1345d1e7d5de img-fluid"} />
+              <SiteImage src={"/media/cdn/d5baceff9379.webp"} alt={""} className={"pb-07465f4c8cf84df89c9e1345d1e7d5de img-fluid"} />
             </SiteBox>
           </SiteCol>
           <SiteCol className={"pb-d5c41d6bf59e46c7bbe5f7b11aa331fa 12"}>
@@ -184,7 +184,7 @@ export default function Page() {
           <SiteCol className={"pb-ed9955be0bad47bfb84b175ca469df65 4"}>
             <SiteBox className={"pb-d7666945b6db46c59ce25efbd238a513"}>
               <SiteBox className={"pb-96a5a05f4ac443f9a5e6d8d146505653"}>
-                <SiteImage src={"https://letcheck.b-cdn.net/1/clc1wkb3n00d7651zaynkewyd.jpg"} alt={""} className={"pb-ea0463e8ef3a4cf689a619af4f53293c img-fuid"} />
+                <SiteImage src={"/media/cdn/fb2218b04405.webp"} alt={""} className={"pb-ea0463e8ef3a4cf689a619af4f53293c img-fuid"} />
               </SiteBox>
               <SiteBox className={"pb-61544631941b49cab094b9dffb08a892"}>
                 <SiteText html={"How to get start monetize passion, knowledge and skill"} className={"pb-402ab40a264646aca2c7ae61507e19a0"} />
@@ -234,13 +234,13 @@ export default function Page() {
               <SiteCol className={"pb-9d34eb0444f84ac1b06789d69586398d 12"}>
                 <SiteBox className={"pb-494bf6ae2b2146df968cca885f602905"}>
                   <SiteBox className={"pb-ac637c0fd5674a0ba1cd8dfa69e630bc"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/clslh309600l61w9n5wfv7ip6.jpg"} alt={""} className={"pb-60f2f970122e4f869a025e0bea1cab5a img-fuid"} />
+                    <SiteImage src={"/media/cdn/3f5268d7ec77.webp"} alt={""} className={"pb-60f2f970122e4f869a025e0bea1cab5a img-fuid"} />
                   </SiteBox>
                   <SiteBox className={"pb-35cb8e18e7c6425cb224c82cef172721"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1/clcprqwyd00aoxv1z52o868rr.png"} alt={""} className={"pb-7dadd95183fc4385a362259d7133c8c9 img-fuid"} />
+                    <SiteImage src={"/media/cdn/ade2466729f3.webp"} alt={""} className={"pb-7dadd95183fc4385a362259d7133c8c9 img-fuid"} />
                   </SiteBox>
                   <SiteBox className={"pb-28cd5fdf1cdf4d28a452a1fd872cef18"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1/clcn4wudt0048x21z8tjq0az6.png"} alt={""} className={"pb-4eaf83762b614c8aa9c0b45daee7519d img-fuid"} />
+                    <SiteImage src={"/media/cdn/0c8ac71788e1.webp"} alt={""} className={"pb-4eaf83762b614c8aa9c0b45daee7519d img-fuid"} />
                   </SiteBox>
                 </SiteBox>
               </SiteCol>
@@ -333,10 +333,10 @@ export default function Page() {
       <SiteContainer className={"pb-67d561d85d48452ab2189e4289a917a8 container container"}>
         <SiteRow className={"pb-0076feeb8bb6475c917b1f052c6007e0 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-d7e20abb623b482e8e3d8ab68d12fd42 6"}>
-            <SiteImage src={"https://letcheck.b-cdn.net/1887/clnldkt3p02lp3e9n9tmh6a7i.png"} alt={""} className={"pb-94ce107f0ff0417fa14e9dc2d8d67847 img-fluid"} />
+            <SiteImage src={"/media/cdn/00d02d067a21.webp"} alt={""} className={"pb-94ce107f0ff0417fa14e9dc2d8d67847 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-57d8d4a773734857a4053b3ee12cb793 6"}>
-            <SiteImage src={"https://letcheck.b-cdn.net/1887/clnldmgd602ma4u9nhesi6xs7.png"} alt={""} className={"pb-76806955cf3c4db2bb356c4f8bd4c303 img-fluid"} />
+            <SiteImage src={"/media/cdn/69086aa49f21.webp"} alt={""} className={"pb-76806955cf3c4db2bb356c4f8bd4c303 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -370,7 +370,7 @@ export default function Page() {
           <SiteCol className={"pb-e67c79419e1e481496c1d74c85d94147 12"}>
             <SiteBox className={"pb-960445ce617f4d3caa79c351d297ba1c"}>
               <SiteBox className={"pb-8e02cc27e68343f4952b77a4484f0ba6"}>
-                <SiteImage src={"https://letcheck.b-cdn.net/1887/clneb651y02ox869na44121t2.jpg"} alt={""} className={"pb-507c362c827b4d2498807fe98c1aa3b2 img-fuid"} />
+                <SiteImage src={"/media/cdn/90a13acbb43a.webp"} alt={""} className={"pb-507c362c827b4d2498807fe98c1aa3b2 img-fuid"} />
               </SiteBox>
             </SiteBox>
           </SiteCol>

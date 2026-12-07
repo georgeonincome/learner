@@ -31,30 +31,30 @@ export default function Page() {
           <SiteCol className={"pb-39ad45ba7164439e8348fcf6a1176ab1 auto"}>
             <SiteRow className={"pb-035842359f51414b9355ef6ca8a1f21b row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-d2a882cd24094782ad1ec76cbfcf336d 3"}>
-                <SiteImage src={"https://letcheck.b-cdn.net/1887/clsy9xojk05pqux8zajfd3hdp.png"} alt={""} className={"pb-194b5d9385484160ad0c21f8999b4b53 img-fluid"} href={"#ea024de2-aa2a-4c4d-8cec-d2cab3c3e752"} />
+                <SiteImage src={"/media/cdn/13cb6fa1b625.webp"} alt={""} className={"pb-194b5d9385484160ad0c21f8999b4b53 img-fluid"} href={"#ea024de2-aa2a-4c4d-8cec-d2cab3c3e752"} />
               </SiteCol>
               <SiteCol className={"pb-e6971adc0e3840caaaeb44f4cefaf4de 3"}>
-                <SiteImage src={"https://letcheck.b-cdn.net/1887/clsy9yuii063fkn9n24eo1x06.png"} alt={""} className={"pb-b91ff6d0158c4593b4fef75d245ff539 img-fluid"} href={"#c1a7e165-f6d8-4256-bab9-4f13cf4e3788"} />
+                <SiteImage src={"/media/cdn/1b0d9e10aa1d.webp"} alt={""} className={"pb-b91ff6d0158c4593b4fef75d245ff539 img-fluid"} href={"#c1a7e165-f6d8-4256-bab9-4f13cf4e3788"} />
               </SiteCol>
               <SiteCol className={"pb-999e5e03b29843afa74486dcb24b2e3c 3"}>
-                <SiteImage src={"https://letcheck.b-cdn.net/1887/clsya1z4y05xejk9ncrf66ouw.png"} alt={""} className={"pb-de0a60cfb6404d8b8f5b5a059e884ba6 img-fluid"} href={"#12226996-b1bc-4e23-935b-095b4804ea0e"} />
+                <SiteImage src={"/media/cdn/ecc4044c7e01.webp"} alt={""} className={"pb-de0a60cfb6404d8b8f5b5a059e884ba6 img-fluid"} href={"#12226996-b1bc-4e23-935b-095b4804ea0e"} />
               </SiteCol>
               <SiteCol className={"pb-b88a5dad33354a52a86dc509cb3f7c5e 3"}>
-                <SiteImage src={"https://letcheck.b-cdn.net/1887/clsyarwxh05nrrh8z9qjcg44m.png"} alt={""} className={"pb-d3c618e8cc1d48f4a51e146c2b98403d img-fluid"} href={"#cc07645a-c5a2-4d6b-aab5-f61d8d3c611d"} />
+                <SiteImage src={"/media/cdn/8547fd743aa8.webp"} alt={""} className={"pb-d3c618e8cc1d48f4a51e146c2b98403d img-fluid"} href={"#cc07645a-c5a2-4d6b-aab5-f61d8d3c611d"} />
               </SiteCol>
             </SiteRow>
             <SiteRow className={"pb-78307a7e2fc348fc866dadfbd70fcfaa row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-9f6cb2af6eee4294a8dacac552e6bdb4 3"}>
-                <SiteImage src={"https://letcheck.b-cdn.net/1887/clsyfg58s06nope8z5ity2v15.png"} alt={""} className={"pb-90aa630144a246a286d1ba18fb83933e img-fluid"} href={"#f6d28a9e-23f3-4aa7-8d26-cfb2a1a1b2ff"} />
+                <SiteImage src={"/media/cdn/53fc9351da94.webp"} alt={""} className={"pb-90aa630144a246a286d1ba18fb83933e img-fluid"} href={"#f6d28a9e-23f3-4aa7-8d26-cfb2a1a1b2ff"} />
               </SiteCol>
               <SiteCol className={"pb-f017f74ae386445495574b05fa5950ab 3"}>
-                <SiteImage src={"https://letcheck.b-cdn.net/1887/clsyas6xr05nurh8z546m51gg.png"} alt={""} className={"pb-59b86188791442df96a79ec859288805 img-fluid"} href={"#88820671-a9bc-47ad-8a16-f34e51d40704"} />
+                <SiteImage src={"/media/cdn/51fda763881d.webp"} alt={""} className={"pb-59b86188791442df96a79ec859288805 img-fluid"} href={"#88820671-a9bc-47ad-8a16-f34e51d40704"} />
               </SiteCol>
               <SiteCol className={"pb-330d48615b4945848264051e0bce3967 3"}>
-                <SiteImage src={"https://letcheck.b-cdn.net/1887/clsyasr4r0616sg8zb7g4d2h3.png"} alt={""} className={"pb-aeb1fadd6eb94d7883f189c9a7642632 img-fluid"} href={"#b194c48c-34fe-488d-a8af-56ae52e3c519"} />
+                <SiteImage src={"/media/cdn/786351a638b5.webp"} alt={""} className={"pb-aeb1fadd6eb94d7883f189c9a7642632 img-fluid"} href={"#b194c48c-34fe-488d-a8af-56ae52e3c519"} />
               </SiteCol>
               <SiteCol className={"pb-410d1a9a596b47d997e589a4d36dcbe4 3"}>
-                <SiteImage src={"https://letcheck.b-cdn.net/1887/clsyat04t05rccm9ne53phj4f.png"} alt={""} className={"pb-0c460b246cd04297806478be4a4d30c8 img-fluid"} href={"#88820671-a9bc-47ad-8a16-f34e51d40704"} />
+                <SiteImage src={"/media/cdn/5fe6801e808d.webp"} alt={""} className={"pb-0c460b246cd04297806478be4a4d30c8 img-fluid"} href={"#88820671-a9bc-47ad-8a16-f34e51d40704"} />
               </SiteCol>
             </SiteRow>
           </SiteCol>
@@ -70,7 +70,7 @@ export default function Page() {
                 <SiteCol className={"pb-c448b2d6cad8496bb54f118b656d60fa 12"}>
                   <SiteBox className={"pb-c60a476cdf954201838f500456021292"}>
                       <SiteHeading as={"h1"} html={"Digital Marketing Mastery"} className={"pb-9abcb08bd3ec43709767ec6b5b12f072 heading_test"} />
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/clsne0s0q01fst58zgtqw3ay6.png"} alt={""} className={"pb-66023fd3ab13437b84fbeb2f00de3af0 img-fuid"} />
+                    <SiteImage src={"/media/cdn/325792fffd3c.webp"} alt={""} className={"pb-66023fd3ab13437b84fbeb2f00de3af0 img-fuid"} />
                     <SiteText html={"I conducted an 8 weeks program and taught Digital Marketing for entrepreneurship. Get full access to the recordings for less than half what the original students paid.\n\nThis program goes beyond just digital marketing and gives you much more knowledge, tools, and insights from my practical experience helping companies build their sales. Enroll now and get immediate access. <div><br /></div><div><br /></div>"} className={"pb-27ec9dc7333e45c884b0abf4e1e0eabb"} />
                   </SiteBox>
                 </SiteCol>
@@ -81,7 +81,7 @@ export default function Page() {
                   <SiteButton href={"/books-stripe-payment"} className={"pb-1dca246162fd4d7ba675aff6e099a7ea _btn1"}>{"See other payment options"}</SiteButton>
                   <SiteButton href={"/courses"} className={"pb-22cc0bbbac5f4b28be6df8bc3d4d440c _btn1"}>{"See the curriculum"}</SiteButton>
                   <SiteButton href={"https://wa.link/8zitj4"} className={"pb-e8e8506cbd5b4892b997d5c0648171a0 _btn1"}>{"Chat on Whatsapp for Other Options"}</SiteButton>
-                  <SiteImage src={"https://letcheck.b-cdn.net/1887/clsopofbe0751t58z5k45bvqr.png"} alt={""} className={"pb-7478c606eff84262ad292836ccaeb85e img-fluid"} />
+                  <SiteImage src={"/media/cdn/b38f048d01d8.webp"} alt={""} className={"pb-7478c606eff84262ad292836ccaeb85e img-fluid"} />
                   <SiteButton href={"#dfae2e8d-dedf-40de-84e4-4cf64d27e3e9"} className={"pb-6949cc8f4ca04919b85696d8e9d8a04a"}>{"Back to the top"}</SiteButton>
                 </SiteCol>
               </SiteRow>
@@ -98,7 +98,7 @@ export default function Page() {
               <SiteRow className={"pb-120fd925d8fc4f3ca3b33d4386e77444 row"} horizontal={"center"} vertical={"start"}>
                 <SiteCol className={"pb-74da6a3c75e647af8f8158cf7f210135 12"}>
                   <SiteBox className={"pb-2865e4b8ee494853b567afd19a5c9787"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/clsy9yuii063fkn9n24eo1x06.png"} alt={""} className={"pb-f1684cdd82804ea79208555b15a8c645 img-fuid"} />
+                    <SiteImage src={"/media/cdn/1b0d9e10aa1d.webp"} alt={""} className={"pb-f1684cdd82804ea79208555b15a8c645 img-fuid"} />
                       <SiteHeading as={"h1"} html={"Social Media Marketing for Beginners"} className={"pb-a8fd6d8323574b96a3c5cff9cccdd14d heading_test"} />
                     <SiteText html={"<div><br /></div>Are you a complete beginner in the world of social media marketing? Then this small course is for you. Learn the basics, how to get started and how you can use social media to get customers in your business."} className={"pb-f9c22262b52d492f84703da2662686a3"} />
                   </SiteBox>
@@ -110,7 +110,7 @@ export default function Page() {
                   <SiteButton href={"/books-stripe-payment"} className={"pb-3d72bacf3de54bb997cd22df664ccd19 _btn1"}>{"See other payment options"}</SiteButton>
                   <SiteButton href={"/courses"} className={"pb-2c1af70ced4c48fb8604c8fe67cd1129 _btn1"}>{"See the curriculum"}</SiteButton>
                   <SiteButton href={"https://wa.link/8zitj4"} className={"pb-5d824cb1cb6746039a3c0531fb19794d _btn1"}>{"Chat on Whatsapp for Other Options"}</SiteButton>
-                  <SiteImage src={"https://letcheck.b-cdn.net/1887/clsopofbe0751t58z5k45bvqr.png"} alt={""} className={"pb-eafb9b2fcbb7439bbfe58e3f726c2fc3 img-fluid"} />
+                  <SiteImage src={"/media/cdn/b38f048d01d8.webp"} alt={""} className={"pb-eafb9b2fcbb7439bbfe58e3f726c2fc3 img-fluid"} />
                   <SiteButton href={"#dfae2e8d-dedf-40de-84e4-4cf64d27e3e9"} className={"pb-75c12a4a0b874a569b1cd5a8439e4142"}>{"Back to the top"}</SiteButton>
                 </SiteCol>
               </SiteRow>
@@ -127,7 +127,7 @@ export default function Page() {
               <SiteRow className={"pb-48e64aed33ee4a098615b5ae0e18fb88 row"} horizontal={"center"} vertical={"start"}>
                 <SiteCol className={"pb-65503d03f39d46cc8c77654bdbc15ae2 12"}>
                   <SiteBox className={"pb-b66ac7f1da2340d8a2baacf591338c5a"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/clsya1z4y05xejk9ncrf66ouw.png"} alt={""} className={"pb-db5868ab923641aea2c9856b3e0f55c3 img-fuid"} />
+                    <SiteImage src={"/media/cdn/ecc4044c7e01.webp"} alt={""} className={"pb-db5868ab923641aea2c9856b3e0f55c3 img-fuid"} />
                       <SiteHeading as={"h1"} html={"Turning Likes into Sales"} className={"pb-73ceeae5bcbb4c978711d7d19265d881 heading_test"} />
                     <SiteText html={"<div><br /></div>Do you find yourself accumulating likes but no sales coming through? Then you need this course to find out why and how you can change that."} className={"pb-cc8f3cc630bf4135b31f50cfdbe5df8b"} />
                   </SiteBox>
@@ -139,7 +139,7 @@ export default function Page() {
                   <SiteButton href={"/books-stripe-payment"} className={"pb-67988c18a60d42acb76200a011863a5a _btn1"}>{"See other payment options"}</SiteButton>
                   <SiteButton href={"/courses"} className={"pb-12b6483226c74d5f8dadecb86fe91723 _btn1"}>{"See the curriculum"}</SiteButton>
                   <SiteButton href={"https://wa.link/8zitj4"} className={"pb-fa803d3b30fa48fbbf466606c38f0962 _btn1"}>{"Chat on Whatsapp for Other Options"}</SiteButton>
-                  <SiteImage src={"https://letcheck.b-cdn.net/1887/clsopofbe0751t58z5k45bvqr.png"} alt={""} className={"pb-6e6a21e9c9dc47cea4308e2101e3b724 img-fluid"} />
+                  <SiteImage src={"/media/cdn/b38f048d01d8.webp"} alt={""} className={"pb-6e6a21e9c9dc47cea4308e2101e3b724 img-fluid"} />
                   <SiteButton href={"#dfae2e8d-dedf-40de-84e4-4cf64d27e3e9"} className={"pb-536136913e794a0697cf0e66267b2ed6"}>{"Back to the top"}</SiteButton>
                 </SiteCol>
               </SiteRow>
@@ -156,7 +156,7 @@ export default function Page() {
               <SiteRow className={"pb-19abd19278224eb8a9d8f4bbd1fe05d2 row"} horizontal={"center"} vertical={"start"}>
                 <SiteCol className={"pb-7e421057518f4a368375b45eee668cce 12"}>
                   <SiteBox className={"pb-513fea2124b4421daaf7ff311b4908ed"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/clsncybei01bboe8zguzk8cfn.png"} alt={""} className={"pb-9484b53626e947009bbc09ac77d389ca img-fuid"} />
+                    <SiteImage src={"/media/cdn/248adbcfa6da.webp"} alt={""} className={"pb-9484b53626e947009bbc09ac77d389ca img-fuid"} />
                       <SiteHeading as={"h1"} html={"Social Media Paid Advetising"} className={"pb-034a0a94fdba42d6b93501bd2ec44ace heading_test"} />
                     <SiteText html={"<div><br /></div><div>What is the fastest way to reach more people, grow your audience, and get more sales online? It's through paid advertising. With paid advertising, you can have more predictable leads and sales online. Whether you are a beginner or just getting started, this course will help you.<br /></div><div><br /></div>"} className={"pb-de4a8dd4d36b428d9586e01dd05f73ae"} />
                   </SiteBox>
@@ -168,7 +168,7 @@ export default function Page() {
                   <SiteButton href={"/books-stripe-payment"} className={"pb-4941c466cf2540edadfde33ecb2eb3dd _btn1"}>{"See other payment options"}</SiteButton>
                   <SiteButton href={"/courses"} className={"pb-9647b45ca773450bb1d55df245e3d1d4 _btn1"}>{"See the curriculum"}</SiteButton>
                   <SiteButton href={"https://wa.link/8zitj4"} className={"pb-ae7c2d8730cf495bb61e06195efa0280 _btn1"}>{"Chat on Whatsapp for Other Options"}</SiteButton>
-                  <SiteImage src={"https://letcheck.b-cdn.net/1887/clsopofbe0751t58z5k45bvqr.png"} alt={""} className={"pb-281e643f351a421a9133c68258fe634f img-fluid"} />
+                  <SiteImage src={"/media/cdn/b38f048d01d8.webp"} alt={""} className={"pb-281e643f351a421a9133c68258fe634f img-fluid"} />
                   <SiteButton href={"#top"} className={"pb-270dee212c964cdebb298412efc5a7bd"}>{"Back to the top"}</SiteButton>
                 </SiteCol>
               </SiteRow>
@@ -185,7 +185,7 @@ export default function Page() {
               <SiteRow className={"pb-6d51451cbeec4437bc46f57325defee9 row"} horizontal={"center"} vertical={"start"}>
                 <SiteCol className={"pb-b0775ed6d07c450cb6ab7ed0d1341c9a 12"}>
                   <SiteBox className={"pb-9393493c44d54933a9b70ecb5eecbae6"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/clsndhaj301ddt58z46aga7wf.png"} alt={""} className={"pb-dce5e0d4d99648ceab64a15f17a56152 img-fuid"} />
+                    <SiteImage src={"/media/cdn/518423a399a5.webp"} alt={""} className={"pb-dce5e0d4d99648ceab64a15f17a56152 img-fuid"} />
                       <SiteHeading as={"h1"} html={"How to Start and Grow Your Business."} className={"pb-b0bea35d39bd442887c123e7f80d568c heading_test"} />
                     <SiteText html={"Do you dream of starting your business but not sure how to get started and what are something your should be looking at? This program is for you. "} className={"pb-fb83fdc063c34fdb801953fb84ac3712"} />
                   </SiteBox>
@@ -197,7 +197,7 @@ export default function Page() {
                   <SiteButton href={"/books-stripe-payment"} className={"pb-f3d800152acf4e29ab5b1473187706c7 _btn1"}>{"See other payment options"}</SiteButton>
                   <SiteButton href={"/courses"} className={"pb-21c6471eee1448b48503eefdd35f5b8f _btn1"}>{"See the curriculum"}</SiteButton>
                   <SiteButton href={"https://wa.link/8zitj4"} className={"pb-a2472b940fc24871ab2cfda8b1c676be _btn1"}>{"Chat on Whatsapp for Other Options"}</SiteButton>
-                  <SiteImage src={"https://letcheck.b-cdn.net/1887/clsopofbe0751t58z5k45bvqr.png"} alt={""} className={"pb-5587895b1835486abaf8d110a86dd074 img-fluid"} />
+                  <SiteImage src={"/media/cdn/b38f048d01d8.webp"} alt={""} className={"pb-5587895b1835486abaf8d110a86dd074 img-fluid"} />
                   <SiteButton href={"#dfae2e8d-dedf-40de-84e4-4cf64d27e3e9"} className={"pb-0453c7210ee440cb8a8152a0ffdad0d7"}>{"Back to the top"}</SiteButton>
                 </SiteCol>
               </SiteRow>
@@ -214,7 +214,7 @@ export default function Page() {
               <SiteRow className={"pb-a22603815f8f4f6f92b4df184dae1668 row"} horizontal={"center"} vertical={"start"}>
                 <SiteCol className={"pb-2042f692b28941de936962f5adf403e7 12"}>
                   <SiteBox className={"pb-254321b72c5342ddbcebe281ee72c759"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/clsyas6xr05nurh8z546m51gg.png"} alt={""} className={"pb-99257fff8a4a453fa730555b158c6b4b img-fuid"} />
+                    <SiteImage src={"/media/cdn/51fda763881d.webp"} alt={""} className={"pb-99257fff8a4a453fa730555b158c6b4b img-fuid"} />
                       <SiteHeading as={"h1"} html={"How to Increase Sales in Your Business."} className={"pb-34def41eae1e42c08e98df52ccc46e9c heading_test"} />
                     <SiteText html={"<div><br /></div>Do you have a great product and wonder how you can make money money from it? Do you wish you could have more customers? This is a good beginner's course for those who are good at what they do but need more customers. The course lays out the step by step approach to increasing sales in their business. Enroll and get started now. "} className={"pb-65653bbe3ec041b6b43588025adcc04f"} />
                   </SiteBox>
@@ -226,7 +226,7 @@ export default function Page() {
                   <SiteButton href={"/books-stripe-payment"} className={"pb-5378c0bf9b40412693a20ff615ca899c _btn1"}>{"See other payment options"}</SiteButton>
                   <SiteButton href={"/courses"} className={"pb-e28d4a557b5e4bafaa600b794d436cdd _btn1"}>{"See the curriculum"}</SiteButton>
                   <SiteButton href={"https://wa.link/8zitj4"} className={"pb-b9873ab682694dcdba56cbb0ee29086a _btn1"}>{"Chat on Whatsapp for Other Options"}</SiteButton>
-                  <SiteImage src={"https://letcheck.b-cdn.net/1887/clsopofbe0751t58z5k45bvqr.png"} alt={""} className={"pb-fa34566c47f94165bc949bf1c1514bd7 img-fluid"} />
+                  <SiteImage src={"/media/cdn/b38f048d01d8.webp"} alt={""} className={"pb-fa34566c47f94165bc949bf1c1514bd7 img-fluid"} />
                   <SiteButton href={"#dfae2e8d-dedf-40de-84e4-4cf64d27e3e9"} className={"pb-4d7f00512a69400c995cbe932caaa5ef"}>{"Back to the top"}</SiteButton>
                 </SiteCol>
               </SiteRow>
@@ -243,7 +243,7 @@ export default function Page() {
               <SiteRow className={"pb-84385704368d4e5996ca69f14a26044f row"} horizontal={"center"} vertical={"start"}>
                 <SiteCol className={"pb-ffc54c7b6617456a954e3b276468fdf3 12"}>
                   <SiteBox className={"pb-b9c6449625694a3b8bee87f3f0f8831b"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/clsybonyw066ti19newy48akk.png"} alt={""} className={"pb-e9cf4bcdd4404ddca70b9fb02332a395 img-fuid"} />
+                    <SiteImage src={"/media/cdn/f76e83b79a60.webp"} alt={""} className={"pb-e9cf4bcdd4404ddca70b9fb02332a395 img-fuid"} />
                       <SiteHeading as={"h1"} html={"Create and Sell Courses."} className={"pb-d0d6843aa2a847d7844fed9ee91c8f50 heading_test"} />
                     <SiteText html={"<div><br /></div>Do you love to teach? Do you wish you could package your knwoledge and sell it? This course shows you how. I share my experience and the steps you need to find success. I have done it. My students have done it and you too can enjoy the benefits. <div><br /></div><div><div><br /></div></div>"} className={"pb-49af739aadd04b14a716df76f6d7890d"} />
                   </SiteBox>
@@ -255,7 +255,7 @@ export default function Page() {
                   <SiteButton href={"/books-stripe-payment"} className={"pb-ef37af28cf0f449eb886e40ca5857854 _btn1"}>{"See other payment options"}</SiteButton>
                   <SiteButton href={"/checkout?price_id=16713&product_id=4885&product_type=course"} className={"pb-ca404c834cc042c5b8b36078f5eac93c _btn1"}>{"See the curriculum"}</SiteButton>
                   <SiteButton href={"https://wa.link/8zitj4"} className={"pb-7a5fe5ffc35f4c0d8702b4b6c20d5aae _btn1"}>{"Chat on Whatsapp for Other Options"}</SiteButton>
-                  <SiteImage src={"https://letcheck.b-cdn.net/1887/clsopofbe0751t58z5k45bvqr.png"} alt={""} className={"pb-158469cb4250407abbc41a4cd1299865 img-fluid"} />
+                  <SiteImage src={"/media/cdn/b38f048d01d8.webp"} alt={""} className={"pb-158469cb4250407abbc41a4cd1299865 img-fluid"} />
                   <SiteButton href={"#dfae2e8d-dedf-40de-84e4-4cf64d27e3e9"} className={"pb-f4107ca356e14baabba0c6ec48196639"}>{"Back to the top"}</SiteButton>
                 </SiteCol>
               </SiteRow>
@@ -272,7 +272,7 @@ export default function Page() {
               <SiteRow className={"pb-8d4282e271a6447fa99d6dce4c9c54bb row"} horizontal={"center"} vertical={"start"}>
                 <SiteCol className={"pb-0915c7648b0e427887c96e6d0314c76f 12"}>
                   <SiteBox className={"pb-71fb06c0fba3475c9aa4c4894a2d8703"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/clsyat04t05rccm9ne53phj4f.png"} alt={""} className={"pb-f66a24fa48964042bd642baae25f5432 img-fuid"} />
+                    <SiteImage src={"/media/cdn/5fe6801e808d.webp"} alt={""} className={"pb-f66a24fa48964042bd642baae25f5432 img-fuid"} />
                       <SiteHeading as={"h1"} html={"Master Selling Skills"} className={"pb-4524adc2877f443c87d9a0462fee2260 heading_test"} />
                     <SiteText html={"<div><br /></div>Selling skills are key to the success of your life, business and career. Learn how to use our personal strengths to market and sell in a way that is effective, persuaive and uses your strengths. "} className={"pb-494ea721ece04aff882feb676fa3030c"} />
                   </SiteBox>
@@ -284,7 +284,7 @@ export default function Page() {
                   <SiteButton href={"/books-stripe-payment"} className={"pb-a59ba2abd2024150afa30e74c2237e79 _btn1"}>{"See other payment options"}</SiteButton>
                   <SiteButton href={"/courses"} className={"pb-86cdda24154040c4af2cc1ba171b3d1d _btn1"}>{"See the curriculum"}</SiteButton>
                   <SiteButton href={"https://wa.link/8zitj4"} className={"pb-0101a3d45b63461d9947f616884d2ae4 _btn1"}>{"Chat on Whatsapp for Other Options"}</SiteButton>
-                  <SiteImage src={"https://letcheck.b-cdn.net/1887/clsopofbe0751t58z5k45bvqr.png"} alt={""} className={"pb-f4b84250b53a4ceb845db77b15f8aa7a img-fluid"} />
+                  <SiteImage src={"/media/cdn/b38f048d01d8.webp"} alt={""} className={"pb-f4b84250b53a4ceb845db77b15f8aa7a img-fluid"} />
                   <SiteButton href={"#dfae2e8d-dedf-40de-84e4-4cf64d27e3e9"} className={"pb-a2108b090d76482ba0c0f2c0c83dc463"}>{"Back to the top"}</SiteButton>
                 </SiteCol>
               </SiteRow>

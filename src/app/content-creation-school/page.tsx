@@ -17,18 +17,18 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const countries = [
-  ['Zambia', 'https://ezycourse.b-cdn.net/1887/cmi8s98rn0383rw8z04bu9hhu.png'],
-  ['Malawi', 'https://ezycourse.b-cdn.net/1887/cmi8s9t9g0392zi8zfy5cdu55.png'],
-  ['Netherlands', 'https://ezycourse.b-cdn.net/1887/cmi8t48al03wqsz8z5lo7b0yi.png'],
-  ['Ghana', 'https://ezycourse.b-cdn.net/1887/cmi8t4xit03zdvy8z8blx6gfp.png'],
-  ['Nigeria', 'https://ezycourse.b-cdn.net/1887/cmi8t5mfk03wruv9n1m58h0h3.png'],
-  ['Botswana', 'https://ezycourse.b-cdn.net/1887/cmi8tqktl047r1t9ng80gcmtr.png'],
-  ['The United Kingdom', 'https://ezycourse.b-cdn.net/1887/cmiaie0d00gnctq9n63r306i6.png'],
-  ['Cameroon', 'https://ezycourse.b-cdn.net/1887/cmiaowrry0lu7te9n3zvrdtw7.png'],
-  ['Kenya', 'https://ezycourse.b-cdn.net/1887/cmiajukmy0i1sig8zd2uz9ucn.png'],
-  ['USA', 'https://ezycourse.b-cdn.net/1887/cmiaj6d9y0hmdec8ze31c6uuq.png'],
-  ["Côte d'Ivoire", 'https://ezycourse.b-cdn.net/1887/cmiaktvd20iu9bu8zb58dbiq3.png'],
-  ['Australia', 'https://ezycourse.b-cdn.net/1887/cmiaiekqc0gvnir8z9z8qgrdv.png'],
+  ['Zambia', '/media/cdn/9ade86cee499.webp'],
+  ['Malawi', '/media/cdn/48deb724e570.webp'],
+  ['Netherlands', '/media/cdn/855ae77ce8b5.webp'],
+  ['Ghana', '/media/cdn/5d3c8aee278a.webp'],
+  ['Nigeria', '/media/cdn/60c42006bcd2.webp'],
+  ['Botswana', '/media/cdn/13828cb7eb82.webp'],
+  ['The United Kingdom', '/media/cdn/b36935172a50.webp'],
+  ['Cameroon', '/media/cdn/69f8be6a26ee.webp'],
+  ['Kenya', '/media/cdn/f16de6b75377.webp'],
+  ['USA', '/media/cdn/f30cac65e86a.webp'],
+  ["Côte d'Ivoire", '/media/cdn/d2ddd864bf21.webp'],
+  ['Australia', '/media/cdn/0415b47a61ec.webp'],
 ] as const
 
 const tracks = [
@@ -164,7 +164,7 @@ export default function Page() {
 
       <LandingSection>
         <SplitSection
-          image="https://f.ezycourse.net/1887/cmarv4hlv08bvzq8zfvv0d8yf.jpg"
+          image="/media/cdn/8a7f1063cf42.webp"
           imageAlt="Expected outcomes"
         >
           <SectionIntro eyebrow="Expected outcomes" title="What will you be able to do?" />
@@ -196,17 +196,17 @@ export default function Page() {
         </div>
         <p className="mt-6 text-[15px] leading-7 text-[#5b6475]">The 30-day guided learning path starts at the beginning of every month.</p>
         <div className="mt-10"><ImageGrid columns={4} images={[
-          { src: 'https://f.ezycourse.net/1887/cm7fatrms084fmw9nddh092xb.png' },
-          { src: 'https://f.ezycourse.net/1887/cm7fazcsx07z1kx9n00fv9vor.png' },
-          { src: 'https://f.ezycourse.net/1887/cm7fb18yz0801kl9ncfk9ao7c.png' },
-          { src: 'https://f.ezycourse.net/1887/cm7fayfbt0706dd8zgeqv9365.png' },
+          { src: '/media/cdn/3b6988cd090c.webp' },
+          { src: '/media/cdn/ae30ac39ae5f.webp' },
+          { src: '/media/cdn/975846ad855b.webp' },
+          { src: '/media/cdn/88fc474baf82.webp' },
         ]} /></div>
       </LandingSection>
 
       <LandingSection tone="gray">
         <SectionIntro eyebrow="Access" title="Where will you access the lessons from?" description="Buy the book bundle and access it through our website and mobile app." center />
         <div className="mx-auto max-w-3xl">
-          <LandingImage src="https://f.ezycourse.net/1887/cm4p7hg3d000prs9n7kcj6xfw.png" alt="Access lessons on any device" />
+          <LandingImage src="/media/cdn/a43df712cdb8.webp" alt="Access lessons on any device" />
         </div>
       </LandingSection>
 

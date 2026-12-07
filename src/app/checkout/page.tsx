@@ -2,6 +2,9 @@ import Link from 'next/link'
 import { getCourse, getBook, getProgram, getPrices } from '@/lib/content'
 import { CheckoutPanel } from '@/components/commerce/CheckoutPanel'
 import { PublicShell } from '@/components/site/PublicShell'
+import { canonicalProductId } from '@/lib/product-aliases'
+import { getCurrentUserId } from '@/lib/session'
+import { dashboardHref, getProductOwnership } from '@/lib/ownership'
 
 export const dynamic = 'force-dynamic'
 
@@ -49,7 +52,8 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
   const q = await searchParams
   const productType = q.product_type ?? (q.course ? 'course' : q.book ? 'book' : '')
   const ref = q.product_id ?? q.course ?? q.book ?? ''
-  const item = await resolveItem(ref, productType)
+  // Captured IDs with no surviving catalogue row resolve to a real equivalent.
+  const item = await resolveItem(canonicalProductId(ref), productType)
 
   if (!item) {
     return (
@@ -72,7 +76,27 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
     )
   }
 
-  const displayTitle = item.slug === 'start-where-you-are-book'
+  const uid = await getCurrentUserId()
+  const ownership = await getProductOwnership(uid, item.entityType, item.id)
+  if (ownership.owned) {
+    return (
+      <PublicShell page="checkout">
+        <div className="flex min-h-[calc(100vh-75px)] items-center justify-center bg-[#f8f8f8] px-4">
+          <div className="mx-auto max-w-lg rounded-[12px] border border-[var(--color-border)] bg-white p-8 text-center shadow-sm">
+            <h1 className="font-heading text-2xl font-bold text-[var(--color-text-on-light)]">You already have access</h1>
+            <p className="mt-3 text-sm leading-6 text-[#5b6475]">
+              <span className="font-semibold">{item.title}</span> is already in your library. Continue from your dashboard instead of purchasing it again.
+            </p>
+            <Link href={dashboardHref(item.entityType)} className="mt-6 inline-flex rounded-full bg-[#00a3ff] px-7 py-3 text-sm font-semibold text-[#151515] no-underline hover:bg-[#6662ff] hover:text-white">
+              Go to Dashboard
+            </Link>
+          </div>
+        </div>
+      </PublicShell>
+    )
+  }
+
+  const displayTitle = item.slug === 'start-where-you-are-book' || item.id === 50150
     ? 'Start Where You Are - Free Ebook'
     : item.title
   const prices = (await getPrices(item.entityType, item.id)).map((p) => ({

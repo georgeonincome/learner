@@ -75,7 +75,7 @@ const COURSE_COLS = 'id, slug, title, category, description, short_description, 
 
 export async function listCourses(opts: { search?: string; category?: string; sort?: string; page?: number; pageSize?: number; includeDrafts?: boolean } = {}) {
   const { search, category, sort = 'newest', page = 1, pageSize = 12, includeDrafts } = opts
-  const where: string[] = includeDrafts ? [] : ["status = 'published'", 'deleted_at IS NULL']
+  const where: string[] = includeDrafts ? [] : ["status = 'published'", 'deleted_at IS NULL', "title NOT LIKE 'QA %'"]
   const args: any[] = []
   if (search) { where.push('(title LIKE ? OR description LIKE ?)'); args.push(`%${search}%`, `%${search}%`) }
   if (category) { where.push('category = ?'); args.push(category) }

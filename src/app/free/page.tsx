@@ -33,7 +33,7 @@ export default function Page() {
             <div className={"pb-a968a7edd75344c186ae016911235dcd"}>
               <h3 className="mb-2 font-bold text-[var(--color-text-on-light)]">{"Free Ebooks"}</h3>
               <SiteBox className={"pb-932ce9ee2de647009bff2658f766ef04"}>
-                <CatalogGrid kind="course" />
+                <CatalogGrid kind="book" />
               </SiteBox>
             </div>
           </SiteCol>

@@ -48,7 +48,7 @@ export default function Page() {
                     <SiteHeading as={"h3"} html={"<span style=\"color:rgb(0, 163, 255)\">TURN EXPERTISE INTO BUSINESS</span>"} className={"pb-0575c6cbdd4648208058a94c5de87f0c heading_test"} />
                 </SiteCol>
               </SiteRow>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmuuzozpa245g01z78gcwedn1.png"} alt={""} className={"pb-f8fcb0ca0e08478a8d56188a87c637fd img-fluid"} />
+              <SiteImage src={"/media/cdn/2239c7e9b5d4.webp"} alt={""} className={"pb-f8fcb0ca0e08478a8d56188a87c637fd img-fluid"} />
                 <SiteHeading as={"h1"} html={"Infoprenuer Roadmap"} className={"pb-3775bb518d674f44899e2d5f3f55c43f heading_test"} />
               <SiteRichText html={"<p>Know a lot but not earning from it yet? This step-by-step guide shows you how to turn your knowledge and expertise into income in the new teaching economy.</p><p></p>"} className={"pb-5be0cd0d5d4f4adc802423c911205fd4"} />
               <SiteButton href={"/course-detail/infoprenuer-roadmap-ebook-copy-1792213119365/49795"} className={"pb-9aaad5281410405f815caefafa6ada71"}>{"Read Online Free"}</SiteButton>
@@ -62,7 +62,7 @@ export default function Page() {
                     <SiteHeading as={"h3"} html={"<span style=\"color:rgb(0, 163, 255)\">TEACH WHAT YOU KNOW</span>"} className={"pb-624957687516476e927794c12b232915 heading_test"} />
                 </SiteCol>
               </SiteRow>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmuuzqz6x23k701zdb4tu7r3n.png"} alt={""} className={"pb-57c72e4f9b044b9c92fec26ec546e4d0 img-fluid"} />
+              <SiteImage src={"/media/cdn/cc069e6f9db8.webp"} alt={""} className={"pb-57c72e4f9b044b9c92fec26ec546e4d0 img-fluid"} />
                 <SiteHeading as={"h1"} html={"Teach What You Know"} className={"pb-a0de35a65a95483293a354508e865780 heading_test"} />
               <SiteRichText html={"<p>Have you been thinking about creating a course but don't know where to start? Package your passion, knowledge and experience into a course your students will love, and learn how to sell it.</p><p></p>"} className={"pb-450434d10c71420588710384b032c672"} />
               <SiteButton href={"/course-detail/how-to-create-and-sell-your-first-online-course/49870"} className={"pb-d6afad9204dd493eb8983ea19c830d7b"}>{"Read Online Free"}</SiteButton>
@@ -76,7 +76,7 @@ export default function Page() {
                     <SiteHeading as={"h3"} html={"<span style=\"color:rgb(0, 163, 255)\">CREATE CONTENT THAT BUILDS YOUR BRAND</span>"} className={"pb-a8efdc407775477eba0a6b8e7297bb2d heading_test"} />
                 </SiteCol>
               </SiteRow>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmuuwvrvg0sqw01z71ecca883.png"} alt={""} className={"pb-05f5477bb8cb4556bc108879d1370c25 img-fluid"} />
+              <SiteImage src={"/media/cdn/a4385a6bda71.webp"} alt={""} className={"pb-05f5477bb8cb4556bc108879d1370c25 img-fluid"} />
                 <SiteHeading as={"h1"} html={"Social Media Content Creation"} className={"pb-c97bc390fcc445e093685ff4869f99b2 heading_test"} />
               <SiteRichText html={"<p>Tired of chasing every client yourself? Build a system that brings in leads and sales for your coaching, consulting or training business while you focus on the work you love.</p>"} className={"pb-83efda55c6324e29b6ab2c55e01a15f5"} />
               <SiteButton href={"/course-detail/social-media-content-creation-ebook-copy-1792214265244/49796"} className={"pb-c44719248fd6418fa08a96a9c46e8c0d"}>{"Read Online Free"}</SiteButton>
@@ -95,7 +95,7 @@ export default function Page() {
         <SiteRow className={"pb-20eb356d0000496c89c0dbb04e65ff13 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-b914c34fb2ad4389b2b6344844807c1b 4"}>
             <SiteContainer className={"pb-e03be9af04df425c905cb3a9e787347b container container"}>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmup8my0f0d5f01y33jsthcj9.png"} alt={""} className={"pb-36acca4f9a73418eaa77bb1f289575df img-fluid"} />
+              <SiteImage src={"/media/cdn/94f6d815d63a.webp"} alt={""} className={"pb-36acca4f9a73418eaa77bb1f289575df img-fluid"} />
             </SiteContainer>
             <SiteRichText html={"<p><span style=\"color:rgb(217, 217, 217)\">If you are a complete beginner ready to learn how to start and grow a business, start here.</span></p>"} className={"pb-9d7fb49adabb4eca849208701f2bca9b"} />
             <SiteButton href={"/checkout?product_id=49802&product_type=course"} className={"pb-21a2ce9245704707bb9f54328ad3ce77 _btn1"}>{"Enroll for Free"}</SiteButton>
@@ -103,7 +103,7 @@ export default function Page() {
           </SiteCol>
           <SiteCol className={"pb-632ff8bbfc594327aa99557b916d2f75 4"}>
             <SiteContainer className={"pb-adc05ed491654528a3f2a27784ea1bfc container container"}>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmup935550igq01y3efim4r9w.png"} alt={""} className={"pb-cae0ab037ab9468ca7ae628c64d5649f img-fluid"} />
+              <SiteImage src={"/media/cdn/3ece5ec930c0.webp"} alt={""} className={"pb-cae0ab037ab9468ca7ae628c64d5649f img-fluid"} />
             </SiteContainer>
             <SiteRichText html={"<p><span style=\"color:rgb(217, 217, 217)\">Learn hands-on digital skills to start freelancing, grow your career, or build your brand.</span></p>"} className={"pb-0305a69da9a4471cbbeca645468fa26b"} />
             <SiteButton href={"/course-detail/content-creation-school-2026-copy-1790672869460/49068"} className={"pb-4f9667cec7414a21b49d5fd366a72d9f _btn1"}>{"Enroll for Free"}</SiteButton>
@@ -112,7 +112,7 @@ export default function Page() {
           </SiteCol>
           <SiteCol className={"pb-cac6e1bce3c645cba39787375dc5f630 auto"}>
             <SiteContainer className={"pb-e0fa90df17ad4ee689cdaffaebe41157 container container"}>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmuuzadjm1yjs01z75hk98k95.png"} alt={""} className={"pb-36d67bb75a8544728bfce2d58cbe91bb img-fluid"} />
+              <SiteImage src={"/media/cdn/3b41f5e811f4.webp"} alt={""} className={"pb-36d67bb75a8544728bfce2d58cbe91bb img-fluid"} />
               <SiteRichText html={"<p><span style=\"color:rgb(217, 217, 217)\">You already have a business. How do you apply digital strategy, tools and systems to grow it? Learn everything is this program that students have found transformative.</span></p>"} className={"pb-6d9ec869fac24e52ab96337eca8e3bd7"} />
               <SiteButton href={"/checkout?product_id=49803&product_type=course"} className={"pb-a9a6dfff6e6748758937ff214d9ba5d5 _btn1"}>{"Enroll for Free"}</SiteButton>
               <SiteButton href={"/learning-with-a-coach"} className={"pb-1ef7f9d5eac44a848ba1f68c457b146b _btn1"}>{"Learn with a coach - $250"}</SiteButton>

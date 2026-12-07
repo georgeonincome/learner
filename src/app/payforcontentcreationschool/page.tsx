@@ -23,7 +23,7 @@ export default function Page() {
             </SiteBox>
           </SiteCol>
           <SiteCol className={"pb-745391f2caa34a5eb303c601eef87758 auto"}>
-            <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmg7ww96d022xav8zeoft51sj.png"} alt={""} className={"pb-6debca90b72d456892aee1b4de1c0ffd img-fluid"} />
+            <SiteImage src={"/media/cdn/5d2956414d00.webp"} alt={""} className={"pb-6debca90b72d456892aee1b4de1c0ffd img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>

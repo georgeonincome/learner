@@ -26,7 +26,7 @@ export default function Page() {
             </SiteBox>
           </SiteCol>
           <SiteCol className={"pb-0810a0a4154a45d7bb019641d6209ac5 6"}>
-            <SiteImage src={"https://letcheck.b-cdn.net/1/cloe11vuz000gxv9ngn2z5y06.png?width=500"} alt={""} className={"pb-14fca46d404d4369952ecc6e3c6f67fd img-fluid"} />
+            <SiteImage src={"/media/cdn/aa1f79d16e0c.webp"} alt={""} className={"pb-14fca46d404d4369952ecc6e3c6f67fd img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>

@@ -25,43 +25,43 @@ export default function Page() {
               <SiteCol className={"pb-e1ad8588e1704f81b0362bec4ad5f5a8 12"}>
                 <SiteBox className={"pb-937f76c5430d452d90c059ea5b162e64"}>
                   <SiteBox className={"pb-887f1d23e01c41a98665f355738fbe18"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/cls32tllk0804729na5za8ged.png"} alt={""} className={"pb-91a3ee6dd3be49db9ca015e2d4aa95af img-fluid"} />
+                    <SiteImage src={"/media/cdn/5d62e82c023e.webp"} alt={""} className={"pb-91a3ee6dd3be49db9ca015e2d4aa95af img-fluid"} />
                     <SiteButton href={"/courses"} className={"pb-f519f525893c4c2caafa8a4f657de62a _btn1"}>{"Airtel Money"}</SiteButton>
                   </SiteBox>
                   <SiteBox className={"pb-f6784cd1ab854d91aef66163dabe29d6"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/cls33ik6y08qfz08z9c130p9l.png?quality=100&sharpen=true"} alt={""} className={"pb-42208eae08e449489d466fc1af3e91c1 img-fluid"} />
+                    <SiteImage src={"/media/cdn/b5363b636639.webp"} alt={""} className={"pb-42208eae08e449489d466fc1af3e91c1 img-fluid"} />
                     <SiteButton href={"/courses"} className={"pb-ca856db545184467ae2c7209a903ede7 _btn1"}>{"MTN Mobile Money"}</SiteButton>
                   </SiteBox>
                   <SiteBox className={"pb-924d1393e3e842dba1cadefb0694ff36"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/cls3915fb09vc9o9nfwqchev7.png"} alt={""} className={"pb-493f052c001f4cc8b6454a98a9e3141d img-fluid"} />
+                    <SiteImage src={"/media/cdn/57c581df3b3c.webp"} alt={""} className={"pb-493f052c001f4cc8b6454a98a9e3141d img-fluid"} />
                     <SiteButton href={"/courses"} className={"pb-eb7e47091d22466db279e63814ad40ab _btn1"}>{"WorldRemit"}</SiteButton>
                   </SiteBox>
                   <SiteBox className={"pb-6339a842a57343918b60e0cbe9653204"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1/cloy6490o002dsd8z74c7ffwj.svg"} alt={""} className={"pb-2420f2a500df4b38b1ce7cad4aff9fa4 img-fluid"} />
+                    <SiteImage src={"/media/cdn/04d8c5e79cc9.svg"} alt={""} className={"pb-2420f2a500df4b38b1ce7cad4aff9fa4 img-fluid"} />
                     <SiteButton href={"/courses"} className={"pb-6b86756e358044039f906f8252cc01a0 _btn1"}>{"Mastercard"}</SiteButton>
                   </SiteBox>
                   <SiteBox className={"pb-d7b880e22ddb457c86a8211d6fcbebd6"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/cls390rcf09s4zz8z5mq9byzx.png"} alt={""} className={"pb-4637203ff65449ffb6d45ff67e32b49c img-fluid"} />
+                    <SiteImage src={"/media/cdn/76faee79ee46.webp"} alt={""} className={"pb-4637203ff65449ffb6d45ff67e32b49c img-fluid"} />
                     <SiteButton href={"/courses"} className={"pb-e2c7e173e4a3434f9fb362ef4fe1d2f4 _btn1"}>{"M-Pesa"}</SiteButton>
                   </SiteBox>
                   <SiteBox className={"pb-b04939dfe789481f8a130accf5d6fa07"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/cls38zvyr09w80a8z9obs5t0s.jpg"} alt={""} className={"pb-9692f5d477db44cda6580141bea34a1b img-fluid"} />
+                    <SiteImage src={"/media/cdn/bd406c0e067f.webp"} alt={""} className={"pb-9692f5d477db44cda6580141bea34a1b img-fluid"} />
                     <SiteButton href={"/courses"} className={"pb-b2ba7322e53b4783b4d5002dce2def80 _btn1"}>{"Tigocash"}</SiteButton>
                   </SiteBox>
                   <SiteBox className={"pb-42f8fdc87a804dd9a06263046348d4c3"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/cls3afu4f006l2p8zhnyy5prg.png"} alt={""} className={"pb-975b0d10bd074f78b7b4bb9f5d59f781 img-fluid"} />
+                    <SiteImage src={"/media/cdn/4796551a6c35.webp"} alt={""} className={"pb-975b0d10bd074f78b7b4bb9f5d59f781 img-fluid"} />
                     <SiteButton href={"/courses"} className={"pb-cc6e5b723b4a4f1c9ab99fbd2810d879 _btn1"}>{"Flutterwave"}</SiteButton>
                   </SiteBox>
                   <SiteBox className={"pb-48d954bc50644a789163c3e187743fe9"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/cls390fth09z0b69ndov83l5d.jpg"} alt={""} className={"pb-ee708922a9d541969ec210e5ca283de1 img-fluid"} />
+                    <SiteImage src={"/media/cdn/289baf34167c.webp"} alt={""} className={"pb-ee708922a9d541969ec210e5ca283de1 img-fluid"} />
                     <SiteButton href={"/courses"} className={"pb-117867ab9d01442ba50705b2d04e7909 _btn1"}>{"Orange Money"}</SiteButton>
                   </SiteBox>
                   <SiteBox className={"pb-5f29152a9ce346978f7fb5a5697d6ae4"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1/cloy648qz002mn79nbtgpd4pk.svg"} alt={""} className={"pb-26353fea30d043dab64dd5d90e8f177e img-fluid"} />
+                    <SiteImage src={"/media/cdn/f895524ae22d.svg"} alt={""} className={"pb-26353fea30d043dab64dd5d90e8f177e img-fluid"} />
                     <SiteButton href={"/courses"} className={"pb-bee01183ef7a4b20a68a52dbfccfaf6f _btn1"}>{"Visa"}</SiteButton>
                   </SiteBox>
                   <SiteBox className={"pb-2be9907e5b124878b554d815e985287f"}>
-                    <SiteImage src={"https://letcheck.b-cdn.net/1887/cls3ai6wn0078zd8zdz209rkh.jpg"} alt={""} className={"pb-4130a71fd595403aaeb373e46b95e7a3 img-fluid"} />
+                    <SiteImage src={"/media/cdn/38c6ffa5301f.webp"} alt={""} className={"pb-4130a71fd595403aaeb373e46b95e7a3 img-fluid"} />
                     <SiteButton href={"/courses"} className={"pb-35113f09c81e4a4d8a0dd20908618193 _btn1"}>{"Mukuru"}</SiteButton>
                   </SiteBox>
                 </SiteBox>

@@ -9,6 +9,7 @@
  */
 import type { CSSProperties, ReactNode } from 'react'
 import Link from 'next/link'
+import { SmartImage } from '@/components/site/SmartImage'
 
 type Common = {
   id?: string
@@ -103,13 +104,15 @@ export function SiteButton({ href, className, style, children }: Common & { href
 export function SiteImage({ src, alt, className, style, href }: Common & {
   src: string; alt?: string; href?: string
 }) {
+  // Route captured images through SmartImage so a dead CDN URL becomes a tidy
+  // branded placeholder instead of a broken-image icon.
   const img = (
-    <img
+    <SmartImage
       src={src}
       alt={alt ?? ''}
+      label={alt || undefined}
       className={className || 'img-fluid'}
       style={{ maxWidth: '100%', ...style }}
-      loading="lazy"
     />
   )
   return href ? <SiteLink href={href}>{img}</SiteLink> : img

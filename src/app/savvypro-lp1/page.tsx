@@ -19,7 +19,7 @@ export default function Page() {
       <SiteContainer className={"pb-e465fa2be66c4c0a8d10470793f8e4ad container container"}>
         <SiteRow className={"pb-56cc3b43c44c4a5d83d1389f8e3a4ec4 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-0ef9c63dad0941639a21af50b691791f 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4pe2rqg01mxhr9n5tf49j9h.jpg"} alt={""} className={"pb-1c28722178fa42beaa0832f163540eb3 img-fluid"} />
+            <SiteImage src={"/media/cdn/758351839cb5.webp"} alt={""} className={"pb-1c28722178fa42beaa0832f163540eb3 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -45,7 +45,7 @@ export default function Page() {
     <SiteSection id={"285176ef-a066-43e0-85a7-b32049198b11"} className={"pb-285176efa06643e085a7b32049198b11 section-class"}>
       <SiteContainer className={"pb-c1d45f8581424eb59da5289bd42bd05a container container"}>
         <SiteRow className={"pb-4a66627e77194196b62dc0eda85f31ee row"} horizontal={"none"} vertical={"none"}>
-          <SiteImage src={"https://f.ezycourse.net/1887/cm4o2vt1c00kwg39n0wlp5ckx.png"} alt={""} className={"pb-2aa305354801490ea1100584fcdad93f img-fluid"} />
+          <SiteImage src={"/media/cdn/b81e77308c5f.webp"} alt={""} className={"pb-2aa305354801490ea1100584fcdad93f img-fluid"} />
         </SiteRow>
       </SiteContainer>
     </SiteSection>
@@ -188,7 +188,7 @@ export default function Page() {
     <SiteSection id={"3de85832-445d-407e-a1a6-b719e9b5116c"} className={"pb-3de85832445d407ea1a6b719e9b5116c section-class"}>
       <SiteContainer className={"pb-817b841cde58477a828988d729bd05f3 container container"}>
         <SiteRow className={"pb-131e28f549fb45d1884310a23c6d6b68 row"} horizontal={"none"} vertical={"none"}>
-          <SiteImage src={"https://f.ezycourse.net/1887/cm4o2ijwd0dxurs8zckku0cbl.png"} alt={""} className={"pb-e0bd15e227af45a8993fb8ed1cb0b6ad img-fluid"} />
+          <SiteImage src={"/media/cdn/cf09684edbfe.webp"} alt={""} className={"pb-e0bd15e227af45a8993fb8ed1cb0b6ad img-fluid"} />
         </SiteRow>
       </SiteContainer>
     </SiteSection>
@@ -213,7 +213,7 @@ export default function Page() {
       <SiteContainer className={"pb-bf7462c7e799429d8d98e3e18d3aa448 container container"}>
         <SiteRow className={"pb-10d10e7c75954206989321279ff8f681 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-e1cb0fc48c5642cc93b5399c46c5f0cd 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4o3450s00lwez9n2hwmbbsp.png"} alt={""} className={"pb-882074dc5a264f21986ba8045dc58637 img-fluid"} />
+            <SiteImage src={"/media/cdn/445fa5c690bb.webp"} alt={""} className={"pb-882074dc5a264f21986ba8045dc58637 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -228,7 +228,7 @@ export default function Page() {
       <SiteContainer className={"pb-7408f679c460471594c1e7fcf623004e container container"}>
         <SiteRow className={"pb-2543614b64fd4a9ba2d6d29d4dc65e7a row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-14f0f8ff2c40484e85df3a926cdf919b 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4o5dsxw01f4839n56qx28n1.png"} alt={""} className={"pb-c4ca6c6f81ca49fca24e98051de7709a img-fluid"} />
+            <SiteImage src={"/media/cdn/7b26bf72096d.webp"} alt={""} className={"pb-c4ca6c6f81ca49fca24e98051de7709a img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -256,7 +256,7 @@ export default function Page() {
       <SiteContainer className={"pb-a20f564f8c2a46aa885509b29e0821ac container container"}>
         <SiteRow className={"pb-e92cd635868140fa9718bc3a78aebfac row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-1ca93a522f5745058533443a28f18e4a 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4o57x6m0fvaqt8zejwtey2k.png"} alt={""} className={"pb-c9c6ee0bfde6424189461bd6adbe1478 img-fluid"} />
+            <SiteImage src={"/media/cdn/6b84c89b46d5.webp"} alt={""} className={"pb-c9c6ee0bfde6424189461bd6adbe1478 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -342,7 +342,7 @@ export default function Page() {
       <SiteContainer className={"pb-42a4bc32cbe74a7bb570ca53cda5c532 container container"}>
         <SiteRow className={"pb-074a1c186e6c4778a4e468a883998239 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-a96637098b184393b64c5e1764fbbe30 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4ojytje08iqad9ncu7nhe68.png"} alt={""} className={"pb-d6f3ce85cf0a49a09aadcfda05bddaa6 img-fluid"} />
+            <SiteImage src={"/media/cdn/06fabcb268e8.webp"} alt={""} className={"pb-d6f3ce85cf0a49a09aadcfda05bddaa6 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -359,10 +359,10 @@ export default function Page() {
       <SiteContainer className={"pb-f344672c6556424eae35f80b221faac5 container container"}>
         <SiteRow className={"pb-7faef7a64fb14936bc7bce7c0e74b775 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-78280452a8504478a1b5076f5ff1bf5d 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fatrms084fmw9nddh092xb.png"} alt={""} className={"pb-5ccfaa506c08457584b14c67ec5ca37f img-fluid"} />
+            <SiteImage src={"/media/cdn/3b6988cd090c.webp"} alt={""} className={"pb-5ccfaa506c08457584b14c67ec5ca37f img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-2593822e9d2946cbbe576e795e4188d6 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fazcsx07z1kx9n00fv9vor.png"} alt={""} className={"pb-5ccea04a2f04480a8230a2f4008fbb91 img-fluid"} />
+            <SiteImage src={"/media/cdn/ae30ac39ae5f.webp"} alt={""} className={"pb-5ccea04a2f04480a8230a2f4008fbb91 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -371,10 +371,10 @@ export default function Page() {
       <SiteContainer className={"pb-2cbf75f9bf96467fa7ff57b5eab1ad85 container container"}>
         <SiteRow className={"pb-e5901b96ed784abeb97c65b44b7bfbde row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-eea35ff4288a42dd8f2b0fb50d3e04b5 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fb18yz0801kl9ncfk9ao7c.png"} alt={""} className={"pb-6293c18be28f4397802d5fe03689da28 img-fluid"} />
+            <SiteImage src={"/media/cdn/975846ad855b.webp"} alt={""} className={"pb-6293c18be28f4397802d5fe03689da28 img-fluid"} />
           </SiteCol>
           <SiteCol className={"pb-cf6ba8c887a940169ae105d59eeda07f 6"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm7fayfbt0706dd8zgeqv9365.png"} alt={""} className={"pb-ecb8d1ab603946138e11931685d58c9c img-fluid"} />
+            <SiteImage src={"/media/cdn/88fc474baf82.webp"} alt={""} className={"pb-ecb8d1ab603946138e11931685d58c9c img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -383,7 +383,7 @@ export default function Page() {
       <SiteContainer className={"pb-bdbdef53a7e54a8d937d4d2d6702a0d3 container container"}>
         <SiteRow className={"pb-566cf01ea0f24506ab707479f6c349d3 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-68a9c702c9ab4de383128d24364b7f95 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4p4ibpt096wbl8zf3yt4mlu.png"} alt={""} className={"pb-a5a0a684e53e441e9130e49d81094037 img-fluid"} />
+            <SiteImage src={"/media/cdn/4428027203fc.webp"} alt={""} className={"pb-a5a0a684e53e441e9130e49d81094037 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -401,7 +401,7 @@ export default function Page() {
       <SiteContainer className={"pb-b5fe606d741242ff9e65c9c6298e230f container container"}>
         <SiteRow className={"pb-4d8559cb598a45a1a919fa8d82084c50 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-fbcc6b80bb3d482589c2956f5135e7da 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4p4nu6o0b2v8v8zemwe6n37.png"} alt={""} className={"pb-1d4714997179458e96c7df19862dc353 img-fluid"} />
+            <SiteImage src={"/media/cdn/bba7f3e8fe2f.webp"} alt={""} className={"pb-1d4714997179458e96c7df19862dc353 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -451,7 +451,7 @@ export default function Page() {
       <SiteContainer className={"pb-981c37fc29194976b7aca9cec74ecb05 container container"}>
         <SiteRow className={"pb-c5a88a1f965e409989ab840d0e5c5a73 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-8f9fdbb132764055a4d9fe1a0ff7f059 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4pc15ko00cjgv8zhtsialpq.png"} alt={""} className={"pb-e2de734a684547079e45ee3cbe6f41c4 img-fluid"} />
+            <SiteImage src={"/media/cdn/cf06d7ec4189.webp"} alt={""} className={"pb-e2de734a684547079e45ee3cbe6f41c4 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -494,7 +494,7 @@ export default function Page() {
       <SiteContainer className={"pb-43ccbf8f72c049dbb844c4abe44a1ede container container"}>
         <SiteRow className={"pb-8f8b4fa845b142128626a01f7e4b8bc8 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-18138130fc214f7badfedb6d432b491f 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4p7hg3d000prs9n7kcj6xfw.png"} alt={""} className={"pb-7aa32219ef164567bdb849c0ecbee5a1 img-fluid"} />
+            <SiteImage src={"/media/cdn/a43df712cdb8.webp"} alt={""} className={"pb-7aa32219ef164567bdb849c0ecbee5a1 img-fluid"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>
@@ -513,7 +513,7 @@ export default function Page() {
       <SiteContainer className={"pb-a037d2d8b42446049ae7178998a360b8 container container"}>
         <SiteRow className={"pb-6aff1be45ca641679fbc724693da9653 row"} horizontal={"none"} vertical={"none"}>
           <SiteCol className={"pb-4ed0e9b0281346d49adb3895a1c17a34 12"}>
-            <SiteImage src={"https://f.ezycourse.net/1887/cm4pbvear009zj78zdvmt5v1x.png"} alt={""} className={"pb-0dbaf6de77e2421089646c92ec89617d img-fluid"} href={"/savvypro-mobile-apps"} />
+            <SiteImage src={"/media/cdn/0b46d4678ec8.webp"} alt={""} className={"pb-0dbaf6de77e2421089646c92ec89617d img-fluid"} href={"/savvypro-mobile-apps"} />
           </SiteCol>
         </SiteRow>
       </SiteContainer>

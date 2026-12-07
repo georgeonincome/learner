@@ -1,5 +1,6 @@
 import { SiteHeaderServer } from '@/components/layout/SiteHeaderServer'
 import { Footer } from '@/components/layout/Footer'
+import { LegacyAnchorLinks } from '@/components/site/LegacyAnchorLinks'
 
 /**
  * Shared chrome for every native public page: one reference header, one main
@@ -22,6 +23,7 @@ export function PublicShell({ children, page, footer = true, mainClassName }: {
         Skip to content
       </a>
       <SiteHeaderServer />
+      <LegacyAnchorLinks />
       <main id="__next-content" data-page={page} className={`bg-white${mainClassName ? ` ${mainClassName}` : ''}`}>
         {children}
       </main>

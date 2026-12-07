@@ -140,7 +140,7 @@ export default function Page() {
             <SiteRichText html={"<p>The complete guide to building visibility and getting customers from social media — without a big budget or a big team</p>"} className={"pb-61332d88c67f4d8d82aca5aebb49fecb"} />
             <SiteRow className={"pb-7f22a9c539d942918fa47f88c551ac75 row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-3b06d411463f4b39aa5ca46098e2b1fe 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo58l03kld8jx5qs2x1kffme.png"} alt={""} className={"pb-10d117bbfd984f0f991d75aff79530e3 img-fluid"} />
+                <SiteImage src={"/media/cdn/b2b3b8b03212.webp"} alt={""} className={"pb-10d117bbfd984f0f991d75aff79530e3 img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-47bc6c15c0a6453a875acc22e800bd06 6"}>
               </SiteCol>
@@ -152,7 +152,7 @@ export default function Page() {
             <SiteRichText html={"<p>7 proven steps to close more sales, handle objections, and build a customer base that keeps coming back.</p>"} className={"pb-d2e6758b5c8647bfb9785cd11c638587"} />
             <SiteRow className={"pb-128edaa9856f4e7e8dc407485d0a7cf2 row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-97e1ce023e864b448aae2b18f2505825 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo57v6bfjw7ikkqrgl9w7hg5.png"} alt={""} className={"pb-f428ac129f0b475285d5c743b8e50e7d img-fluid"} />
+                <SiteImage src={"/media/cdn/17e5e642f635.webp"} alt={""} className={"pb-f428ac129f0b475285d5c743b8e50e7d img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-178dba16d5b7423a87266676c854e0e1 6"}>
               </SiteCol>
@@ -180,7 +180,7 @@ export default function Page() {
             <SiteRichText html={"<p>Turn your knowledge, skills, and expertise into a digital income stream. Built for the African expert ready to monetise.</p>"} className={"pb-9f5b458f3632466fa17e7ac781af759b"} />
             <SiteRow className={"pb-2e3617df9a1e4c81aa4decc9508c8982 row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-fa0be05cf9984cd6a881d556eb54c37f 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo57zprjjy50kkqr5w2x50zo.png"} alt={""} className={"pb-a52c469912cc4f73875f204fa6cdf5f6 img-fluid"} />
+                <SiteImage src={"/media/cdn/0460ceeffbee.webp"} alt={""} className={"pb-a52c469912cc4f73875f204fa6cdf5f6 img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-77a99d58da48426c8e77e6d4241d4d0d 6"}>
               </SiteCol>
@@ -192,7 +192,7 @@ export default function Page() {
             <SiteRichText html={"<p>How to use WhatsApp to sell, follow up, and build a loyal customer base — the tool your customers already use every day.</p>"} className={"pb-34e2b46e0ad54e13a6e113b8f74b00bc"} />
             <SiteRow className={"pb-9ce3976c8635496b8f371a0744019450 row"} horizontal={"none"} vertical={"none"}>
               <SiteCol className={"pb-faacb04b9a0445bea0f69b72cc964ced 6"}>
-                <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmo42bevn0jf7dbqr1sxx2vz7.png"} alt={""} className={"pb-17268d4e11664404910b4d1be9df2e96 img-fluid"} />
+                <SiteImage src={"/media/cdn/318df148c5d4.webp"} alt={""} className={"pb-17268d4e11664404910b4d1be9df2e96 img-fluid"} />
               </SiteCol>
               <SiteCol className={"pb-09e7ed0fa96c4b0b88ead63f8e4796aa 6"}>
               </SiteCol>
@@ -215,7 +215,7 @@ export default function Page() {
           </SiteCol>
           <SiteCol className={"pb-a32f505f02cc47f28cbfc5210830664e 12"}>
             <SiteBox className={"pb-e73f7f91841f4a369bb263b5f1988696"}>
-              <SiteImage src={"https://ezycourse.b-cdn.net/1887/cmdmu6gfo01ej1e8zglzt834d.png"} alt={""} className={"pb-da80b4c96a384e218798e9235b011d69 img-fuid"} />
+              <SiteImage src={"/media/cdn/4c4e71a0d7df.webp"} alt={""} className={"pb-da80b4c96a384e218798e9235b011d69 img-fuid"} />
               <SiteBox className={"pb-8446ec61c3a34d6282f96caa72170c1f"}>
               </SiteBox>
             </SiteBox>
