@@ -30,12 +30,34 @@ export function SmartImage({
     if (isLocal) return
     const img = ref.current
     if (!img) return
-    if (img.complete && img.naturalWidth === 0) { setFailed(true); return }
-    // A blocked CDN request can hang rather than error: fall back after a
-    // short grace period if the image still has no dimensions.
-    const timer = setTimeout(() => { if (img.naturalWidth === 0) setFailed(true) }, 2500)
-    return () => clearTimeout(timer)
-  }, [src, isLocal])
+    let timer: ReturnType<typeof setTimeout> | undefined
+
+    const startGracePeriod = () => {
+      if (img.complete && img.naturalWidth === 0) { setFailed(true); return }
+      // A blocked CDN request can hang rather than error: fall back after a
+      // short grace period if the image still has no dimensions.
+      if (img.naturalWidth === 0) {
+        timer = setTimeout(() => { if (img.naturalWidth === 0) setFailed(true) }, 2500)
+      }
+    }
+
+    // Lazy images are not fetched until they approach the viewport. Starting
+    // the grace period on mount made every below-the-fold image fall back to
+    // the placeholder before it had even been requested.
+    if (!eager && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect()
+          startGracePeriod()
+        }
+      }, { rootMargin: '200px' })
+      observer.observe(img)
+      return () => { observer.disconnect(); if (timer) clearTimeout(timer) }
+    }
+
+    startGracePeriod()
+    return () => { if (timer) clearTimeout(timer) }
+  }, [src, isLocal, eager])
 
   if (failed || !src) {
     return (

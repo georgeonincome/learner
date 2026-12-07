@@ -9,7 +9,7 @@ import { CONTAINER } from '@/lib/layout'
  */
 
 export function HeroSection({
-  eyebrow, title, description, background, children, align = 'left',
+  eyebrow, title, description, background, children, align = 'left', overlay = false,
 }: {
   eyebrow?: string
   title: ReactNode
@@ -17,13 +17,23 @@ export function HeroSection({
   background?: string
   children?: ReactNode
   align?: 'left' | 'center'
+  /** Dark left-to-right scrim for wide photographic backgrounds. */
+  overlay?: boolean
 }) {
   return (
     <section
-      className="border-b border-[#1d2540] bg-[#090e21] bg-cover bg-center py-[60px] md:py-[100px]"
+      className="relative border-b border-[#1d2540] bg-[#090e21] bg-cover bg-center py-[60px] md:py-[100px]"
       style={background ? { backgroundImage: `url(${background})` } : undefined}
     >
-      <div className={CONTAINER}>
+      {overlay ? (
+        <>
+          {/* On narrow screens the wide photo is cropped, so add an even scrim
+              before the left-to-right gradient to keep copy legible. */}
+          <div className="pointer-events-none absolute inset-0 bg-[#090e21]/55 md:bg-transparent" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#090e21] via-[#090e21]/85 to-[#090e21]/10" aria-hidden="true" />
+        </>
+      ) : null}
+      <div className={`${CONTAINER} relative`}>
         <div className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
           {eyebrow ? <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#00a3ff]">{eyebrow}</p> : null}
           <h1 className="font-hero text-[28px] font-bold leading-tight text-[#f8f7f7] md:text-[40px] lg:text-[50px]">{title}</h1>
