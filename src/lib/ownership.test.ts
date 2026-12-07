@@ -66,7 +66,7 @@ describe('getProductOwnership', () => {
   })
 
   it('maps entity types to dashboard destinations', () => {
-    expect(dashboardHref('book')).toBe('/student/books')
+    expect(dashboardHref('book')).toBe('/dashboard/library')
     expect(dashboardHref('course')).toBe('/dashboard/courses')
   })
 })
