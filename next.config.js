@@ -88,7 +88,7 @@ const redirects = [
   // Legacy captured routes. These URLs still appear in the reference captures,
   // navigation items, form redirects and sitemap; without aliases they 404.
   { source: '/learn-digital-skills-now', destination: '/learn-digital-skills', permanent: true },
-  { source: '/pay-for-the-freelance-bundle', destination: '/freelancer-bundle', permanent: true },
+  { source: '/pay-for-the-freelance-bundle', destination: '/freelancer-bundle/buy', permanent: true },
   { source: '/payfordigitalskillsclass', destination: '/digital-skills-class', permanent: true },
   { source: '/en/learning-with-a-coach', destination: '/learning-with-a-coach', permanent: true },
   { source: '/learn-digital-marketing', destination: '/blog/learn-digital-marketing', permanent: true },

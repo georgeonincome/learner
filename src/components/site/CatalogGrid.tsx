@@ -52,7 +52,10 @@ export async function CatalogGrid({
     // `file_media_id` is the manuscript, never a cover image.
     cover: r.cover_media_id || null,
     artwork: FALLBACK[kind][r.slug] || null,
-    href: kind === 'course' ? `/course-detail/${r.slug}/${r.id}` : `/read/${r.slug}`,
+    // Captured book cards open the product detail page, which shows the
+    // description, price and a Read/Claim action. Linking straight to /read
+    // dropped visitors into chapter 0 with no product context.
+    href: `/course-detail/${r.slug}/${r.id}`,
   }))
 
   let coverUrls: Record<string, string> = {}
@@ -111,7 +114,7 @@ export async function CatalogGrid({
               const amount = Number(p?.price ?? 0)
               const strike = p?.strike_through != null ? Number(p.strike_through) : null
               return (
-                <Link key={item.id} href={item.href} className="group flex h-full flex-col overflow-hidden rounded-[10px] bg-white shadow-[0_1px_3px_rgba(16,27,47,0.08)] ring-1 ring-[var(--color-border)] transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,27,47,0.12)] hover:ring-[#6662ff] no-underline">
+                <Link key={item.id} href={item.href} aria-label={`View ${item.title} details`} className="group flex h-full flex-col overflow-hidden rounded-[10px] bg-white shadow-[0_1px_3px_rgba(16,27,47,0.08)] ring-1 ring-[var(--color-border)] transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,27,47,0.12)] hover:ring-[#6662ff] no-underline">
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#e8edf3]">
                     {(item.cover && coverUrls[item.cover]) || item.artwork ? (
                       <SmartImage src={(item.cover && coverUrls[item.cover]) || item.artwork || ''} alt="" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" fallbackClassName="h-full w-full" />
@@ -134,7 +137,7 @@ export async function CatalogGrid({
                           </>
                         ) : <span className="text-[15px] font-bold text-[#00a3ff]">Free</span>}
                       </div>
-                      <span className="text-[13px] font-semibold text-[#6662ff]">View →</span>
+                      <span className="text-[13px] font-semibold text-[#6662ff]">View details →</span>
                     </div>
                   </div>
                 </Link>

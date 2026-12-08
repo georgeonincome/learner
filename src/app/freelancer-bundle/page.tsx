@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { PublicShell } from '@/components/site/PublicShell'
 import { pageMeta } from '@/lib/page-metadata'
-import { CatalogGrid } from '@/components/site/CatalogGrid'
 import { LandingHero, LandingSection, SectionIntro, LandingButton, TocCard, LandingImage, CtaBand } from '@/components/site/PageKit'
 import { LandingFaq } from '@/components/site/LandingFaq'
 
@@ -10,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMeta('freelancer-bundle')
 }
 
-const buy = '/books'
+const buy = '/freelancer-bundle/buy'
 const whatsapp = 'https://wa.me/260777228827'
 
 const contents = [
@@ -99,10 +98,6 @@ export default function Page() {
       <LandingSection>
         <SectionIntro eyebrow="Access" title="Where will you access the books?" description="Our learning system." center />
         <div className="mx-auto max-w-3xl"><LandingImage src="/media/cdn/a43df712cdb8.webp" alt="Access books on any device" /></div>
-        <div className="mt-12">
-          <SectionIntro eyebrow="Keep learning" title="Explore the catalogue" description="Browse the other courses and books available on SavvyPro." center />
-          <CatalogGrid kind="book" pageSize={6} />
-        </div>
       </LandingSection>
 
       <LandingSection tone="gray">
