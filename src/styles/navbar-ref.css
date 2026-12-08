@@ -233,6 +233,9 @@
    which made the first item overlap the masthead at >=1400px. Scoped overrides
    keep every item inside its own grid column with even, predictable spacing. */
 .navbar-ref ._stMenu_inr { height:75px; padding-top:0; padding-bottom:0; column-gap:24px; grid-template-columns:auto minmax(0,1fr) auto auto; }
+/* Keep every chrome element on the single 75px row: sparse grid packing would
+   otherwise drop the hamburger to row 2 when it follows the right-hand group. */
+.navbar-ref ._stMenu_inr > * { grid-row:1; }
 .navbar-ref ._stMenu_logo { grid-column:1; width:auto; max-width:none; }
 .navbar-ref ._stMenu_mdl_all { grid-column:2; }
 .navbar-ref ._stMenu_mdl_r8_ul { grid-column:3; }
@@ -243,9 +246,27 @@
 .navbar-ref ._stMenu_mdl_ul { justify-content:center; gap:14px; margin:0 auto; padding:0; }
 .navbar-ref ._stMenu_mdl_li1 { margin:0; padding:0; }
 .navbar-ref .nv-link { font-size:14px; line-height:20px; letter-spacing:.01em; }
-.navbar-ref ._stMenu_mdl_r8_ul { column-gap:10px; }
+.navbar-ref ._stMenu_mdl_r8_ul { display:flex; align-items:center; column-gap:10px; }
+.navbar-ref ._stMenu_mdl_r8_li,
+.navbar-ref ._stMenu_mdl_r8_li > span { display:flex; align-items:center; height:100%; }
 .navbar-ref .stMenu_mbl_hmbrg { margin-left:4px; }
 @media only screen and (max-width:1399px) {
   .navbar-ref ._stMenu_mdl_ul { gap:18px; }
   .navbar-ref .nv-link { font-size:15px; }
+}
+/* 1200-1399px: keep the auth buttons flush with the right edge and place the
+   hamburger immediately to their left, so the right cluster reads as one unit.
+   Below 1200px the auth buttons are hidden and the hamburger takes column 4. */
+@media only screen and (min-width:1200px) and (max-width:1399px) {
+  .navbar-ref ._stMenu_mdl_r8_ul { grid-column:4; }
+  .navbar-ref .stMenu_mbl_hmbrg { grid-column:3; justify-self:end; margin-left:0; }
+}
+@media only screen and (max-width:1199px) {
+  .navbar-ref .stMenu_mbl_hmbrg { grid-column:4; }
+}
+/* At full-desktop widths the hamburger is hidden, so drop its empty column
+   and let the auth buttons sit flush with the content right edge. */
+@media only screen and (min-width:1400px) {
+  .navbar-ref ._stMenu_inr { grid-template-columns:auto minmax(0,1fr) auto; }
+  .navbar-ref ._stMenu_mdl_r8_ul { grid-column:3; }
 }
