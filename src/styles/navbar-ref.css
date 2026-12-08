@@ -228,3 +228,24 @@
 .navbar-ref .nv-link { font-weight:500; font-size:16px; line-height:20px; color:#98a2b3; text-decoration:none; transition:color .2s ease; white-space:nowrap; }
 .navbar-ref .nv-link:hover { color:#3a34df; }
 .navbar-ref .nv-link.nv-active { color:#3a34df; font-weight:600; }
+
+/* Layout pass: the captured rules centre the menu across the full header,
+   which made the first item overlap the masthead at >=1400px. Scoped overrides
+   keep every item inside its own grid column with even, predictable spacing. */
+.navbar-ref ._stMenu_inr { height:75px; padding-top:0; padding-bottom:0; column-gap:24px; grid-template-columns:auto minmax(0,1fr) auto auto; }
+.navbar-ref ._stMenu_logo { grid-column:1; width:auto; max-width:none; }
+.navbar-ref ._stMenu_mdl_all { grid-column:2; }
+.navbar-ref ._stMenu_mdl_r8_ul { grid-column:3; }
+.navbar-ref .stMenu_mbl_hmbrg { grid-column:4; }
+.navbar-ref ._stMenu_logo_img { max-height:36px; }
+.navbar-ref ._stMenu_mdl_all { flex:1 1 auto; min-width:0; }
+.navbar-ref ._stMenu_mdl { width:100%; }
+.navbar-ref ._stMenu_mdl_ul { justify-content:center; gap:14px; margin:0 auto; padding:0; }
+.navbar-ref ._stMenu_mdl_li1 { margin:0; padding:0; }
+.navbar-ref .nv-link { font-size:14px; line-height:20px; letter-spacing:.01em; }
+.navbar-ref ._stMenu_mdl_r8_ul { column-gap:10px; }
+.navbar-ref .stMenu_mbl_hmbrg { margin-left:4px; }
+@media only screen and (max-width:1399px) {
+  .navbar-ref ._stMenu_mdl_ul { gap:18px; }
+  .navbar-ref .nv-link { font-size:15px; }
+}

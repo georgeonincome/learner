@@ -117,12 +117,16 @@ export function Header({ user = null, cartCount = 0, unread = 0 }: {
   return (
     <header className="navbar-ref _stMenu sticky left-0 top-0 z-[1000] w-full border-b border-gray-100 sys-navbar-bg">
       <div className="container mx-auto px-2.5 sm:px-5">
-        <div className="_stMenu_inr d-flex flex flex-nowrap h-[75px] w-full items-center justify-between gap-x-4 py-2">
-          {/* Logo */}
-          <div className="_stMenu_logo h-full shrink-0 grow-0 basis-auto">
-            <Link href="/" aria-label={`${brand.name} home`} className="_stMenu_logo_lnk flex h-full max-w-24 flex-col items-center justify-center no-underline min-[440px]:max-w-32 sm:max-w-40">
+        <div className="_stMenu_inr grid h-[75px] w-full grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-x-6">
+          {/* Logo — compact round mark + wordmark keeps the nav from colliding
+              with a square masthead at wide breakpoints. */}
+          <div className="_stMenu_logo h-full shrink-0">
+            <Link href="/" aria-label={`${brand.name} home`} className="_stMenu_logo_lnk flex h-full items-center gap-2.5 no-underline">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/savvypro-logo.jpg" alt="SavvyPro" className="_stMenu_logo_img" style={{ width: 'auto' }} />
+              <img src="/assets/logo.png" alt="" className="h-8 w-8 shrink-0 rounded-full object-contain" />
+              <span className="hidden font-hero text-[16px] font-extrabold tracking-tight text-[#101b2f] min-[480px]:inline">
+                {brand.name.slice(0, -2)}<span className="text-[#ff007a]">{brand.name.slice(-2)}</span>
+              </span>
             </Link>
           </div>
 
@@ -148,15 +152,15 @@ export function Header({ user = null, cartCount = 0, unread = 0 }: {
 
           {/* Right side */}
           {!user ? (
-            <ul className="_stMenu_mdl_r8_ul d-flex flex align-items-center h-full gap-x-2">
+            <ul className="_stMenu_mdl_r8_ul d-flex flex align-items-center h-full gap-x-2.5">
               <li className="_stMenu_mdl_r8_li _stMenu_signUp">
                 <span>
-                  <Link href="/signup" className="_stMenu_mdl_r8_li_lnk sys-primary-button-text sys-primary-bg flex h-full items-center justify-center rounded-lg border bg-gray-900 !px-4 !py-2 text-base font-normal text-white transition-colors duration-300 ease-in-out hover:bg-gray-700 no-underline">Sign up</Link>
+                  <Link href="/signup" className="_stMenu_mdl_r8_li_lnk flex h-9 items-center justify-center rounded-[8px] border border-[#6662ff] bg-[#6662ff] px-5 text-[13px] font-semibold text-white no-underline transition-colors hover:border-[#3a34df] hover:bg-[#3a34df]">Sign up</Link>
                 </span>
               </li>
               <li className="_stMenu_mdl_r8_li _stMenu_logIn">
                 <span>
-                  <Link href="/login" className="_stMenu_mdl_r8_li_lnk sys-secondary-button-text sys-secondary-button-bg flex h-full items-center justify-center rounded-lg border !px-4 !py-2 text-base transition-colors duration-300 ease-in-out no-underline">Login</Link>
+                  <Link href="/login" className="_stMenu_mdl_r8_li_lnk flex h-9 items-center justify-center rounded-[8px] border border-[#d9d9e6] bg-white px-5 text-[13px] font-semibold text-[#101b2f] no-underline transition-colors hover:bg-[#f6f7f9]">Login</Link>
                 </span>
               </li>
             </ul>
@@ -267,10 +271,10 @@ export function Header({ user = null, cartCount = 0, unread = 0 }: {
 
           {/* Hamburger (shown <1400px by the reference CSS; the full menu has
               eight long labels and cannot fit beside the account buttons). */}
-          <div className="stMenu_mbl_hmbrg !ml-1 min-[480px]:!ml-2.5">
+          <div className="stMenu_mbl_hmbrg !ml-1 flex items-center min-[480px]:!ml-2.5">
             <button
               type="button"
-              className="_landng_mobile_nav_button"
+              className="_landng_mobile_nav_button flex h-9 w-9 items-center justify-center rounded-[8px] transition-colors hover:bg-[#f6f7f9]"
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
