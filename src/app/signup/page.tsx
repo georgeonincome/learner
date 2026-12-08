@@ -7,7 +7,7 @@ export const metadata = pageMeta('signup')
 
 export default function Page() {
   return (
-    <PublicShell page="signup">
+    <PublicShell page="signup" footer={false}>
       <AuthShell title="Signup to Get Started !" variant="signup">
         <SignupForm />
       </AuthShell>

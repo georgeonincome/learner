@@ -7,7 +7,7 @@ export const metadata = pageMeta('login')
 
 export default function Page() {
   return (
-    <PublicShell page="login">
+    <PublicShell page="login" footer={false}>
       <AuthShell title="Welcome Back">
         <LoginForm />
       </AuthShell>

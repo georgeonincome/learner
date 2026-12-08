@@ -33,7 +33,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 
 export default function Page() {
   return (
-    <PublicShell page="signin">
+    <PublicShell page="signin" footer={false}>
       <AuthShell title="Welcome Back">
         <LoginForm />
       </AuthShell>
