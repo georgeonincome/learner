@@ -14,13 +14,15 @@ vi.mock('@/lib/session', () => ({
 }))
 
 describe('regression: commerce and entitlement fixes', () => {
-  it('product 50150 has an explicit FREE price (migration 0013)', async () => {
+  it('product 50150 keeps a $0 pay-what-you-want price (captured checkout)', async () => {
     const rows = await query<{ price: number; price_type: string }>(
       "SELECT price, price_type FROM prices WHERE entity_type = 'book' AND entity_id = 50150",
     )
     expect(rows.length).toBe(1)
     expect(Number(rows[0]!.price)).toBe(0)
-    expect(rows[0]!.price_type).toBe('FREE')
+    // Migration 0023 restored the captured "Pay what you want, including $0"
+    // behaviour for this and three other free book resources.
+    expect(rows[0]!.price_type).toBe('PWYW')
   })
 
   it('removing a free book does not remove a course with the same numeric id', async () => {
